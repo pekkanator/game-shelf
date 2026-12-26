@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Game Shelf</title>
+<meta name="claude:search" content="A board game website with a shelf of games: Ludo, Four in a Row and Reversi. Pick a game, then play against bots, pass one device around, or invite friends to a room with a link. Bold coloured game boxes on a yellow page. Also known as online board games, Connect Four style, Othello style.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pick a board game, send a link and play with your friends.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%23e23d3d'/%3E%3Ccircle cx='3' cy='3' r='1' fill='%23fff'/%3E%3Ccircle cx='7' cy='7' r='1' fill='%23fff'/%3E%3Ccircle cx='5' cy='5' r='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@500;800&display=swap">
+<style>/*STYLE*/</style></head><body>
+<header><a id="logo">Game Shelf</a><span id="codebox" hidden>Room <b id="code"></b></span><button id="leave" hidden>Leave</button></header>
+<p id="net" role="status" hidden></p>
+<main id="home">
+  <div class="intro"><h1>What are we playing tonight?</h1>
+    <form id="joinform"><label for="joincode">Got a room code?</label><input id="joincode" placeholder="Code" autocomplete="off" autocapitalize="characters" maxlength="200"><input id="joinname" placeholder="Your name" aria-label="Your name" maxlength="16" autocomplete="nickname"><button>Join</button><p id="homenote" role="status"></p></form></div>
+  <button id="resume" hidden>Go back to your last game</button>
+  <div id="shelf"></div>
+</main>
+<main id="joining" hidden><h1>Joining the room</h1><p id="joinnote" role="status">Connecting…</p></main>
+<main id="lobby" hidden>
+  <div id="lobbycover" class="frame"></div>
+  <section class="card"><div id="pick" role="group" aria-label="Game"></div><h1 id="lobbytitle"></h1><p id="blurb"></p>
+    <ul id="people" class="list"></ul>
+    <div id="hosttools"><button id="invite" class="strong">Invite friends online</button>
+      <div id="linkrow" hidden><input id="link" readonly aria-label="Invite link"><button id="copy" class="strong">Copy link</button></div>
+      <div class="row"><button id="addbot">Add a bot</button><button id="addlocal">Add someone on this device</button></div></div>
+    <button id="start" class="big">Start game</button><p id="need"></p>
+    <details><summary>How to play</summary><ul id="rules"></ul></details></section>
+</main>
+<main id="play" hidden>
+  <div id="frame" class="frame"><div id="board" class="board"></div></div>
+  <section class="card"><h1 id="status" role="status"></h1><div id="dock"></div>
+    <div id="after" hidden><button id="again" class="big">Play again</button><button id="other">Pick another game</button><p id="wait"></p></div>
+    <ul id="seats" class="list"></ul><div id="says" role="group" aria-label="Say something"></div></section>
+</main>
+<script>/*PEER*/</script>
+<script>const GAMES = [];</script>
+<script>/*RULES*/</script>
+<script>/*LUDO*/</script>
+<script>/*GRIDS*/</script>
+<script>/*APP*/</script>
+</body></html>
