@@ -1,4 +1,4 @@
-const L=require('./src/ludo-rules.js'),A=require('assert');
+const L=require('./ludo-rules.js'),A=require('assert');
 A.equal(L.TRACK.length,52);A.equal(new Set(L.TRACK.map(String)).size,52);
 L.TRACK.forEach((c,i)=>{const n=L.TRACK[(i+1)%52];A(Math.max(Math.abs(c[0]-n[0]),Math.abs(c[1]-n[1]))===1,'gap '+i)});
 for(let s=0;s<4;s++)for(let p=50;p<55;p++){const a=L.cell(s,0,p),b=L.cell(s,0,p+1);A.equal(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]),1,'lane '+s+' '+p)}
