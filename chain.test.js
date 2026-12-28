@@ -43,22 +43,25 @@ for (let k = 0; k < 6; k++) A(C.act(s, s.turn, { t: 'pass' })); A.equal(s.phase,
 // Too poor to raise means passing automatically
 s = C.create(); s.coins = [20, 3, 3, 3, 3, 20]; C.act(s, 0, { t: 'bid', n: 5 }); A.equal(s.turn, 5); A.deepEqual(s.passed, [false, true, true, true, true, false]);
 
+A.equal(Math.round((() => { const q = C.create(); while (q.phase !== 'trade') C.act(q, q.turn, C.bot(q, q.turn)); return C.view(q, -1).left; })() / 60000), 20);
+
 // Whole games by bots: secrets never leak, everything adds up
-let sums = {}, hits = 0, trades = 0, spent = 0, steps = 0; const G = 300;
+let sums = {}, hits = 0, trades = 0, spent = 0, steps = 0; const G = 300, byLevel = [0, 0, 0];
 for (let g = 0; g < G; g++) {
-  s = C.create(); let k = 0;
+  s = C.create(); let k = 0; const level = C.shuffle([0, 0, 1, 1, 2, 2]);
   while (s.phase !== 'over') {
     A(++k < 2000); const w = C.waiting(s), p = w[Math.floor(Math.random() * w.length)];
     for (const seat of [-1, 0, 3]) {
       const v = C.view(s, seat); v.secret.forEach((x, i) => A.equal(x, i === seat ? s.secret[i] : null)); A(!('mind' in v) && !('numbers' in v));
       v.guess.forEach((q, i) => q?.forEach((x, j) => { if (x !== null) A(i === seat || s.phase === 'build' && j >= s.turn); }));
     }
-    const was = s.phase; A(C.act(s, p, C.bot(s, p, g % 5 === 0 && p === 2)), was);
+    const was = s.phase; A(C.act(s, p, C.bot(s, p, g % 5 === 0 && p === 2, level[p])), was);
     if (was === 'trade' && s.phase !== 'trade') seq(i => { A.equal(C.hand(s, i, 'op').length, Math.ceil((s.phase === 'guess' ? 4 : s.round - 1) / 2)); });
   }
   steps += k; A.deepEqual(s.tiles.filter(t => t.k === 'num').map(t => t.v).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   A.equal(s.coins.reduce((a, b) => a + b) + s.log.filter(e => e.t === 'won').reduce((a, e) => a + e.n, 0), 120);
   A.equal(s.log.filter(e => e.t === 'won').length, 4); trades += s.log.filter(e => e.t === 'trade').length; spent += 120 - s.coins.reduce((a, b) => a + b);
-  A.equal(s.results.reduce((a, r) => a + r.right - r.caught, 0), 0); s.results.forEach(r => { sums[r.eq] = (sums[r.eq] || 0) + 1; hits += r.right; });
+  A.equal(s.results.reduce((a, r) => a + r.right - r.caught, 0), 0); s.results.forEach(r => { sums[r.eq] = (sums[r.eq] || 0) + 1; hits += r.right; byLevel[level[r.seat]] += r.total / G / 2; });
 }
 console.log('ok', G, 'bot games; steps', steps / G | 0, 'trades/game', trades / G, 'coins spent/game', spent / G, 'right guesses/game', hits / G, 'equation points', sums);
+console.log('average score by level', byLevel.map(x => x.toFixed(1))); A(byLevel[0] + 2 < byLevel[1] && byLevel[1] + 2 < byLevel[2]);

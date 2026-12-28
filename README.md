@@ -17,7 +17,7 @@ A static website for playing board and card games with friends, each on their ow
 
 ## Adding a game
 
-Push an object onto `GAMES`, as `src/chain.js` does, and add its files to `build.js`. The important parts are `create`, `act(state, seat, action)`, `view(state, seat)`, `waiting(state)`, `bot` and `mount`. `view` decides what each seat may see, and spectators are seat -1, so hide private cards there.
+Push an object onto `GAMES`, as `src/chain.js` does, and add its files to `build.js`. Set `levels` for bot levels. The important parts are `create`, `act(state, seat, action)`, `view(state, seat)`, `waiting(state)`, `bot` and `mount`. `view` decides what each seat may see, and spectators are seat -1, so hide private cards there.
 
 ## How parties connect
 

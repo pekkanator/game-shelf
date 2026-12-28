@@ -15,8 +15,8 @@ body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/
 h1,h2,p,ol,ul{margin:0}ul,ol{padding:0;list-style:none}h2{font-size:17px;font-weight:700}
 button,input{font:inherit;color:inherit;min-height:46px}
 /* Cut corners: the border is the element's own colour, showing round a darker fill. */
-button,.panel,.pl,dialog,.offer{--c:10px;--b:var(--line);--f:var(--up);position:relative;isolation:isolate;border:0;background:var(--b);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
-button::before,.panel::before,.pl::before,dialog::before,.offer::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:var(--f);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+button,.panel,.pl,dialog{--c:10px;--b:var(--line);--f:var(--up);position:relative;isolation:isolate;border:0;background:var(--b);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+button::before,.panel::before,.pl::before,dialog::before{content:'';position:absolute;inset:1.5px;z-index:-1;background:var(--f);clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
 button{font-weight:700;padding:8px 16px;cursor:pointer;user-select:none;-webkit-user-select:none}
 @media(hover:hover){button:hover:not(:disabled){--f:#26263a}.go:hover:not(:disabled){--f:#fff76a}button.tile:hover:not(:disabled,.on){background:#1c1c2a}}button:disabled{opacity:.42;cursor:default}
 button:focus-visible{outline:0;--b:#fff}button:focus-visible::before{inset:3px}
@@ -27,7 +27,7 @@ input{width:100%;background:#0c0c14;border:1.5px solid var(--line);border-radius
 input:focus{outline:0;border-color:var(--cy);box-shadow:0 0 12px rgb(0 229 255/.35)}
 .row{display:flex;gap:8px}.row>*{flex:1 1 0}.dim,small{color:var(--dim)}small{font-size:13px}
 
-header{display:flex;align-items:center;gap:12px;padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto}
 #logo{margin-right:auto;font-size:18px;color:var(--cy);text-shadow:0 0 12px rgb(0 229 255/.6)}#codebox{color:var(--dim)}#code{color:var(--ye);letter-spacing:.08em;font-size:18px}
 #leave{min-height:44px;padding:4px 12px;font-size:14px}
 #net{background:var(--pk);color:#14000a;font-weight:700;padding:8px 16px;text-align:center}
@@ -57,7 +57,7 @@ h2 span{color:var(--dim);font-weight:500}.list{display:grid;gap:4px}
 .list .me{border-color:var(--ye)}.list b{overflow-wrap:anywhere}.list input{flex:1 1 100px;margin-left:-6px;min-height:44px;padding:4px 8px}.list button{padding:4px 12px;font-size:14px;min-height:44px;--f:var(--panel)}
 .list .empty{border-left-style:dashed;border-color:var(--line);color:#7d7f9c;background:none}
 #watchbox,#hosttools{display:grid;gap:8px}#start{min-height:58px;font-size:20px}
-#games{display:grid;gap:8px}.gamebox{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;width:100%;opacity:1!important}.gamebox strong{font-size:22px}.gamebox small{font-weight:500}.coverrow{display:flex;gap:6px;margin-bottom:6px}
+#levels button{flex:1 1 auto;padding-inline:6px;font-size:15px}#fill p{margin-bottom:6px}#games{display:grid;gap:8px}.gamebox{display:grid;gap:4px;justify-items:start;text-align:left;padding:14px;width:100%;opacity:1!important}.gamebox strong{font-size:22px}.gamebox small{font-weight:500}.coverrow{display:flex;gap:6px;margin-bottom:6px}
 summary{cursor:pointer;font-weight:700;min-height:40px;line-height:40px;color:var(--cy)}#rules{display:grid;gap:8px;padding-left:22px;list-style:decimal;color:#d5d7ee}
 
 /* tiles */
@@ -70,23 +70,38 @@ button.tile{padding:0;min-height:0;clip-path:none;isolation:auto}button.tile::be
 .coin{font-weight:700;color:var(--ye);white-space:nowrap}.coin::before{content:'';display:inline-block;width:.72em;height:.72em;border-radius:50%;border:2px solid var(--ye);margin-right:4px;vertical-align:-.04em;background:radial-gradient(var(--ye) 30%,transparent 34%)}
 .no{display:inline-grid;place-items:center;flex:none;width:21px;height:21px;border-radius:3px;background:var(--p);color:#07070b;font-size:14px;line-height:1}.no.huge{width:64px;height:64px;font-size:42px;border-radius:8px;box-shadow:0 0 26px var(--p)}
 
-/* Chain Auction */
+/* Chain Auction: six seats round a table. pos0 is the bottom seat, then clockwise. */
 #play{display:flex;flex-direction:column}#table{flex:1;display:grid}
-.chain{display:grid;gap:10px;grid-template-rows:auto auto 1fr auto auto}
-#c-top{display:flex;align-items:center;gap:8px;min-height:26px}#c-top b{font-size:18px}#c-top span{color:var(--dim)}#c-clock{margin-left:auto;font-weight:700;font-size:20px;color:var(--gr);font-variant-numeric:tabular-nums}#c-clock.low{color:var(--pk)}
-.rounds{display:flex;gap:3px}.rounds i{width:7px;height:16px;background:var(--line);transform:skewX(-14deg)}.rounds .full{background:var(--cy)}.rounds .now{background:var(--ye);box-shadow:0 0 8px var(--ye)}
-.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.pl{--f:var(--panel);padding:7px 9px 8px;display:grid;gap:6px}.pl>div{display:flex;align-items:center;gap:4px}.pl strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:2px}.pl .coin{margin-left:auto}.pl small{flex:none}
-.pl.turn{--b:var(--p);--f:color-mix(in srgb,var(--p) 17%,#0c0c14)}.pl.turn::before{inset:2.5px}.pl.out{opacity:.62}
-.hand{min-height:29px}.hand em{margin-left:auto;font-style:normal;font-weight:700;color:var(--dim);font-size:15px}.hand .lead{color:#07070b;background:var(--ye);padding:1px 8px;font-size:17px}.hand .ok{color:var(--gr)}
-#c-mid:empty{min-height:0!important}#c-mid{display:grid;align-content:center;gap:10px;min-height:128px}
-.pool{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;justify-items:center;max-width:560px;width:100%;margin:auto}
-.line{display:flex;align-items:baseline;justify-content:center;gap:10px;text-align:center;font-size:18px}.line strong{font-size:38px;line-height:1;color:var(--ye);text-shadow:0 0 18px rgb(252 238 10/.5)}
-.offers{display:grid;gap:8px;align-content:start}.offers>.dim{text-align:center}.offer{padding:9px 12px;display:grid;gap:8px;--f:var(--panel)}.offer.forme{--b:var(--ye)}.offer p{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.done{color:var(--gr);font-size:15px}
-.about{display:grid;gap:10px;text-align:center}.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.chips>*{display:grid;justify-items:center;gap:4px;align-content:start}.chips small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.pickers button{--c:7px;padding:6px 3px}
+.chain{display:grid;gap:10px;align-content:start}#c-players{display:contents}
+.felt{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0;align-items:center;padding-bottom:4px}
+.felt::before,.felt::after{content:'';position:absolute;z-index:-1;pointer-events:none}
+.felt::before{inset:30px 6px 34px;border-radius:170px;border:9px solid #1a1a28;background:radial-gradient(closest-side,#17313a,#0d1720 62%,#0a0d15);box-shadow:0 0 0 1.5px var(--cy),0 0 26px rgb(0 229 255/.38),inset 0 0 0 1.5px var(--pk),inset 0 0 26px rgb(255 79 163/.3)}
+.felt::after{inset:52px 28px 56px;border-radius:150px;border:1.5px solid rgb(0 229 255/.2)}
+.pl{--f:#11111b;width:clamp(116px,31.4vw,236px);padding:6px 7px 7px;display:grid;gap:5px}
+.pos0{grid-area:5/1/6/3;justify-self:center}.pos1{grid-area:4/1}.pos5{grid-area:4/2;justify-self:end}.pos2{grid-area:2/1;margin-top:-34px}.pos4{grid-area:2/2;justify-self:end;margin-top:-34px}.pos3{grid-area:1/1/2/3;justify-self:center}.pos2,.pos4{align-self:start}.pos1,.pos5{align-self:end}.watch .pos1,.watch .pos5{margin-bottom:-34px}#c-mid{grid-area:3/1/4/3}
+.pl.me{width:auto;min-width:min(270px,76vw);padding:8px 12px 10px}
+.nm{display:flex;align-items:center;gap:4px}.nm strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.nm .coin,.nm .score{margin-left:auto}.nm small{flex:none;color:var(--pk)}.score{font-size:22px;line-height:1;color:var(--p)}
+.pl .no{width:18px;height:18px;font-size:13px}.pl .coin{font-size:15px}.pl.me strong{font-size:18px}.pl.me .coin{font-size:21px}
+.pl.turn{--b:var(--p);--f:color-mix(in srgb,var(--p) 20%,#0c0c14)}.pl.turn::before,.pl.best::before{inset:2.5px}.pl.best{--b:var(--p)}.pl.done{--b:var(--gr)}.pl.out{--f:#0c0c12}.pl.out .nm,.pl.out .hand{opacity:.55}
+.hand{display:flex;gap:3px;align-items:center;min-height:25px}.hand .tile:not(.m){width:19px;height:25px;font-size:14px}.pl.me .hand{gap:6px;justify-content:center}.pl.me .hand em{margin-left:6px}
+.hand em{margin-left:auto;font-style:normal;font-weight:700;color:var(--dim);font-size:14px;line-height:1.3}.hand .lead{color:#07070b;background:var(--ye);padding:0 6px;font-size:16px}.nm .ok{color:var(--gr);font-style:normal;font-weight:700}
+.res{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;line-height:1.2}.res b{color:var(--p)}
+.rings{display:flex;gap:3px}.rings i{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;border:2px solid var(--p);background:#07070b;font:700 12px/1 'Chakra Petch',sans-serif}.me .rings{justify-content:center;gap:6px}.me .rings i,.thinks i{width:28px;height:28px;font-size:16px}
+.rings .hit{background:var(--p);color:#07070b}.rings .miss{opacity:.5}
+#c-mid{display:grid;align-content:center;justify-items:center;gap:8px;min-height:148px;padding:6px 22px;text-align:center}#c-mid>*{width:100%}
+.phase{display:flex;align-items:center;justify-content:center;gap:8px}.phase b{font-size:17px}.phase>span:last-child{color:var(--dim)}
+.rounds{display:flex;gap:3px}.rounds i{width:6px;height:14px;background:#3a3a55;transform:skewX(-14deg)}.rounds .full{background:var(--cy)}.rounds .now{background:var(--ye);box-shadow:0 0 8px var(--ye)}
+#c-clock{font-weight:700;font-size:40px;line-height:1;color:var(--gr);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgb(57 255 136/.45)}#c-clock.low{color:var(--pk);text-shadow:none}
+.pool{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;justify-items:center;max-width:600px}
+.line{display:flex;align-items:baseline;justify-content:center;gap:8px;font-size:17px;line-height:1.2}.line strong{font-size:32px;line-height:1;color:var(--ye);text-shadow:0 0 18px rgb(252 238 10/.5)}#c-mid .dim{font-size:14px;line-height:1.3}
+.trades{display:grid;gap:5px}.trades h3{margin:0;font-size:14px;color:var(--dim)}.trades ul{display:grid;gap:5px}
+.swap{display:flex;align-items:center;justify-content:center;gap:7px;background:rgb(10 10 18/.86);border:1.5px dashed #4a4a68;border-radius:5px;padding:4px 6px}.swap.done{border:1.5px solid rgb(57 255 136/.55)}.swap>span{display:flex;align-items:center;gap:4px}.swap .tile{width:22px;height:26px;font-size:15px}.swap .no{width:19px;height:19px;font-size:13px}.swap strong{display:none;white-space:nowrap}.for{color:var(--gr)}.x{min-height:36px;min-width:36px;padding:0;--c:6px}
+#c-mid .trades:has(+.trades){margin-bottom:4px}[data-p=bid] #c-mid .trades,[data-p=pick] #c-mid .trades,[data-p=guess] #c-mid .trades,[data-p=build] #c-mid .trades{display:none}
+.offer{display:grid;gap:8px}.offer .swap{border:0;background:none;font-size:18px;padding:0}.offer .swap strong,#c-trades .swap strong{display:inline}.offer .swap .tile{width:30px;height:34px;font-size:18px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.chips>*{display:grid;justify-items:center;gap:4px;align-content:start}.chips small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.pickers button{--c:7px;padding:6px 3px}
 #c-dock{--e:var(--line);position:sticky;bottom:0;z-index:1;margin:0 calc(-1*max(12px,env(safe-area-inset-left)));padding:10px 14px max(12px,env(safe-area-inset-bottom));background:#0d0d15;border-top:2px solid var(--e);display:grid;gap:10px}
 #c-dock.hot{--e:var(--ye);box-shadow:0 -14px 34px rgb(252 238 10/.13)}
-.own{display:flex;align-items:center;gap:6px}.own .tiles{display:flex;gap:6px}.own .coin{margin-left:auto;font-size:24px}.wait{min-height:46px;display:grid;align-items:center;color:#d5d7ee}.ask{font-weight:700}
+.wait{min-height:46px;display:grid;align-items:center;color:#d5d7ee}.ask{font-weight:700;display:flex;align-items:center;gap:5px;min-height:30px}
 .step{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;text-align:center}.step button{padding:0;font-size:24px;--c:7px}.step output{font-weight:700;font-size:22px}.bidrow{grid-column:1/-1}.bidrow .step{flex:1.35}.bidrow button{padding-inline:6px}.bidrow>button{min-height:54px;font-size:18px}
 #more{flex:.6;padding-inline:4px}.wide{min-height:54px;font-size:18px}.hint{font-size:14px;text-align:center}
 .trader{display:grid;gap:10px}.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sides p{color:var(--dim)}.sides .tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
@@ -94,20 +109,38 @@ button.tile{padding:0;min-height:0;clip-path:none;isolation:auto}button.tile::be
 .keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.keys button{padding:0;font-size:20px;--c:7px}
 .thinks{display:flex;align-items:center;justify-content:space-between;gap:4px}.thinks>span{display:flex;align-items:center;gap:3px}.thinks small{color:var(--ink)}.maker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;justify-items:center;max-width:460px;width:100%;margin:auto}.equals{display:flex;align-items:baseline;justify-content:center;gap:12px}.equals strong{font-size:30px;line-height:1.1;color:var(--gr);text-shadow:0 0 16px rgb(57 255 136/.45)}
 #c-log{color:var(--dim)}#c-log ol{display:grid;gap:4px;font-size:15px;padding-bottom:10px}#c-log summary{color:var(--dim)}
-.won{text-align:center;font-size:clamp(34px,10vw,56px);line-height:1.05;margin:10px 0;color:#fff;text-shadow:0 0 8px var(--pk),0 0 30px var(--pk)}
-.results{display:grid;gap:8px;width:100%;max-width:720px;margin:auto}.results li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border-left:4px solid var(--p);padding:10px 12px;animation:in .45s both;animation-delay:calc((5 - var(--d))*.35s)}
-.results .me{background:#1d1d2c}.place{font-size:28px;line-height:1}.total{font-size:38px;line-height:1;color:var(--p)}.who,.sum,.parts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.sum{margin:6px 0}.sum>span:last-child{margin-left:4px;font-weight:700}.parts{gap:2px 12px;color:var(--dim);font-size:14px}
+.won{font-size:clamp(26px,7.5vw,34px);line-height:1.05;color:#fff;text-shadow:0 0 8px var(--pk),0 0 30px var(--pk)}
+.ranks{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.ranks th{font-weight:500;font-size:13px;color:var(--dim);padding:0 0 4px 7px;text-align:right}.ranks th:first-child{text-align:left;padding-left:0}
+.ranks td{padding:4px 0 4px 7px;text-align:right;border-top:1px solid rgb(255 255 255/.12)}.ranks td:first-child{padding-inline:3px;text-align:left;font-weight:700}.ranks td:nth-child(2){max-width:0;width:99%;text-align:left}.ranks td:last-child{font-size:20px;font-weight:700;line-height:1;color:var(--p)}.ranks .no{width:19px;height:19px;font-size:13px}
+.ranks tbody tr{animation:in .45s both;animation-delay:calc((5 - var(--d))*.35s)}.ranks .me td{background:rgb(255 255 255/.08)}
 #after{display:grid;gap:8px;width:100%;max-width:720px;margin:12px auto 0}#after .go{min-height:58px;font-size:20px}#wait:empty,#eyes:empty,#need:empty{display:none}#wait,#need{color:var(--dim)}#eyes{color:var(--dim);font-size:14px}
 dialog{--b:var(--ye);--f:#101019;--c:20px;color:var(--ink);padding:26px 24px;width:min(340px,calc(100vw - 40px));text-align:center}dialog[open]{display:grid;gap:18px}dialog::backdrop{background:rgb(4 4 8/.86)}#introtext{display:grid;justify-items:center;gap:10px}#introtext p:last-child{color:var(--dim)}
 
 @keyframes buzz{0%,91%,94%,100%{opacity:1}92%,95%{opacity:.45}}@keyframes ready{to{box-shadow:0 0 18px var(--t),inset 0 0 12px var(--t)}}@keyframes in{from{opacity:0;transform:translateX(-18px)}}
-@media(max-height:720px){#joinform{margin-top:28vh;gap:6px}.hero{padding-top:max(24px,env(safe-area-inset-top))}.or{margin-top:4px}#c-mid{min-height:104px}.chain{gap:8px}}
+@media(max-height:720px){#joinform{margin-top:28vh;gap:6px}.hero{padding-top:max(24px,env(safe-area-inset-top))}.or{margin-top:4px}#c-mid{min-height:126px}.felt{gap:7px 0}}
 @media(min-width:860px){
  #home{flex-direction:row;align-items:center;justify-content:space-between;gap:40px;padding:0 6vw}#scene svg{width:138%;left:-38%}#scene::after{background:linear-gradient(transparent 70%,var(--bg))}.hero{margin:0;align-self:flex-start;text-align:left;padding-top:8vh}.hero p{margin-left:0;font-size:20px}#joinform{margin:0;width:400px;flex:none;padding:22px;background:rgb(10 10 18/.94);border:1.5px solid var(--line)}
- #lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-top:12px}.codepanel{grid-column:1/-1}
- #play .chain{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:14px 24px;align-content:start}#c-top,#c-log{grid-column:1/-1}.players{grid-row:2/4;gap:10px;align-content:start}
- .chain:has(.players[hidden])>#c-mid{grid-column:1/-1}.pl{padding:14px;gap:12px}.pl strong{font-size:18px}.hand .tile{width:40px;height:46px;font-size:23px}.hand{min-height:46px}.pl .coin{font-size:20px}
- #c-dock{margin:0;border:1.5px solid var(--e);padding:18px;position:static;align-self:start}#c-mid{min-height:190px}}
+ #lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-top:12px}.codepanel{grid-column:1/-1}}
+@media(max-width:599px){.pl:not(.me) .ok{position:absolute;opacity:0}.pl:not(.me) .res{font-size:13px;white-space:nowrap}.pl:not(.me) .res small{font-size:12px}}
+@media(max-width:379px){#logo{font-size:16px}#codebox{font-size:13px}.pl:not(.me) .hand,.pl:not(.me) .rings{gap:2px}.pl:not(.me) .hand .tile{width:18px;font-size:13px}.pl:not(.me) .rings i{width:18px;height:18px}.pl:not(.me) .res{font-size:12px}}
+/* tablets: bigger everything, and names on the trades */
+@media(min-width:600px){
+ .swap strong{display:inline}.swap .tile{width:28px;height:33px;font-size:18px}.pl{padding:10px 12px 12px;gap:8px}.nm{gap:7px}.nm strong{font-size:19px}.pl .no{width:24px;height:24px;font-size:16px}.pl .coin{font-size:20px}.score{font-size:32px}
+ .hand{gap:6px;min-height:42px}.hand .tile:not(.m),.pl.me .hand .tile{width:36px;height:42px;font-size:21px}.hand em{font-size:18px}.hand .lead{font-size:22px;padding:0 10px}.res{font-size:18px}
+ .rings{gap:6px}.rings i,.me .rings i{width:32px;height:32px;font-size:18px;border-width:2.5px}.me .rings{justify-content:flex-start}
+ .phase b{font-size:24px}.phase>span:last-child{font-size:18px}.line{font-size:22px}.line strong{font-size:46px}#c-clock{font-size:64px}#c-mid .dim,.trades h3{font-size:16px}#c-mid{gap:14px}.pool{gap:10px}
+ .won{font-size:44px}.ranks{font-size:19px;max-width:620px;margin:auto}.ranks th{font-size:15px}.ranks td{padding-block:7px}.ranks td,.ranks th{padding-left:18px}.ranks td:last-child{font-size:26px}
+ .felt{gap:22px 0}.felt::before{inset:54px 24px 60px;border-radius:300px;border-width:14px}.felt::after{inset:88px 58px 94px;border-radius:270px}.pos2,.pos4{margin-top:-62px}.pos1,.pos5,.watch .pos1,.watch .pos5{margin-bottom:-62px}.pl.me{width:236px;min-width:0}.pl.me .hand{justify-content:flex-start}#c-mid{padding:10px 50px;min-height:300px}
+ .watch .felt{min-height:calc(100dvh - 130px);grid-template-rows:auto auto 1fr auto auto}
+ #c-dock{margin:0 auto;width:100%;max-width:680px;border:2px solid var(--e)}}
+/* iPad on its side and wider: a long table, two seats a side and one at each end */
+@media(min-width:960px){
+ #play{max-width:1360px;padding-top:0}.felt{grid-template-columns:236px minmax(0,1fr) minmax(0,1fr) 236px;grid-template-rows:auto 1fr auto;gap:12px 0;min-height:calc(100dvh - 210px)}.watch .felt,[data-p=over] .felt{min-height:calc(100dvh - 84px);grid-template-rows:auto 1fr auto}
+ .pl,.pl.me,.watch .pl{width:236px;margin:0;align-self:center;justify-self:center}.pl.me{padding:10px 12px 12px}
+ .pl.pos0{grid-area:3/3;align-self:end}.pl.pos1{grid-area:3/2;align-self:end}.pos2{grid-area:2/1}.pl.pos3{grid-area:1/2;align-self:start}.pl.pos4{grid-area:1/3;align-self:start}.pos5{grid-area:2/4}#c-mid{grid-area:2/2/3/4;padding:4px 22px;min-height:0;gap:10px}
+ .felt::before{inset:52px 70px;border-radius:999px}.felt::after{inset:84px 104px;border-radius:999px}
+ #c-mid .trades{display:grid!important}.trades ul{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}#c-trades{display:none}.ranks td{padding-block:5px}}
+@media(min-width:960px) and (max-height:820px){.pl,.pl.me{padding:8px 11px 9px;gap:5px}.hand{min-height:38px}.hand .tile:not(.m),.pl.me .hand .tile{width:35px;height:38px}.rings i,.me .rings i{width:28px;height:28px;font-size:16px}.score{font-size:28px}.ranks td{padding-block:2px}.won{font-size:36px}.felt{gap:8px 0}#c-mid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <header><b id="logo">Game Shelf</b><span id="codebox" hidden>Party <b id="code"></b></span><button id="leave" hidden>Leave</button></header>
@@ -130,7 +163,7 @@ dialog{--b:var(--ye);--f:#101019;--c:20px;color:var(--ink);padding:26px 24px;wid
   <section class="panel codepanel"><p>Party code</p><b id="bigcode"></b><button id="share" class="alt">Share invite link</button></section>
   <section class="panel"><h2>Players <span id="count"></span></h2><ul id="people" class="list"></ul>
     <div id="watchbox"><h2>Watching</h2><ul id="watchers" class="list"></ul></div>
-    <div id="hosttools"><button id="fill">Fill empty seats with bots</button><button id="start" class="go">Start game</button></div><p id="need"></p></section>
+    <div id="hosttools"><div id="fill"><p>Fill empty seats with bots</p><div id="levels" class="row"></div></div><button id="start" class="go">Start game</button></div><p id="need"></p></section>
   <section class="panel"><h2>Game</h2><div id="games"></div><p id="blurb"></p><details><summary>How to play</summary><ol id="rules"></ol></details></section>
 </main>
 <main id="play" hidden><div id="table"></div>
@@ -187,7 +220,7 @@ const scene = () => {
 <script>// Chain Auction rules. Pure functions on a plain JSON state, so they can be tested without a browser.
 // Seat 0 is player 1, seat 5 is player 6. The host keeps the full state; view() is what one seat may see.
 const Chain = (() => {
-  const N = 6, COINS = 20, TRADE_MS = 120000, OPS = ['+', '+', '−', '−', '×', '÷'], POINTS = [20, 15, 11, 8, 6, 5];
+  const N = 6, COINS = 20, TRADE_MS = 20 * 60000, OPS = ['+', '+', '−', '−', '×', '÷'], POINTS = [20, 15, 11, 8, 6, 5];
   const rand = n => { const b = new Uint32Array(1), top = 4294967296 - 4294967296 % n; do crypto.getRandomValues(b); while (b[0] >= top); return b[0] % n; };
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const deck = () => shuffle(Array.from({ length: 12 }, (_, i) => i + 1));
@@ -311,7 +344,7 @@ const Chain = (() => {
     if (!isInt(seat) || seat < 0 || seat >= N || !a || !Object.hasOwn(DO, a.t) || !DO[a.t](s, seat, a)) return false;
     s.seq++; return true;
   }
-  const more = s => { if (s.phase !== 'trade') return false; s.ends = Math.max(s.ends, Date.now()) + 60000; return true; };
+  const more = s => { if (s.phase !== 'trade') return false; s.ends = Math.max(s.ends, Date.now()) + 5 * 60000; return true; };
 
   const nums = (s, seat, e = s.eq[seat]) => e.n.map(id => id === 'S' ? s.secret[seat] : s.tiles.find(t => t.id === id).v);
   const ops = (s, seat, e = s.eq[seat]) => e.o.map(id => s.tiles.find(t => t.id === id).v);
@@ -347,9 +380,10 @@ const Chain = (() => {
 
   /* ---------- bots ---------- */
   const PERM = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
-  function best(n, o) {
+  const WAYS = PERM.flatMap(p => [[p, [0, 1]], [p, [1, 0]]]);
+  function best(n, o, tries = 12) {
     let top = null;
-    for (const p of PERM) for (const q of [[0, 1], [1, 0]]) {
+    for (const [p, q] of tries < 12 ? shuffle(WAYS).slice(0, tries) : WAYS) {
       const v = value(p.map(i => n[i]), q.map(i => o[i])); if (!top || points(v) > points(top.v) || points(v) === points(top.v) && closer(v, top.v) < 0) top = { v, p, q };
     }
     return top;
@@ -371,25 +405,33 @@ const Chain = (() => {
     return worth([s.secret[seat], ...l.filter(t => t.k === 'num').map(t => t.v)], l.filter(t => t.k === 'op').map(t => t.v));
   }
   // `away` is a person who has dropped out: play safely and never spend their coins.
-  function bot(s, seat, away) {
+  // Levels: 0 beginner, 1 intermediate, 2 hard. Only hard bots work out what every tile is really worth.
+  const EASY = { '+': 3, '−': 2, '×': 1, '÷': 0 };
+  function bot(s, seat, away, level = 2) {
+    if (away) level = 2;
     const r = () => rand(1000) / 1000, h = holds(s, seat);
+    // What a tile seems worth. Intermediate bots misjudge it, and don't trust dividing.
+    const like = t => level === 2 ? plus(h, t) + r() / 10 : level === 1 ? plus(h, t) + r() * 7 - (t.v === '÷' ? 4 : 0) : (EASY[t.v] ?? 1.5) + r() * 3;
     if (s.phase === 'bid') {
       if (away) return { t: 'pass' };
       s.mind ||= fill(null);
       if (s.mind[seat] === null) {
-        const u = pool(s).map(t => plus(h, t)).sort((a, b) => b - a), mean = u.reduce((a, b) => a + b) / u.length;
-        s.mind[seat] = Math.min(Math.round((u[0] - (u[1] + mean) / 2) * (.8 + r() * .6) + r() * 2), Math.ceil(s.coins[seat] * .6));
+        const u = pool(s).map(like).sort((a, b) => b - a), mean = u.reduce((a, b) => a + b) / u.length, edge = u[0] - (u[1] + mean) / 2;
+        s.mind[seat] = level === 0 ? (rand(5) ? rand(4) : 4 + rand(4)) : Math.min(Math.round(edge * (.8 + r() * .6) * (level === 1 ? .7 : 1) + r() * 2), Math.ceil(s.coins[seat] * .6));
       }
       const n = (s.high?.amount || 0) + 1; return n <= s.mind[seat] && n <= s.coins[seat] ? { t: 'bid', n } : { t: 'pass' };
     }
-    if (s.phase === 'pick') { let top; for (const t of pool(s)) { const u = plus(h, t) + r() / 10; if (!top || u > top.u) top = { u, t }; } return { t: 'pick', id: top.t.id }; }
+    if (s.phase === 'pick') { let top; for (const t of pool(s)) { const u = like(t); if (!top || u > top.u) top = { u, t }; } return { t: 'pick', id: top.t.id }; }
     if (s.phase === 'trade') {
       const now = worth(...h), o = s.offers.find(o => o.to === seat);
-      if (o) return { t: 'answer', id: o.id, yes: !away && after(s, seat, o.get, o.give) - now + o.pay >= 1 };
+      if (o) {
+        const gain = after(s, seat, o.get, o.give) - now + o.pay;
+        return { t: 'answer', id: o.id, yes: !away && (level === 2 ? gain >= 1 : level === 1 ? gain + (r() - .5) * 10 >= 1 : o.pay >= 0 && r() < (o.pay > 0 ? .75 : .4)) };
+      }
       if (!away && !s.asked[seat]) {
         s.asked[seat] = true; let top = null;
-        for (let to = 0; to < N; to++) if (to !== seat) for (const a of hand(s, seat)) for (const b of hand(s, to)) if (a.k === b.k && a.v !== b.v) {
-          const gain = after(s, seat, [a.id], [b.id]) - now + r() / 10; if (!top || gain > top.gain) top = { gain, a, b, to };
+        if (level === 2 || level === 1 && rand(2)) for (let to = 0; to < N; to++) if (to !== seat) for (const a of hand(s, seat)) for (const b of hand(s, to)) if (a.k === b.k && a.v !== b.v) {
+          const gain = after(s, seat, [a.id], [b.id]) - now + r() * (level === 1 ? 5 : .1); if (!top || gain > top.gain) top = { gain, a, b, to };
         }
         if (top?.gain >= 3) return { t: 'offer', to: top.to, give: [top.a.id], get: [top.b.id], pay: Math.min(s.coins[seat], 1 + Math.floor(top.gain / 3)) };
       }
@@ -399,15 +441,18 @@ const Chain = (() => {
       t: 'guess', g: s.secret.map((_, i) => {
         if (i === seat) return null; let top = null;
         for (let n = 1; n <= 12; n++) if (n !== s.secret[seat]) {
-          const u = points(best([n, ...hand(s, i, 'num').map(t => t.v)], hand(s, i, 'op').map(t => t.v)).v) + r() * 9; if (!top || u > top.u) top = { u, n };
+          const sums = points(best([n, ...hand(s, i, 'num').map(t => t.v)], hand(s, i, 'op').map(t => t.v)).v), u = level ? sums + r() * (level === 2 ? 9 : 40) : r(); if (!top || u > top.u) top = { u, n };
         } return top.n;
       })
     };
-    const n = ['S', ...hand(s, seat, 'num').map(t => t.id)], o = hand(s, seat, 'op').map(t => t.id), b = best(h[0], h[1]);
+    // Hard bots try every arrangement, the others only a few.
+    const n = ['S', ...hand(s, seat, 'num').map(t => t.id)], o = hand(s, seat, 'op').map(t => t.id), b = best(h[0], h[1], [2, 3, 12][level]);
     return { t: 'build', n: b.p.map(i => n[i]), o: b.q.map(i => o[i]) };
   }
+  // During trading, someone who has dropped out only counts as done once everyone still here is done.
+  const hold = (s, here) => s.phase === 'trade' && s.ready.some((r, i) => !r && here(i));
   const botMs = s => ({ bid: 1100, pick: 1200, trade: 1500, guess: 700, build: 2600 })[s.phase];
-  return { N, COINS, POINTS, value, whole, points, closer, rank, create, act, more, view, waiting, timer, bot, botMs, hand, pool, fair, shuffle, best };
+  return { N, COINS, POINTS, value, whole, points, closer, rank, create, act, more, view, waiting, timer, bot, botMs, hold, hand, pool, fair, shuffle, best };
 })();
 if (typeof module !== 'undefined') module.exports = Chain;
 </script>
@@ -421,14 +466,14 @@ if (typeof module !== 'undefined') module.exports = Chain;
   const list = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
 
   GAMES.push({
-    id: 'chain', name: 'Chain Auction', min: 6, max: 6, time: 'about 30 min',
+    id: 'chain', name: 'Chain Auction', min: 6, max: 6, time: '30 to 90 min', levels: ['Beginner', 'Intermediate', 'Hard'],
     blurb: 'Bid for tiles, trade with friends, guess their secret numbers and build a sum as close to 10 as you can.',
     rules: [
       'Everyone gets a secret number from 1 to 12 and 20 coins. All six secret numbers are different.',
       'There are four auctions. Rounds 1 and 3 are for operations: two +, two −, one × and one ÷. Rounds 2 and 4 are for the numbers 1 to 12, six at a time.',
       'You’re bidding to pick first. Bidding goes round in player order, and each bid must beat the last. Once you pass, you’re out of that auction. Only the winner pays.',
       'The winner picks a tile, then everyone else picks for free in descending player number. The winner also opens the next auction. If nobody bids, whoever opened picks first for free.',
-      'After each round you can trade tiles and coins. Swap an operation for an operation and a number for a number, so everyone keeps the same count. Secret numbers can’t be traded.',
+      'After each round there are up to 20 minutes to trade tiles and coins. It ends early once everyone is done. Swap an operation for an operation and a number for a number, so everyone keeps the same count. Secret numbers can’t be traded.',
       'After round 4, everyone guesses everyone else’s secret number. Then, from player 6 down to player 1, the guesses about each player are shown and that player builds an equation from all five tiles.',
       '× and ÷ are worked out before + and −, with no brackets. Decimals are cut off, so 10.75 counts as 10.',
       'Equation points: 10 scores 20. 9 or 11 scores 15. 8 or 12 scores 11. 7 or 13 scores 8. 6 or 14 scores 6. 5 or 15 scores 5. Anything else scores 0.',
@@ -436,60 +481,71 @@ if (typeof module !== 'undefined') module.exports = Chain;
       'Ties go to the equation closer to 10. If two are equally close, the lower one wins.'
     ],
     cover: () => html`<span class="coverrow">${['?', '×', 3, '−', 5].map(v => tile(v, 'm'))}</span>`,
-    create: C.create, act: C.act, more: C.more, view: C.view, waiting: C.waiting, bot: C.bot, botMs: C.botMs, timer: C.timer,
+    create: C.create, act: C.act, more: C.more, view: C.view, waiting: C.waiting, bot: C.bot, botMs: C.botMs, hold: C.hold, timer: C.timer,
     over: s => s.phase === 'over', winners: s => s.results.filter(r => r.place === 1).map(r => r.seat),
 
     mount(root, api) {
-      root.innerHTML = '<div class="chain"><div id="c-top"></div><div id="c-players" class="players"></div><section id="c-mid"></section><section id="c-dock"></section><details id="c-log"><summary>History</summary><ol></ol></details></div>';
-      const [top, players, mid, dock, log] = ['c-top', 'c-players', 'c-mid', 'c-dock', 'c-log'].map(i => document.getElementById(i));
+      root.innerHTML = '<div class="chain"><div class="felt"><div id="c-players"></div><section id="c-mid"></section></div><section id="c-dock"></section><section id="c-trades"></section><details id="c-log"><summary>History</summary><ol></ol></details></div>';
+      const [players, mid, dock, past, log] = ['c-players', 'c-mid', 'c-dock', 'c-trades', 'c-log'].map(i => document.getElementById(i)), box = root.firstChild;
       let s, me, names, people, host, key = '', due = 0, hidden = false;
       let amount = 1, draft = null, guess = Array(6).fill(0), target = 0, eq = null, sel = -1;
 
       const name = i => i === me ? 'You' : names[i], turn = () => s.turn === me && me >= 0;
       const mine = k => C.hand(s, me, k), byId = id => id === 'S' ? (s.secret[me] ?? '?') : s.tiles.find(t => t.id === id).v;
-      const badge = i => html`<b class="no" style="--p:${NEON[i]}">${i + 1}</b>`;
-      const inEq = i => { const e = s.eq[i], v = id => id === 'S' ? (s.secret[i] ?? '?') : s.tiles.find(t => t.id === id).v; return [e.n[0], e.o[0], e.n[1], e.o[1], e.n[2]].map(id => html`<span class="tile ${id === 'S' ? 'sec' : kind(v(id))}">${v(id)}</span>`); };
+      const badge = i => html`<b class="no" style="--p:${NEON[i]}">${i + 1}</b>`, neg = v => String(v).replace('-', '−');
+      const nth = n => n + (['', 'st', 'nd', 'rd'][n] || 'th');
+      const cell = (i, id, size) => id !== 'S' ? tile(s.tiles.find(t => t.id === id).v, size)
+        : i === me && s.phase !== 'over' ? html`<button id="peek" class="tile sec ${size}" data-a="peek" aria-label="${hidden ? 'Show' : 'Hide'} your secret number">${hidden ? '?' : s.secret[me]}</button>`
+        : html`<span class="tile sec ${size}">${s.secret[i] ?? '?'}</span>`;
 
-      function card(i) {
-        const p = s.phase, cls = [s.turn === i && 'turn', p === 'bid' && s.passed[i] && 'out', i === me && 'me'].filter(Boolean).join(' ');
+      // One player's place at the table. Seats run clockwise, with your own at the bottom.
+      function seat(i) {
+        const p = s.phase, own = i === me, pos = (i - (me < 0 ? 3 : me) + 6) % 6, r = p === 'over' && s.results.find(r => r.seat === i), size = own ? 'm' : '';
         const tag = p === 'bid' ? (s.high?.seat === i ? html`<em class="lead">${s.high.amount}</em>` : s.passed[i] ? html`<em>pass</em>` : s.bids[i] ? html`<em>${s.bids[i]}</em>` : '')
-          : p === 'trade' && s.ready[i] || p === 'guess' && s.guessed[i] ? html`<em class="ok" aria-label="Ready">✓</em>` : '';
-        const hand = s.eq[i] ? inEq(i) : [tile('?'), ...C.hand(s, i, 'num').map(t => tile(t.v)), ...C.hand(s, i, 'op').map(t => tile(t.v))];
-        return html`<div class="pl ${cls}" style="--p:${NEON[i]}"><div>${badge(i)}<strong>${name(i)}</strong>${people[i].kind === 'bot' ? html`<small>bot</small>` : people[i].on ? '' : html`<small>away</small>`}${coin(s.coins[i])}</div><div class="hand">${hand}${tag}</div></div>`;
+          : '', ok = p === 'trade' && s.ready[i] || p === 'guess' && s.guessed[i];
+        const e = s.eq[i], row = e ? [e.n[0], e.o[0], e.n[1], e.o[1], e.n[2]] : ['S', ...C.hand(s, i, 'num').map(t => t.id), ...C.hand(s, i, 'op').map(t => t.id)];
+        // Guesses about this player stay beside their tiles until the end, each in the guesser's colour.
+        const said = s.guess.map((g, j) => j === i ? null : p === 'guess' && j === me && !g ? guess[i] || null : g?.[i] ?? null);
+        const rings = said.some(Boolean) ? html`<div class="rings" aria-label="Guesses">${said.map((g, j) => g ? html`<i class="${r ? (g === s.secret[i] ? 'hit' : 'miss') : ''}" style="--p:${NEON[j]}" title="${name(j)} guessed ${g}">${g}</i>` : '')}</div>` : '';
+        return html`<div class="pl pos${pos} ${s.turn === i ? 'turn' : ''} ${p === 'bid' && s.passed[i] ? 'out' : ''} ${own ? 'me' : ''} ${ok ? 'done' : ''} ${r?.place === 1 ? 'best' : ''}" style="--p:${NEON[i]}"><div class="nm">${badge(i)}<strong>${name(i)}</strong>${ok ? html`<em class="ok" aria-label="Ready">✓</em>` : ''}${people[i].on ? '' : html`<small>away</small>`}${r ? html`<b class="score">${neg(r.total)}</b>` : coin(s.coins[i])}</div>
+          <div class="hand">${row.map(id => cell(i, id, size))}${tag}</div>${r ? html`<div class="res"><span>= ${show(r.v)}${r.v[0] % r.v[1] ? html` <small aria-label="counts as">→</small> ${neg(r.whole)}` : ''}</span><b>${nth(r.place)}</b></div>` : ''}${rings}</div>`;
       }
-      const offerText = o => {
-        const side = (l, c) => [...l.map(id => tile(byId(id))), c > 0 ? html`<span class="plus">and</span>${coin(c)}` : ''];
-        return html`<p>${badge(o.from)}<span>${name(o.from)} ${o.from === me ? 'offer' : 'offers'}</span>${side(o.give, o.pay)}<span>to ${o.to === me ? 'you' : names[o.to]} for</span>${side(o.get, -o.pay)}</p>`;
-      };
+
       const did = e => {
         if (e.t === 'won') return e.n ? `${name(e.a)} won the auction for ${coins(e.n)}` : `Nobody bid, so ${e.a === me ? 'you pick' : names[e.a] + ' picks'} first for free`;
         if (e.t === 'took') return `${name(e.a)} took ${e.v}`;
         const pay = Math.abs(e.pay), g = [...e.give, ...(e.pay > 0 ? [coins(pay)] : [])], h = [...e.get, ...(e.pay < 0 ? [coins(pay)] : [])];
         return `${name(e.a)} gave ${list(g)} to ${e.b === me ? 'you' : names[e.b]} for ${list(h)}`;
       };
+      const vals = o => ({ a: o.from, b: o.to, give: o.give.map(byId), get: o.get.map(byId), pay: o.pay });
+      const swap = (e, cls, end = '') => html`<li class="swap ${cls}"><span>${badge(e.a)}<strong>${name(e.a)}</strong>${e.give.map(v => tile(v))}${e.pay > 0 ? coin(e.pay) : ''}</span><b class="for" aria-label="for">⇄</b><span>${e.get.map(v => tile(v))}${e.pay < 0 ? coin(-e.pay) : ''}${badge(e.b)}<strong>${name(e.b)}</strong></span>${end}</li>`;
+      // Trades stay up until the next round's trading starts.
+      function trades() {
+        const r = s.phase === 'bid' || s.phase === 'pick' ? s.round - 1 : s.round, l = s.log.filter(e => e.t === 'trade' && e.r === r);
+        return s.phase === 'over' || !l.length ? '' : html`<div class="trades"><h3>${s.phase === 'trade' ? 'Trades this round' : 'Round ' + r + ' trades'}</h3><ul>${l.map(e => swap(e, 'done'))}</ul></div>`;
+      }
 
+      const PHASE = { bid: 'Auction', pick: 'Pick tiles', trade: 'Trading', guess: 'Guess the secrets', build: 'Equations' };
       function middle() {
         const p = s.phase, who = s.turn >= 0 && names[s.turn];
+        if (p === 'over') {
+          const win = s.results.filter(r => r.place === 1).map(r => r.seat);
+          return html`<h1 class="won">${win.length > 1 ? list(win.map(name)) + ' tie!' : win[0] === me ? 'You win!' : names[win[0]] + ' wins!'}</h1><table class="ranks"><thead><tr><th colspan="2">Rankings</th><th>Sum</th><th>Guess</th><th>Caught</th><th>Coins</th><th>Total</th></tr></thead><tbody>${s.results.map((r, k) => html`<tr class="${r.seat === me ? 'me' : ''}" style="--p:${NEON[r.seat]};--d:${k}"><td>${r.place}</td><td><span class="nm">${badge(r.seat)}<strong>${name(r.seat)}</strong></span></td><td>${r.eq}</td><td>${r.right ? '+' + 3 * r.right : 0}</td><td>${r.caught ? '−' + 3 * r.caught : 0}</td><td>${r.coins ? '+' + r.coins : 0}</td><td>${neg(r.total)}</td></tr>`)}</tbody></table>`;
+        }
+        const head = html`<p class="phase"><span class="rounds" aria-hidden="true">${[1, 2, 3, 4].map(i => html`<i class="${i < s.round || p === 'guess' || p === 'build' ? 'full' : i === s.round ? 'now' : ''}"></i>`)}</span><b>${PHASE[p]}</b>${'bid pick trade'.includes(p) ? html`<span>Round ${s.round} of 4</span>` : ''}</p>`;
         if (p === 'bid' || p === 'pick') {
           const can = p === 'pick' && turn(), row = s.tiles.filter(t => t.r === s.round);
           const line = p === 'bid' ? (s.high ? html`<strong>${s.high.amount}</strong><span>${s.high.seat === me ? 'You lead' : names[s.high.seat] + ' leads'} the bidding</span>` : html`<span>No bids yet. The winner picks first.</span>`)
             : html`<span>${can ? 'Pick your tile' : who + ' is picking'}</span>`;
-          return html`<div class="pool">${row.map(t => t.by !== null ? html`<span class="tile l ${t.k} gone">${t.v}<i style="--p:${NEON[t.by]}">${t.by + 1}</i></span>`
-            : can ? html`<button id="t${t.id}" class="tile l ${t.k} can" data-a="pick" data-v="${t.id}" aria-label="Pick ${t.v}">${t.v}</button>` : tile(t.v, 'l'))}</div><div class="line ${p}">${line}</div>`;
+          return html`${head}<div class="pool">${row.map(t => t.by !== null ? html`<span class="tile l ${t.k} gone">${t.v}<i style="--p:${NEON[t.by]}">${t.by + 1}</i></span>`
+            : can ? html`<button id="t${t.id}" class="tile l ${t.k} can" data-a="pick" data-v="${t.id}" aria-label="Pick ${t.v}">${t.v}</button>` : tile(t.v, 'l'))}</div><div class="line">${line}</div>${trades()}`;
         }
         if (p === 'trade') {
-          const done = s.log.filter(e => e.t === 'trade' && e.r === s.round), my = o => o.to === me ? 0 : o.from === me ? 1 : 2;
-          return html`<div class="offers">${[...s.offers].sort((a, b) => my(a) - my(b)).map(o => html`<div class="offer ${o.to === me ? 'forme' : ''}">${offerText(o)}${o.to === me ? html`<div class="row"><button id="y${o.id}" class="go" data-a="yes" data-v="${o.id}">Accept</button><button id="n${o.id}" data-a="no" data-v="${o.id}">Decline</button></div>`
-            : o.from === me ? html`<button id="n${o.id}" data-a="no" data-v="${o.id}">Take it back</button>` : ''}</div>`)}
-            ${done.map(e => html`<p class="done">${did(e)}</p>`)}${!s.offers.length && !done.length ? html`<p class="dim">No offers yet. Anyone can trade tiles and coins.</p>` : ''}</div>`;
+          const open = s.offers.filter(o => o.to !== me), none = !s.offers.length && !s.log.some(e => e.t === 'trade' && e.r === s.round);
+          return html`${head}<time id="c-clock"></time>${open.length ? html`<div class="trades"><h3>Offers waiting for an answer</h3><ul>${open.map(o => swap(vals(o), '', o.from === me ? html`<button id="n${o.id}" class="x" data-a="no" data-v="${o.id}" aria-label="Take your offer back">✕</button>` : ''))}</ul></div>` : ''}${trades()}${none ? html`<p class="dim">No trades yet this round.</p>` : ''}`;
         }
-        if (p === 'guess') return html`<div class="line"><strong>${s.guessed.filter(Boolean).length} of 6</strong><span>have locked in their guesses</span></div>`;
-        if (p === 'build' && turn()) return '';
-        if (p === 'build') return html`<div class="about"><p>Guesses at ${who}’s secret number</p><div class="chips">${s.guess.map((g, i) => i === s.turn ? '' : html`<span>${badge(i)}<small>${name(i)}</small>${tile(g[s.turn], 'm')}</span>`)}</div></div>`;
-        const win = s.results.filter(r => r.place === 1).map(r => r.seat);
-        return html`<h1 class="won">${win.length > 1 ? list(win.map(name)) + ' tie!' : win[0] === me ? 'You win!' : names[win[0]] + ' wins!'}</h1><ol class="results">${s.results.map((r, k) => html`<li style="--p:${NEON[r.seat]};--d:${k}" class="${r.seat === me ? 'me' : ''}"><b class="place">${r.place}</b><div>
-          <div class="who">${badge(r.seat)}<strong>${name(r.seat)}</strong></div><div class="sum">${inEq(r.seat)}<span>= ${show(r.v)}${r.v[0] % r.v[1] ? html`, so ${String(r.whole).replace('-', '−')}` : ''}</span></div>
-          <div class="parts"><span>Equation ${r.eq}</span><span>Guesses ${r.right ? '+' + 3 * r.right : 0}</span><span>Found out ${r.caught ? '−' + 3 * r.caught : 0}</span><span>Coins ${r.coins ? '+' + r.coins : 0}</span></div></div><b class="total">${String(r.total).replace('-', '−')}</b></li>`)}</ol>`;
+        if (p === 'guess') return html`${head}<div class="line"><strong>${s.guessed.filter(Boolean).length} of 6</strong><span>have locked in their guesses</span></div>${trades()}`;
+        return html`${head}<div class="line"><span>${turn() ? 'Your turn to build an equation' : who + ' is building an equation'}</span></div><p class="dim">The rings are everyone’s guesses, in the colour of the player who made them.</p>${trades()}`;
       }
 
       const step = (id, label, value, lo, hi) => html`<div class="step"><button id="${id}-" data-a="${id}" data-v="-1" ${lo ? 'disabled' : ''} aria-label="Less">−</button><output aria-label="${label}">${value}</output><button id="${id}+" data-a="${id}" data-v="1" ${hi ? 'disabled' : ''} aria-label="More">+</button></div>`;
@@ -504,29 +560,28 @@ if (typeof module !== 'undefined') module.exports = Chain;
           ${ok || !d.give.length && !d.get.length ? '' : html`<p class="dim">Swap the same number of operations and of numbers.</p>`}</div>`;
       }
       function controls() {
-        if (s.phase === 'over') return '';
-        if (me < 0) return html`<p class="wait">You’re watching. Secret numbers stay hidden until the end.</p>`;
-        const p = s.phase, who = s.turn >= 0 && names[s.turn];
-        const own = html`<div class="own"><button id="peek" class="tile m sec" data-a="peek" aria-label="${hidden ? 'Show' : 'Hide'} your secret number">${hidden ? '?' : s.secret[me]}</button><span class="tiles">${mine('num').map(t => tile(t.v, 'm'))}${mine('op').map(t => tile(t.v, 'm'))}</span>${coin(s.coins[me])}</div>`;
-        const wait = t => html`${own}<p class="wait">${t}</p>`;
+        const p = s.phase, who = s.turn >= 0 && names[s.turn], wait = t => html`<p class="wait">${t}</p>`;
         if (p === 'bid') {
           if (!turn()) return wait((s.passed[me] ? 'You’ve passed. ' : '') + who + ' is bidding.');
           const lo = (s.high?.amount || 0) + 1; amount = Math.max(lo, Math.min(amount, s.coins[me]));
-          return html`${own}<div class="row bidrow">${step('amt', 'Your bid', amount, amount <= lo, amount >= s.coins[me])}<button id="bid" class="go" data-a="bid">Bid ${amount}</button><button id="pass" class="no-go" data-a="pass">Pass</button></div>`;
+          return html`<div class="row bidrow">${step('amt', 'Your bid', amount, amount <= lo, amount >= s.coins[me])}<button id="bid" class="go" data-a="bid">Bid ${amount}</button><button id="pass" class="no-go" data-a="pass">Pass</button></div>`;
         }
         if (p === 'pick') return wait(turn() ? (s.start === me ? 'You won the auction. Pick any tile.' : 'Your turn. Pick a tile above.') : who + ' is picking a tile.');
-        if (p === 'trade') return draft ? html`${own}${trader()}` : html`${own}<div class="row"><button id="trade" class="${s.ready[me] ? '' : 'alt'}" data-a="draft">Offer a trade</button>${s.ready[me] ? html`<button id="ready" data-a="ready" data-v="">Keep trading</button>` : html`<button id="ready" class="go" data-a="ready" data-v="1">I’m done</button>`}${host ? html`<button id="more" data-a="more" aria-label="Add one minute">+1 min</button>` : ''}</div>`;
+        if (p === 'trade') {
+          const asks = s.offers.filter(o => o.to === me).map(o => html`<div class="offer"><ul>${swap(vals(o), '')}</ul><div class="row"><button id="y${o.id}" class="go" data-a="yes" data-v="${o.id}">Accept</button><button id="n${o.id}" data-a="no" data-v="${o.id}">Decline</button></div></div>`);
+          return html`${asks}${draft ? trader() : html`<div class="row"><button id="trade" class="${s.ready[me] ? '' : 'alt'}" data-a="draft">Offer a trade</button>${s.ready[me] ? html`<button id="ready" data-a="ready" data-v="">Keep trading</button>` : html`<button id="ready" class="go" data-a="ready" data-v="1">I’m done</button>`}${host ? html`<button id="more" data-a="more" aria-label="Add five minutes">+5 min</button>` : ''}</div>`}`;
+        }
         if (p === 'guess') {
           if (s.guessed[me]) return wait('Your guesses are locked in.');
           const left = guess.filter((g, i) => i !== me && !g).length;
-          return html`<p class="ask">What are their secret numbers?</p><div class="chips pickers">${s.coins.map((_, i) => i === me ? '' : html`<button id="g${i}" data-a="target" data-v="${i}" aria-pressed="${target === i}">${badge(i)}<small>${names[i]}</small><span class="tile m sec">${guess[i] || '?'}</span></button>`)}</div>
+          return html`<p class="ask"><span>${names[target]} has</span>${[...C.hand(s, target, 'num'), ...C.hand(s, target, 'op')].map(t => tile(t.v))}</p><div class="chips pickers">${s.coins.map((_, i) => i === me ? '' : html`<button id="g${i}" data-a="target" data-v="${i}" aria-pressed="${target === i}">${badge(i)}<small>${names[i]}</small><span class="tile m sec">${guess[i] || '?'}</span></button>`)}</div>
             <div class="keys">${Array.from({ length: 12 }, (_, k) => html`<button id="k${k + 1}" data-a="key" data-v="${k + 1}" aria-pressed="${guess[target] === k + 1}" ${s.secret[me] === k + 1 ? 'disabled' : ''}>${k + 1}</button>`)}</div>
             <button id="lock" class="go wide" data-a="lock" ${left ? 'disabled' : ''}>${left ? left + ' to go' : 'Lock in guesses'}</button>`;
         }
         if (!turn()) return wait(who + ' is building an equation.' + (s.eq[me] ? '' : s.turn - me === 1 ? ' You’re next.' : ''));
         eq ||= { n: ['S', ...mine('num').map(t => t.id)], o: mine('op').map(t => t.id) };
         const v = C.value(eq.n.map(byId), eq.o.map(byId)), n = k => html`<button id="n${k}" class="tile l ${eq.n[k] === 'S' ? 'sec' : 'num'} ${sel === k ? 'on' : ''}" data-a="num" data-v="${k}" aria-pressed="${sel === k}">${byId(eq.n[k])}</button>`, o = k => html`<button id="o${k}" class="tile l op" data-a="swap">${byId(eq.o[k])}</button>`;
-        return html`<div class="thinks"><small>They guessed</small>${s.guess.map((g, i) => i === me ? '' : html`<span>${badge(i)}${tile(g[me])}</span>`)}</div><div class="maker">${n(0)}${o(0)}${n(1)}${o(1)}${n(2)}</div><p class="equals"><strong>= ${show(v)}</strong><span>${v[0] % v[1] ? 'Counts as ' + String(C.whole(v)).replace('-', '−') + '. ' : ''}${C.points(v)} points</span></p><button id="lock" class="go wide" data-a="build">Lock it in</button><p class="dim hint">Tap two numbers to swap them. Tap an operation to swap the operations.</p>`;
+        return html`<div class="thinks"><small>They guessed</small><div class="rings">${s.guess.map((g, i) => i === me ? '' : html`<i style="--p:${NEON[i]}">${g[me]}</i>`)}</div></div><div class="maker">${n(0)}${o(0)}${n(1)}${o(1)}${n(2)}</div><p class="equals"><strong>= ${show(v)}</strong><span>${v[0] % v[1] ? 'Counts as ' + String(C.whole(v)).replace('-', '−') + '. ' : ''}${C.points(v)} points</span></p><button id="lock" class="go wide" data-a="build">Lock it in</button><p class="dim hint">Tap two numbers to swap them. Tap an operation to swap the operations.</p>`;
       }
 
       const DO = {
@@ -543,15 +598,13 @@ if (typeof module !== 'undefined') module.exports = Chain;
       const flip = (l, v) => { const i = l.indexOf(v); if (i < 0) l.push(v); else l.splice(i, 1); };
       root.onclick = e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) { DO[b.dataset.a](b.dataset.v); paint(); } };
 
-      const PHASE = { bid: 'Auction', pick: 'Pick tiles', trade: 'Trading', guess: 'Guess the secrets', build: 'Equations', over: 'Final scores' };
-      const tick = () => { const c = document.getElementById('c-clock'); if (!c) return; const t = Math.max(0, Math.ceil((due - Date.now()) / 1000)); c.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); c.classList.toggle('low', t <= 15); };
+      const tick = () => { const c = document.getElementById('c-clock'); if (!c) return; const t = Math.max(0, Math.ceil((due - Date.now()) / 1000)); c.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); c.classList.toggle('low', t <= 60); };
       const timer = setInterval(tick, 500);
       function paint() {
-        const p = s.phase, r = s.round;
-        put(top, html`<span class="rounds" aria-hidden="true">${[1, 2, 3, 4].map(i => html`<i class="${i < r || 'bid pick trade'.indexOf(p) < 0 ? 'full' : i === r ? 'now' : ''}"></i>`)}</span><b>${PHASE[p]}</b><span>${'bid pick trade'.includes(p) ? `Round ${r} of 4, ${r % 2 ? 'operations' : 'numbers'}` : ''}</span>${p === 'trade' ? html`<time id="c-clock"></time>` : ''}`);
-        players.hidden = p === 'over'; put(players, p === 'over' ? '' : html`${s.coins.map((_, i) => card(i))}`);
-        put(mid, middle()); put(dock, controls()); dock.hidden = p === 'over';
-        dock.classList.toggle('hot', me >= 0 && (turn() || p === 'trade' && s.offers.some(o => o.to === me) || p === 'guess' && !s.guessed[me])); dock.dataset.p = p;
+        const p = s.phase; box.dataset.p = p; box.classList.toggle('watch', me < 0);
+        put(players, html`${s.coins.map((_, i) => seat(i))}`); put(mid, middle()); put(past, p === 'trade' ? '' : trades());
+        dock.hidden = p === 'over' || me < 0; put(dock, dock.hidden ? '' : controls());
+        dock.classList.toggle('hot', me >= 0 && (turn() || p === 'trade' && s.offers.some(o => o.to === me) || p === 'guess' && !s.guessed[me]));
         put(log.lastChild, html`${[...s.log].reverse().map(e => html`<li><small>Round ${e.r}</small> ${did(e)}</li>`)}`); tick();
       }
       return {
@@ -614,7 +667,10 @@ function remove(i) {
   for (const a of [room.players, keys, conns, seen, lost]) a.splice(i, 1); changed();
 }
 function sit(i, plays) { if (room.phase !== 'lobby' || plays && playing().length >= game(room.game).max) return; room.players[i].plays = !!plays; changed(); }
-function fillBots() { while (playing().length < game(room.game).min) add(BOTS.find(b => !room.players.some(p => p.name === b)) || 'Bot', 'bot'); changed(); }
+function fillBots(level) {
+  while (playing().length < game(room.game).min) { const i = add(BOTS.find(b => !room.players.some(p => p.name === b)) || 'Bot', 'bot'); if (i < 0) break; room.players[i].level = level; }
+  changed();
+}
 function begin() {
   const who = playing(), g = game(room.game); if (who.length < g.min || who.length > g.max) return;
   for (let i = who.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [who[i], who[j]] = [who[j], who[i]]; }
@@ -644,8 +700,9 @@ function drive() {
   const s = room.s, g = game(room.game), now = Date.now(), t = g.timer(s); let best = t && { at: t.at, run: t.run };
   for (const seat of g.waiting(s)) {
     const i = room.who[seat], p = room.players[i]; if (p.kind !== 'bot' && p.on) continue;
+    if (p.kind !== 'bot' && g.hold?.(s, x => room.players[room.who[x]].on)) continue;
     const at = p.kind === 'bot' ? now + g.botMs(s) * PACE : Math.max(now + g.botMs(s) * PACE, lost[i] + AWAY_MS);
-    if (!best || at < best.at) best = { at, run: () => g.act(s, seat, g.bot(s, seat, p.kind !== 'bot')) };
+    if (!best || at < best.at) best = { at, run: () => g.act(s, seat, g.bot(s, seat, p.kind !== 'bot', p.level)) };
   }
   if (best) timer = setTimeout(() => { best.run(); changed(); }, Math.max(0, best.at - now));
 }
@@ -763,14 +820,15 @@ function drawLobby() {
   $('bigcode').textContent = code || '·····'; $('share').disabled = !code;
   put($('games'), html`${GAMES.map(x => html`<button id="game-${x.id}" class="gamebox" data-a="game" data-v="${x.id}" aria-pressed="${x === g}" ${host ? '' : 'disabled'}>${x.cover()}<strong>${x.name}</strong><small>${x.min === x.max ? x.min : x.min + ' to ' + x.max} players, ${x.time}</small></button>`)}`);
   $('blurb').textContent = g.blurb; put($('rules'), html`${g.rules.map(r => html`<li>${r}</li>`)}`);
-  const row = p => html`<li class="${p.i === me ? 'me' : ''}">${p.i === me ? html`<input id="myname" value="${p.name}" maxlength="12" autocomplete="off" aria-label="Your name" enterkeyhint="done">` : html`<b>${p.name}</b>`}<small>${[p.i === 0 && 'host', p.kind === 'bot' && 'bot', !p.on && 'away', p.wins && p.wins + (p.wins > 1 ? ' wins' : ' win')].filter(Boolean).join(', ')}</small>
-    ${p.kind !== 'bot' && (host || p.i === me) ? html`<button id="sit${p.i}" data-a="sit" data-v="${p.i}" ${!p.plays && spare < 1 ? 'disabled' : ''}>${p.plays ? 'Watch' : 'Play'}</button>` : ''}${host && p.i ? html`<button id="out${p.i}" data-a="out" data-v="${p.i}" aria-label="Remove ${p.name}">✕</button>` : ''}</li>`;
+  const row = p => html`<li class="${p.i === me ? 'me' : ''}">${p.i === me ? html`<input id="myname" value="${p.name}" maxlength="12" autocomplete="off" aria-label="Your name" enterkeyhint="done">` : html`<b>${p.name}</b>`}<small>${[p.i === 0 && 'host', p.kind === 'bot' && (host || !g.levels ? 'bot' : g.levels[p.level].toLowerCase() + ' bot'), !p.on && 'away', p.wins && p.wins + (p.wins > 1 ? ' wins' : ' win')].filter(Boolean).join(', ')}</small>
+    ${p.kind === 'bot' && host && g.levels ? html`<button id="lv${p.i}" data-a="level" data-v="${p.i}" aria-label="${p.name} is ${g.levels[p.level]}. Change level">${g.levels[p.level]}</button>` : ''}${p.kind !== 'bot' && (host || p.i === me) ? html`<button id="sit${p.i}" data-a="sit" data-v="${p.i}" ${!p.plays && spare < 1 ? 'disabled' : ''}>${p.plays ? 'Watch' : 'Play'}</button>` : ''}${host && p.i ? html`<button id="out${p.i}" data-a="out" data-v="${p.i}" aria-label="Remove ${p.name}">✕</button>` : ''}</li>`;
   if (document.activeElement?.id !== 'myname') {
     put($('people'), html`${on.map(row)}${on.length < g.min ? html`<li class="empty">${g.min - on.length} empty ${g.min - on.length > 1 ? 'seats' : 'seat'}</li>` : ''}`);
     $('watchbox').hidden = !off.length; put($('watchers'), html`${off.map(row)}`);
   }
   $('count').textContent = on.length + ' of ' + g.max; $('hosttools').hidden = !host; $('fill').hidden = on.length >= g.min;
-  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + g.min + ' players. Wait for friends, or let bots take the empty seats.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
+  put($('levels'), html`${(g.levels || ['Bots']).map((l, k) => html`<button id="fill${k}" data-a="fill" data-v="${k}">${l}</button>`)}`);
+  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + g.min + ' players. Wait for friends, or fill the empty seats with bots.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
 }
 function drawPlay() {
   const g = game(pub.game), s = pub.s, seat = pub.who.indexOf(me), key = g.id + pub.no + '.' + seat;
@@ -788,7 +846,7 @@ function drawPlay() {
 /* ---------- wiring ---------- */
 $('scene').innerHTML = scene();
 $('name').value = clean(store(local, 'gs-name')); $('name').onchange = () => store(local, 'gs-name', clean($('name').value));
-$('create').onclick = createParty; $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby; $('fill').onclick = fillBots;
+$('create').onclick = createParty; $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby;
 $('closeintro').onclick = () => $('intro').close();
 $('leave').onclick = () => { const b = $('leave'); if (b.dataset.sure) return leave(); b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { if (b.dataset.sure) { b.dataset.sure = ''; b.textContent = role === 'host' ? 'End party' : 'Leave'; } }, 3000); };
 $('joinform').onsubmit = e => {
@@ -804,6 +862,8 @@ $('share').onclick = async () => {
 $('lobby').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const i = +b.dataset.v;
   if (b.dataset.a === 'game' && role === 'host') { room.game = b.dataset.v; changed(); }
+  if (b.dataset.a === 'fill') fillBots(i);
+  if (b.dataset.a === 'level') { const p = room.players[i]; p.level = (p.level + 1) % game(room.game).levels.length; changed(); }
   if (b.dataset.a === 'out') remove(i);
   if (b.dataset.a === 'sit') { const plays = !pub.players[i].plays; if (role === 'host') sit(i, plays); else link?.open && link.send({ t: 'sit', plays }); }
 });

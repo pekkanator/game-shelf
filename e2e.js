@@ -18,7 +18,7 @@ const { chromium } = require('playwright'), { PeerServer } = require('peer'), ht
   }
   A.deepEqual(await H.evaluate(() => room.players.map(p => p.name + (p.plays ? '' : '*'))), ['Kev', 'Ana', 'Ben', 'Player 1', 'Sam*']);
   await friends[2].fill('#myname', 'Cy'); await friends[2].press('#myname', 'Enter'); await H.waitForFunction(() => room.players[3].name === 'Cy');
-  A(await H.isDisabled('#start')); await H.click('#fill'); await H.click('#start');
+  A(await H.isDisabled('#start')); await H.click('#fill0'); await H.click('#start');
   const all = [H, ...friends]; for (const p of all) { await p.waitForSelector('#play:not([hidden])'); if (p !== friends[3]) await p.click('#closeintro'); }
   A(!await friends[3].isVisible('#intro'));
 
@@ -26,7 +26,7 @@ const { chromium } = require('playwright'), { PeerServer } = require('peer'), ht
   const step = p => p.evaluate(() => {
     if (!pub?.s) return null; const s = pub.s, seat = pub.who.indexOf(me), hot = q => { const l = [...document.querySelectorAll(q)].filter(x => !x.disabled); return l[Math.random() * l.length | 0]; };
     const leak = s.phase !== 'over' && s.secret.some((v, i) => v !== null && i !== seat) || 'mind' in s || JSON.stringify(pub).includes('key');
-    const b = s.phase === 'bid' ? (Math.random() < .5 && hot('#bid') || hot('#pass')) : s.phase === 'pick' ? hot('.tile.can') : s.phase === 'trade' ? (hot('#c-mid .go') || (Math.random() < .15 && hot('#trade')) || hot('#undraft') || hot('#ready.go'))
+    const b = s.phase === 'bid' ? (Math.random() < .5 && hot('#bid') || hot('#pass')) : s.phase === 'pick' ? hot('.tile.can') : s.phase === 'trade' ? (hot('#c-dock [data-a=yes]') || (Math.random() < .15 && hot('#trade')) || hot('#undraft') || hot('#ready.go'))
       : s.phase === 'guess' ? (hot('#lock') || hot('.keys button')) : s.phase === 'build' ? (Math.random() < .5 && hot('.maker button') || hot('#lock')) : null;
     b?.click(); return leak;
   });
@@ -39,9 +39,11 @@ const { chromium } = require('playwright'), { PeerServer } = require('peer'), ht
   await friends[0].click('#trade'); const seatBen = await H.evaluate(() => room.who.indexOf(2)); await friends[0].click('#to' + seatBen);
   await friends[0].click('.sides>div:nth-child(1) .tile'); A(await friends[0].isDisabled('#send')); await friends[0].click('.sides>div:nth-child(2) .tile'); await friends[0].click('[id="pay+"]'); 
   const was = await H.evaluate(() => [1, 2].map(i => { const w = room.who.indexOf(i); return [room.s.coins[w], Chain.hand(room.s, w)[0].v]; }));
-  await friends[0].click('#send'); await friends[1].click('.forme .go');
+  await friends[0].click('#send'); await friends[1].click('[data-a=yes]');
   await H.waitForFunction(() => room.s.log.at(-1).t === 'trade'); const now = await H.evaluate(() => [1, 2].map(i => { const w = room.who.indexOf(i); return [room.s.coins[w], Chain.hand(room.s, w)[0].v]; }));
-  A.deepEqual(now, [[was[0][0] - 1, was[1][1]], [was[1][0] + 1, was[0][1]]]); console.log(Math.round(performance.now()/1000) + 's', 'trade ok');
+  A.deepEqual(now, [[was[0][0] - 1, was[1][1]], [was[1][0] + 1, was[0][1]]]); // Everyone keeps seeing that trade until the next round's trading starts
+  await friends[3].waitForSelector('#c-mid .swap.done'); const left = await friends[3].textContent('#c-clock'); A(/^(20:00|19:\d\d)$/.test(left), left);
+  console.log(Math.round(performance.now()/1000) + 's', 'trade ok');
 
   // Refreshing keeps your seat, for a friend and for the host
   await friends[0].reload(); await friends[0].waitForSelector('#play:not([hidden])', { timeout: 15000 }); A.equal(await friends[0].evaluate(() => me), 1); console.log(Math.round(performance.now()/1000) + 's', 'friend refresh ok');

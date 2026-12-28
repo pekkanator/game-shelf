@@ -1,7 +1,7 @@
 // Chain Auction rules. Pure functions on a plain JSON state, so they can be tested without a browser.
 // Seat 0 is player 1, seat 5 is player 6. The host keeps the full state; view() is what one seat may see.
 const Chain = (() => {
-  const N = 6, COINS = 20, TRADE_MS = 120000, OPS = ['+', '+', '−', '−', '×', '÷'], POINTS = [20, 15, 11, 8, 6, 5];
+  const N = 6, COINS = 20, TRADE_MS = 20 * 60000, OPS = ['+', '+', '−', '−', '×', '÷'], POINTS = [20, 15, 11, 8, 6, 5];
   const rand = n => { const b = new Uint32Array(1), top = 4294967296 - 4294967296 % n; do crypto.getRandomValues(b); while (b[0] >= top); return b[0] % n; };
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const deck = () => shuffle(Array.from({ length: 12 }, (_, i) => i + 1));
@@ -125,7 +125,7 @@ const Chain = (() => {
     if (!isInt(seat) || seat < 0 || seat >= N || !a || !Object.hasOwn(DO, a.t) || !DO[a.t](s, seat, a)) return false;
     s.seq++; return true;
   }
-  const more = s => { if (s.phase !== 'trade') return false; s.ends = Math.max(s.ends, Date.now()) + 60000; return true; };
+  const more = s => { if (s.phase !== 'trade') return false; s.ends = Math.max(s.ends, Date.now()) + 5 * 60000; return true; };
 
   const nums = (s, seat, e = s.eq[seat]) => e.n.map(id => id === 'S' ? s.secret[seat] : s.tiles.find(t => t.id === id).v);
   const ops = (s, seat, e = s.eq[seat]) => e.o.map(id => s.tiles.find(t => t.id === id).v);
@@ -161,9 +161,10 @@ const Chain = (() => {
 
   /* ---------- bots ---------- */
   const PERM = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
-  function best(n, o) {
+  const WAYS = PERM.flatMap(p => [[p, [0, 1]], [p, [1, 0]]]);
+  function best(n, o, tries = 12) {
     let top = null;
-    for (const p of PERM) for (const q of [[0, 1], [1, 0]]) {
+    for (const [p, q] of tries < 12 ? shuffle(WAYS).slice(0, tries) : WAYS) {
       const v = value(p.map(i => n[i]), q.map(i => o[i])); if (!top || points(v) > points(top.v) || points(v) === points(top.v) && closer(v, top.v) < 0) top = { v, p, q };
     }
     return top;
@@ -185,25 +186,33 @@ const Chain = (() => {
     return worth([s.secret[seat], ...l.filter(t => t.k === 'num').map(t => t.v)], l.filter(t => t.k === 'op').map(t => t.v));
   }
   // `away` is a person who has dropped out: play safely and never spend their coins.
-  function bot(s, seat, away) {
+  // Levels: 0 beginner, 1 intermediate, 2 hard. Only hard bots work out what every tile is really worth.
+  const EASY = { '+': 3, '−': 2, '×': 1, '÷': 0 };
+  function bot(s, seat, away, level = 2) {
+    if (away) level = 2;
     const r = () => rand(1000) / 1000, h = holds(s, seat);
+    // What a tile seems worth. Intermediate bots misjudge it, and don't trust dividing.
+    const like = t => level === 2 ? plus(h, t) + r() / 10 : level === 1 ? plus(h, t) + r() * 7 - (t.v === '÷' ? 4 : 0) : (EASY[t.v] ?? 1.5) + r() * 3;
     if (s.phase === 'bid') {
       if (away) return { t: 'pass' };
       s.mind ||= fill(null);
       if (s.mind[seat] === null) {
-        const u = pool(s).map(t => plus(h, t)).sort((a, b) => b - a), mean = u.reduce((a, b) => a + b) / u.length;
-        s.mind[seat] = Math.min(Math.round((u[0] - (u[1] + mean) / 2) * (.8 + r() * .6) + r() * 2), Math.ceil(s.coins[seat] * .6));
+        const u = pool(s).map(like).sort((a, b) => b - a), mean = u.reduce((a, b) => a + b) / u.length, edge = u[0] - (u[1] + mean) / 2;
+        s.mind[seat] = level === 0 ? (rand(5) ? rand(4) : 4 + rand(4)) : Math.min(Math.round(edge * (.8 + r() * .6) * (level === 1 ? .7 : 1) + r() * 2), Math.ceil(s.coins[seat] * .6));
       }
       const n = (s.high?.amount || 0) + 1; return n <= s.mind[seat] && n <= s.coins[seat] ? { t: 'bid', n } : { t: 'pass' };
     }
-    if (s.phase === 'pick') { let top; for (const t of pool(s)) { const u = plus(h, t) + r() / 10; if (!top || u > top.u) top = { u, t }; } return { t: 'pick', id: top.t.id }; }
+    if (s.phase === 'pick') { let top; for (const t of pool(s)) { const u = like(t); if (!top || u > top.u) top = { u, t }; } return { t: 'pick', id: top.t.id }; }
     if (s.phase === 'trade') {
       const now = worth(...h), o = s.offers.find(o => o.to === seat);
-      if (o) return { t: 'answer', id: o.id, yes: !away && after(s, seat, o.get, o.give) - now + o.pay >= 1 };
+      if (o) {
+        const gain = after(s, seat, o.get, o.give) - now + o.pay;
+        return { t: 'answer', id: o.id, yes: !away && (level === 2 ? gain >= 1 : level === 1 ? gain + (r() - .5) * 10 >= 1 : o.pay >= 0 && r() < (o.pay > 0 ? .75 : .4)) };
+      }
       if (!away && !s.asked[seat]) {
         s.asked[seat] = true; let top = null;
-        for (let to = 0; to < N; to++) if (to !== seat) for (const a of hand(s, seat)) for (const b of hand(s, to)) if (a.k === b.k && a.v !== b.v) {
-          const gain = after(s, seat, [a.id], [b.id]) - now + r() / 10; if (!top || gain > top.gain) top = { gain, a, b, to };
+        if (level === 2 || level === 1 && rand(2)) for (let to = 0; to < N; to++) if (to !== seat) for (const a of hand(s, seat)) for (const b of hand(s, to)) if (a.k === b.k && a.v !== b.v) {
+          const gain = after(s, seat, [a.id], [b.id]) - now + r() * (level === 1 ? 5 : .1); if (!top || gain > top.gain) top = { gain, a, b, to };
         }
         if (top?.gain >= 3) return { t: 'offer', to: top.to, give: [top.a.id], get: [top.b.id], pay: Math.min(s.coins[seat], 1 + Math.floor(top.gain / 3)) };
       }
@@ -213,14 +222,17 @@ const Chain = (() => {
       t: 'guess', g: s.secret.map((_, i) => {
         if (i === seat) return null; let top = null;
         for (let n = 1; n <= 12; n++) if (n !== s.secret[seat]) {
-          const u = points(best([n, ...hand(s, i, 'num').map(t => t.v)], hand(s, i, 'op').map(t => t.v)).v) + r() * 9; if (!top || u > top.u) top = { u, n };
+          const sums = points(best([n, ...hand(s, i, 'num').map(t => t.v)], hand(s, i, 'op').map(t => t.v)).v), u = level ? sums + r() * (level === 2 ? 9 : 40) : r(); if (!top || u > top.u) top = { u, n };
         } return top.n;
       })
     };
-    const n = ['S', ...hand(s, seat, 'num').map(t => t.id)], o = hand(s, seat, 'op').map(t => t.id), b = best(h[0], h[1]);
+    // Hard bots try every arrangement, the others only a few.
+    const n = ['S', ...hand(s, seat, 'num').map(t => t.id)], o = hand(s, seat, 'op').map(t => t.id), b = best(h[0], h[1], [2, 3, 12][level]);
     return { t: 'build', n: b.p.map(i => n[i]), o: b.q.map(i => o[i]) };
   }
+  // During trading, someone who has dropped out only counts as done once everyone still here is done.
+  const hold = (s, here) => s.phase === 'trade' && s.ready.some((r, i) => !r && here(i));
   const botMs = s => ({ bid: 1100, pick: 1200, trade: 1500, guess: 700, build: 2600 })[s.phase];
-  return { N, COINS, POINTS, value, whole, points, closer, rank, create, act, more, view, waiting, timer, bot, botMs, hand, pool, fair, shuffle, best };
+  return { N, COINS, POINTS, value, whole, points, closer, rank, create, act, more, view, waiting, timer, bot, botMs, hold, hand, pool, fair, shuffle, best };
 })();
 if (typeof module !== 'undefined') module.exports = Chain;

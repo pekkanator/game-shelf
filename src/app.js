@@ -43,7 +43,10 @@ function remove(i) {
   for (const a of [room.players, keys, conns, seen, lost]) a.splice(i, 1); changed();
 }
 function sit(i, plays) { if (room.phase !== 'lobby' || plays && playing().length >= game(room.game).max) return; room.players[i].plays = !!plays; changed(); }
-function fillBots() { while (playing().length < game(room.game).min) add(BOTS.find(b => !room.players.some(p => p.name === b)) || 'Bot', 'bot'); changed(); }
+function fillBots(level) {
+  while (playing().length < game(room.game).min) { const i = add(BOTS.find(b => !room.players.some(p => p.name === b)) || 'Bot', 'bot'); if (i < 0) break; room.players[i].level = level; }
+  changed();
+}
 function begin() {
   const who = playing(), g = game(room.game); if (who.length < g.min || who.length > g.max) return;
   for (let i = who.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [who[i], who[j]] = [who[j], who[i]]; }
@@ -73,8 +76,9 @@ function drive() {
   const s = room.s, g = game(room.game), now = Date.now(), t = g.timer(s); let best = t && { at: t.at, run: t.run };
   for (const seat of g.waiting(s)) {
     const i = room.who[seat], p = room.players[i]; if (p.kind !== 'bot' && p.on) continue;
+    if (p.kind !== 'bot' && g.hold?.(s, x => room.players[room.who[x]].on)) continue;
     const at = p.kind === 'bot' ? now + g.botMs(s) * PACE : Math.max(now + g.botMs(s) * PACE, lost[i] + AWAY_MS);
-    if (!best || at < best.at) best = { at, run: () => g.act(s, seat, g.bot(s, seat, p.kind !== 'bot')) };
+    if (!best || at < best.at) best = { at, run: () => g.act(s, seat, g.bot(s, seat, p.kind !== 'bot', p.level)) };
   }
   if (best) timer = setTimeout(() => { best.run(); changed(); }, Math.max(0, best.at - now));
 }
@@ -192,14 +196,15 @@ function drawLobby() {
   $('bigcode').textContent = code || '·····'; $('share').disabled = !code;
   put($('games'), html`${GAMES.map(x => html`<button id="game-${x.id}" class="gamebox" data-a="game" data-v="${x.id}" aria-pressed="${x === g}" ${host ? '' : 'disabled'}>${x.cover()}<strong>${x.name}</strong><small>${x.min === x.max ? x.min : x.min + ' to ' + x.max} players, ${x.time}</small></button>`)}`);
   $('blurb').textContent = g.blurb; put($('rules'), html`${g.rules.map(r => html`<li>${r}</li>`)}`);
-  const row = p => html`<li class="${p.i === me ? 'me' : ''}">${p.i === me ? html`<input id="myname" value="${p.name}" maxlength="12" autocomplete="off" aria-label="Your name" enterkeyhint="done">` : html`<b>${p.name}</b>`}<small>${[p.i === 0 && 'host', p.kind === 'bot' && 'bot', !p.on && 'away', p.wins && p.wins + (p.wins > 1 ? ' wins' : ' win')].filter(Boolean).join(', ')}</small>
-    ${p.kind !== 'bot' && (host || p.i === me) ? html`<button id="sit${p.i}" data-a="sit" data-v="${p.i}" ${!p.plays && spare < 1 ? 'disabled' : ''}>${p.plays ? 'Watch' : 'Play'}</button>` : ''}${host && p.i ? html`<button id="out${p.i}" data-a="out" data-v="${p.i}" aria-label="Remove ${p.name}">✕</button>` : ''}</li>`;
+  const row = p => html`<li class="${p.i === me ? 'me' : ''}">${p.i === me ? html`<input id="myname" value="${p.name}" maxlength="12" autocomplete="off" aria-label="Your name" enterkeyhint="done">` : html`<b>${p.name}</b>`}<small>${[p.i === 0 && 'host', p.kind === 'bot' && (host || !g.levels ? 'bot' : g.levels[p.level].toLowerCase() + ' bot'), !p.on && 'away', p.wins && p.wins + (p.wins > 1 ? ' wins' : ' win')].filter(Boolean).join(', ')}</small>
+    ${p.kind === 'bot' && host && g.levels ? html`<button id="lv${p.i}" data-a="level" data-v="${p.i}" aria-label="${p.name} is ${g.levels[p.level]}. Change level">${g.levels[p.level]}</button>` : ''}${p.kind !== 'bot' && (host || p.i === me) ? html`<button id="sit${p.i}" data-a="sit" data-v="${p.i}" ${!p.plays && spare < 1 ? 'disabled' : ''}>${p.plays ? 'Watch' : 'Play'}</button>` : ''}${host && p.i ? html`<button id="out${p.i}" data-a="out" data-v="${p.i}" aria-label="Remove ${p.name}">✕</button>` : ''}</li>`;
   if (document.activeElement?.id !== 'myname') {
     put($('people'), html`${on.map(row)}${on.length < g.min ? html`<li class="empty">${g.min - on.length} empty ${g.min - on.length > 1 ? 'seats' : 'seat'}</li>` : ''}`);
     $('watchbox').hidden = !off.length; put($('watchers'), html`${off.map(row)}`);
   }
   $('count').textContent = on.length + ' of ' + g.max; $('hosttools').hidden = !host; $('fill').hidden = on.length >= g.min;
-  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + g.min + ' players. Wait for friends, or let bots take the empty seats.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
+  put($('levels'), html`${(g.levels || ['Bots']).map((l, k) => html`<button id="fill${k}" data-a="fill" data-v="${k}">${l}</button>`)}`);
+  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + g.min + ' players. Wait for friends, or fill the empty seats with bots.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
 }
 function drawPlay() {
   const g = game(pub.game), s = pub.s, seat = pub.who.indexOf(me), key = g.id + pub.no + '.' + seat;
@@ -217,7 +222,7 @@ function drawPlay() {
 /* ---------- wiring ---------- */
 $('scene').innerHTML = scene();
 $('name').value = clean(store(local, 'gs-name')); $('name').onchange = () => store(local, 'gs-name', clean($('name').value));
-$('create').onclick = createParty; $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby; $('fill').onclick = fillBots;
+$('create').onclick = createParty; $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby;
 $('closeintro').onclick = () => $('intro').close();
 $('leave').onclick = () => { const b = $('leave'); if (b.dataset.sure) return leave(); b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { if (b.dataset.sure) { b.dataset.sure = ''; b.textContent = role === 'host' ? 'End party' : 'Leave'; } }, 3000); };
 $('joinform').onsubmit = e => {
@@ -233,6 +238,8 @@ $('share').onclick = async () => {
 $('lobby').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const i = +b.dataset.v;
   if (b.dataset.a === 'game' && role === 'host') { room.game = b.dataset.v; changed(); }
+  if (b.dataset.a === 'fill') fillBots(i);
+  if (b.dataset.a === 'level') { const p = room.players[i]; p.level = (p.level + 1) % game(room.game).levels.length; changed(); }
   if (b.dataset.a === 'out') remove(i);
   if (b.dataset.a === 'sit') { const plays = !pub.players[i].plays; if (role === 'host') sit(i, plays); else link?.open && link.send({ t: 'sit', plays }); }
 });
