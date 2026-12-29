@@ -3,10 +3,11 @@
 // Each friend is only ever sent what their own seat may see.
 const store = (box, k, v) => { try { if (v === undefined) return JSON.parse(box().getItem(k)); if (v === null) box().removeItem(k); else box().setItem(k, JSON.stringify(v)); } catch { return null; } };
 const local = () => localStorage, tab = () => sessionStorage;
-const PEER = window.PEER_OPTIONS || {}, PREFIX = 'game-shelf-v2-', LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 14, AWAY_MS = window.AWAY_MS || 25000, PACE = window.PACE || 1;
-const BOTS = ['Neon', 'Glitch', 'Pixel', 'Vector', 'Static', 'Chrome', 'Rogue'];
+const PEER = window.PEER_OPTIONS || {}, PREFIX = 'game-shelf-v3-', LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 14, AWAY_MS = window.AWAY_MS || 25000, PACE = window.PACE || 1;
+const BOTS = ['Neon', 'Glitch', 'Pixel', 'Vector', 'Static', 'Chrome', 'Rogue', 'Cipher', 'Flux', 'Volt'];
 const random = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => LETTERS[x % LETTERS.length]).join('');
 const clean = t => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, 12);
+const seats = g => (g.min === g.max ? g.min : g.min + ' to ' + g.max) + ' players';
 const game = id => GAMES.find(g => g.id === id) || GAMES[0];
 
 let role = null, pub = null, me = -1, code = '';     // what this screen shows: pub is the party as I may see it
@@ -21,38 +22,51 @@ function freeName(n, skip = -1) {
   if (!n) { let k = 1; while (taken('Player ' + k)) k++; return 'Player ' + k; }
   let out = n, k = 2; while (taken(out)) out = n.slice(0, 10) + ' ' + k++; return out;
 }
-function createParty() {
-  room = { id: random(8), phase: 'lobby', game: GAMES[0].id, no: 0, players: [], who: [], s: null };
+function createParty(id) {
+  room = { id: random(8), phase: 'lobby', game: game(id).id, opts: {}, no: 0, players: [], who: [], s: null };
   role = 'host'; me = 0; keys = []; conns = []; seen = []; lost = []; code = '';
   add(clean($('name').value), 'host'); goOnline(); awake(); changed();
 }
 function resume() {
   const v = store(local, 'gs-party'); if (!v) return;
-  ({ room, keys } = v); role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
+  ({ room, keys } = v); room.opts ||= {}; role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
   room.players.forEach(p => { if (p.kind === 'online') p.on = false; });
-  if (room.s?.ends) room.s.ends = Math.max(room.s.ends, Date.now() + 30000);
+  if (room.s?.ends && game(room.game).more) room.s.ends = Math.max(room.s.ends, Date.now() + 30000);
   goOnline(v.code); awake(); changed();
 }
 function add(name, kind, watch) {
   if (room.players.length >= MAX) return -1;
   room.players.push(person(freeName(name), kind, !watch && room.phase === 'lobby' && playing().length < game(room.game).max));
-  keys.push(null); conns.push(null); seen.push(Date.now()); lost.push(0); return room.players.length - 1;
+  room.players.at(-1).bumped = !watch && !room.players.at(-1).plays; keys.push(null); conns.push(null); seen.push(Date.now()); lost.push(0); return room.players.length - 1;
 }
 function remove(i) {
   const c = conns[i]; if (c) { c.send({ t: 'bye' }); setTimeout(() => c.close(), 300); }
   for (const a of [room.players, keys, conns, seen, lost]) a.splice(i, 1); changed();
 }
-function sit(i, plays) { if (room.phase !== 'lobby' || plays && playing().length >= game(room.game).max) return; room.players[i].plays = !!plays; changed(); }
+function sit(i, plays) { if (room.phase !== 'lobby' || plays && playing().length >= game(room.game).max) return; room.players[i].plays = !!plays; room.players[i].bumped = false; changed(); }
+// Games for a fixed number fill up at once. Others take one bot at a time, up to the most they allow.
 function fillBots(level) {
-  while (playing().length < game(room.game).min) { const i = add(BOTS.find(b => !room.players.some(p => p.name === b)) || 'Bot', 'bot'); if (i < 0) break; room.players[i].level = level; }
+  const g = game(room.game), upTo = g.min === g.max ? g.max : Math.min(g.max, playing().length + 1);
+  while (playing().length < upTo) { const i = add(BOTS.find(b => !room.players.some(p => p.name === b)) || 'Bot', 'bot'); if (i < 0) break; room.players[i].level = level; }
   changed();
 }
+// A smaller game seats the first to arrive. Spare bots go, and everyone else watches until there's room again.
+function choose(id) {
+  if (room.phase !== 'lobby') return; const g = game(id), last = f => { const l = playing().filter(f); return l.length ? l.at(-1) : -1; }; room.game = g.id;
+  for (let i; playing().length > g.max && (i = last(x => room.players[x].kind === 'bot')) > 0;) { for (const a of [room.players, keys, conns, seen, lost]) a.splice(i, 1); }
+  while (playing().length > g.max) { const p = room.players[last(() => true)]; p.plays = false; p.bumped = true; }
+  reseat(); changed();
+}
+// Seat people who wanted to play but had to watch, as soon as there's room.
+function reseat() { for (const p of room.players) if (p.bumped && playing().length < game(room.game).max) { p.plays = true; p.bumped = false; } }
+// The options for a game, with the host's changes on top of the usual ones.
+const optsOf = (g, r) => Object.fromEntries((g.options || []).map(o => [o.id, r.opts?.[g.id]?.[o.id] ?? o.values[0]]));
 function begin() {
   const who = playing(), g = game(room.game); if (who.length < g.min || who.length > g.max) return;
   for (let i = who.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [who[i], who[j]] = [who[j], who[i]]; }
-  room.who = who; room.s = g.create(who.length); room.phase = 'play'; room.no++; changed();
+  room.who = who; room.s = g.create(who.length, who.map(i => ({ name: room.players[i].name, bot: room.players[i].kind === 'bot' })), optsOf(g, room)); room.phase = 'play'; room.no++; changed();
 }
-function lobby() { room.phase = 'lobby'; room.s = null; room.who = []; changed(); }
+function lobby() { room.phase = 'lobby'; room.s = null; room.who = []; reseat(); changed(); }
 function act(player, a, seq) {
   if (room?.phase !== 'play') return; const s = room.s, g = game(room.game), seat = room.who.indexOf(player);
   // A move made on an old screen must not count as the next one.
@@ -60,8 +74,8 @@ function act(player, a, seq) {
   if (g.act(s, seat, a)) changed();
 }
 const seenBy = i => {
-  const { id: party, phase, game: id, no, players, who, s } = room;
-  return { id: party, phase, game: id, no, players, who, s: s && game(id).view(s, who.indexOf(i)) };
+  const { id: party, phase, game: id, opts, no, players, who, s } = room;
+  return { id: party, phase, game: id, opts, no, players, who, s: s && game(id).view(s, who.indexOf(i)) };
 };
 function changed() {
   const s = room.s, g = game(room.game);
@@ -186,7 +200,7 @@ function render() {
   document.body.dataset.screen = screen; $('leave').hidden = !role; if (!role) $('leave').dataset.sure = ''; if (!$('leave').dataset.sure) $('leave').textContent = role === 'host' ? 'End party' : 'Leave';
   $('codebox').hidden = !code; $('code').textContent = code;
   if (screen !== 'play' && view) { view.close(); view = null; viewKey = ''; }
-  if (screen !== 'play' && $('intro').open) $('intro').close();
+  if (screen !== 'play' && $('intro').open) $('intro').close(); if (screen !== 'home' && $('about').open) $('about').close();
   if (screen === 'home') $('resume').hidden = !store(local, 'gs-party');
   document.title = 'Game Shelf';
   if (screen === 'lobby') drawLobby(); if (screen === 'play') drawPlay();
@@ -194,17 +208,19 @@ function render() {
 function drawLobby() {
   const host = role === 'host', g = game(pub.game), all = pub.players.map((p, i) => ({ ...p, i })), on = all.filter(p => p.plays), off = all.filter(p => !p.plays), spare = g.max - on.length;
   $('bigcode').textContent = code || '·····'; $('share').disabled = !code;
-  put($('games'), html`${GAMES.map(x => html`<button id="game-${x.id}" class="gamebox" data-a="game" data-v="${x.id}" aria-pressed="${x === g}" ${host ? '' : 'disabled'}>${x.cover()}<strong>${x.name}</strong><small>${x.min === x.max ? x.min : x.min + ' to ' + x.max} players, ${x.time}</small></button>`)}`);
+  put($('games'), html`${GAMES.map(x => html`<button id="game-${x.id}" class="gamebox" data-a="game" data-v="${x.id}" aria-pressed="${x === g}" ${host ? '' : 'disabled'} style="--t:${x.tint}">${x.art}<span><strong>${x.name}</strong><small>${seats(x)}, ${x.time}</small></span></button>`)}`);
   $('blurb').textContent = g.blurb; put($('rules'), html`${g.rules.map(r => html`<li>${r}</li>`)}`);
+  const now = optsOf(g, pub), opts = g.options || []; $('opts').hidden = !opts.length;
+  put($('opts'), html`${opts.map(o => html`<li><span>${o.label}</span>${host ? html`<button id="opt-${o.id}" data-a="opt" data-v="${o.id}" aria-label="${o.label}: ${o.show(now[o.id])}. Change">${o.show(now[o.id])}</button>` : html`<b>${o.show(now[o.id])}</b>`}</li>`)}`);
   const row = p => html`<li class="${p.i === me ? 'me' : ''}">${p.i === me ? html`<input id="myname" value="${p.name}" maxlength="12" autocomplete="off" aria-label="Your name" enterkeyhint="done">` : html`<b>${p.name}</b>`}<small>${[p.i === 0 && 'host', p.kind === 'bot' && (host || !g.levels ? 'bot' : g.levels[p.level].toLowerCase() + ' bot'), !p.on && 'away', p.wins && p.wins + (p.wins > 1 ? ' wins' : ' win')].filter(Boolean).join(', ')}</small>
     ${p.kind === 'bot' && host && g.levels ? html`<button id="lv${p.i}" data-a="level" data-v="${p.i}" aria-label="${p.name} is ${g.levels[p.level]}. Change level">${g.levels[p.level]}</button>` : ''}${p.kind !== 'bot' && (host || p.i === me) ? html`<button id="sit${p.i}" data-a="sit" data-v="${p.i}" ${!p.plays && spare < 1 ? 'disabled' : ''}>${p.plays ? 'Watch' : 'Play'}</button>` : ''}${host && p.i ? html`<button id="out${p.i}" data-a="out" data-v="${p.i}" aria-label="Remove ${p.name}">✕</button>` : ''}</li>`;
   if (document.activeElement?.id !== 'myname') {
     put($('people'), html`${on.map(row)}${on.length < g.min ? html`<li class="empty">${g.min - on.length} empty ${g.min - on.length > 1 ? 'seats' : 'seat'}</li>` : ''}`);
     $('watchbox').hidden = !off.length; put($('watchers'), html`${off.map(row)}`);
   }
-  $('count').textContent = on.length + ' of ' + g.max; $('hosttools').hidden = !host; $('fill').hidden = on.length >= g.min;
-  put($('levels'), html`${(g.levels || ['Bots']).map((l, k) => html`<button id="fill${k}" data-a="fill" data-v="${k}">${l}</button>`)}`);
-  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + g.min + ' players. Wait for friends, or fill the empty seats with bots.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
+  $('count').textContent = on.length + ' of ' + g.max; $('hosttools').hidden = !host; const fixed = g.min === g.max; $('fill').hidden = on.length >= g.max; $('fillnote').textContent = fixed ? (g.min - on.length > 1 ? 'Fill empty seats with bots' : 'Fill the empty seat with a bot') : 'Add bots, one at a time';
+  put($('levels'), html`${(g.levels || ['Add a bot']).map((l, k) => html`<button id="fill${k}" data-a="fill" data-v="${k}">${l}</button>`)}`);
+  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + (fixed ? '' : 'at least ') + g.min + ' players. Wait for friends, or add bots.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
 }
 function drawPlay() {
   const g = game(pub.game), s = pub.s, seat = pub.who.indexOf(me), key = g.id + pub.no + '.' + seat;
@@ -221,8 +237,16 @@ function drawPlay() {
 
 /* ---------- wiring ---------- */
 $('scene').innerHTML = scene();
+// Every game hangs on the front page. Tap one to read about it and start a party with it.
+put($('shelf'), html`${GAMES.map(g => html`<button type="button" class="sign" data-v="${g.id}" style="--t:${g.tint}">${g.art}<strong>${g.name}</strong><small>${seats(g)}</small></button>`)}`);
+$('shelf').onclick = e => {
+  const b = e.target.closest('.sign'); if (!b) return; const g = game(b.dataset.v);
+  put($('abouttext'), html`${g.art}<h2>${g.name}</h2><p class="dim">${seats(g)}, ${g.time}</p><p>${g.blurb}</p><ol>${g.rules.map(r => html`<li>${r}</li>`)}</ol>`);
+  $('about').style.setProperty('--b', g.tint); $('playthis').onclick = () => createParty(g.id); $('about').showModal(); $('abouttext').scrollTop = 0;
+};
+$('closeabout').onclick = () => $('about').close();
 $('name').value = clean(store(local, 'gs-name')); $('name').onchange = () => store(local, 'gs-name', clean($('name').value));
-$('create').onclick = createParty; $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby;
+$('create').onclick = () => createParty(); $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby;
 $('closeintro').onclick = () => $('intro').close();
 $('leave').onclick = () => { const b = $('leave'); if (b.dataset.sure) return leave(); b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { if (b.dataset.sure) { b.dataset.sure = ''; b.textContent = role === 'host' ? 'End party' : 'Leave'; } }, 3000); };
 $('joinform').onsubmit = e => {
@@ -237,7 +261,8 @@ $('share').onclick = async () => {
 };
 $('lobby').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const i = +b.dataset.v;
-  if (b.dataset.a === 'game' && role === 'host') { room.game = b.dataset.v; changed(); }
+  if (b.dataset.a === 'game' && role === 'host') choose(b.dataset.v);
+  if (b.dataset.a === 'opt' && role === 'host') { const g = game(room.game), o = g.options.find(o => o.id === b.dataset.v), l = o.values; (room.opts[g.id] ||= {})[o.id] = l[(l.indexOf(optsOf(g, room)[o.id]) + 1) % l.length]; changed(); }
   if (b.dataset.a === 'fill') fillBots(i);
   if (b.dataset.a === 'level') { const p = room.players[i]; p.level = (p.level + 1) % game(room.game).levels.length; changed(); }
   if (b.dataset.a === 'out') remove(i);

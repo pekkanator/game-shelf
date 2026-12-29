@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Game Shelf</title>
-<meta name="claude:search" content="A party game website for phones with a neon cyberpunk city look. One person creates a party, friends join with a five-letter code or watch as spectators. The first game is Chain Auction, a six-player bidding, trading and bluffing number game, playable with friends or bots. Also known as online board games, card game night, party games.">
+<meta name="claude:search" content="A party game website for phones with a neon cyberpunk city look. One person creates a party, friends join with a five-letter code or watch as spectators. Games: Chain Auction, a six-player bidding, trading and bluffing number game; Liar's Dice for 2 to 10 players; and Black or White, a two-player duel of hidden number tiles. All playable with friends or bots. Also known as online board games, card game night, party games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Create a party, send the code and play board games with your friends.">
 <meta name="theme-color" content="#07070b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game Shelf"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,6 +13,7 @@
 <main id="home">
   <div id="scene"></div>
   <div class="hero"><h1>Game <span>Shelf</span></h1><p>Board and card games with friends, each on your own phone.</p></div>
+  <div id="shelf" role="group" aria-label="Games"></div>
   <form id="joinform">
     <label for="name">Your name</label><input id="name" maxlength="12" autocomplete="nickname" placeholder="Type your name" enterkeyhint="done">
     <button type="button" id="create" class="go">Create party</button>
@@ -28,16 +29,17 @@
   <section class="panel codepanel"><p>Party code</p><b id="bigcode"></b><button id="share" class="alt">Share invite link</button></section>
   <section class="panel"><h2>Players <span id="count"></span></h2><ul id="people" class="list"></ul>
     <div id="watchbox"><h2>Watching</h2><ul id="watchers" class="list"></ul></div>
-    <div id="hosttools"><div id="fill"><p>Fill empty seats with bots</p><div id="levels" class="row"></div></div><button id="start" class="go">Start game</button></div><p id="need"></p></section>
-  <section class="panel"><h2>Game</h2><div id="games"></div><p id="blurb"></p><details><summary>How to play</summary><ol id="rules"></ol></details></section>
+    <div id="hosttools"><div id="fill"><p id="fillnote"></p><div id="levels" class="row"></div></div><button id="start" class="go">Start game</button></div><p id="need"></p></section>
+  <section class="panel"><h2>Game</h2><div id="games"></div><p id="blurb"></p><ul id="opts"></ul><details><summary>How to play</summary><ol id="rules"></ol></details></section>
 </main>
 <main id="play" hidden><div id="table"></div>
   <div id="after" hidden><button id="again" class="go">Play again</button><button id="back">Back to the party</button><p id="wait"></p></div><p id="eyes"></p></main>
-<dialog id="intro" aria-label="Your secret number"><div id="introtext"></div><button id="closeintro" class="go">Got it</button></dialog>
+<dialog id="intro" aria-label="Your place in this game"><div id="introtext"></div><button id="closeintro" class="go">Got it</button></dialog>
+<dialog id="about" aria-label="About this game"><div id="abouttext" tabindex="0"></div><button id="playthis" class="go">Create party</button><button id="closeabout">Close</button></dialog>
 <script>/*PEER*/</script>
 <script>/*DOM*/</script>
 <script>/*SCENE*/</script>
-<script>/*RULES*/</script>
-<script>/*CHAIN*/</script>
+<script>/*TABLE*/</script>
+<script>/*GAMES*/</script>
 <script>/*APP*/</script>
 </body></html>

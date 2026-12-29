@@ -1,6 +1,6 @@
 // Chain Auction on screen: the table everyone sees, and the controls for the person holding the phone.
 (() => {
-  const C = Chain, NEON = ['#00e5ff', '#ff4fd8', '#fcee0a', '#39ff88', '#ff8a2b', '#b59bff'], LAST = C.N - 1;
+  const C = Chain;
   const coin = n => html`<span class="coin">${n}</span>`, coins = n => n + (n === 1 ? ' coin' : ' coins');
   const kind = v => typeof v === 'number' ? 'num' : 'op';
   const tile = (v, size = '', cls = '') => html`<span class="tile ${v === '?' ? 'sec' : kind(v)} ${size} ${cls}">${v}</span>`;
@@ -8,7 +8,7 @@
   const list = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
 
   GAMES.push({
-    id: 'chain', name: 'Chain Auction', min: 6, max: 6, time: '30 to 90 min', levels: ['Beginner', 'Intermediate', 'Hard'],
+    id: 'chain', name: 'Chain Auction', tint: '#00e5ff', art: ART.chain, min: 6, max: 6, time: '30 to 90 min', levels: ['Beginner', 'Intermediate', 'Hard'],
     blurb: 'Bid for tiles, trade with friends, guess their secret numbers and build a sum as close to 10 as you can.',
     rules: [
       'Everyone gets a secret number from 1 to 12 and 20 coins. All six secret numbers are different.',
@@ -22,7 +22,6 @@
       'You also get 3 points for each secret number you guess, lose 3 for each player who guesses yours, and get 1 for every coin you have left.',
       'Ties go to the equation closer to 10. If two are equally close, the lower one wins.'
     ],
-    cover: () => html`<span class="coverrow">${['?', '×', 3, '−', 5].map(v => tile(v, 'm'))}</span>`,
     create: C.create, act: C.act, more: C.more, view: C.view, waiting: C.waiting, bot: C.bot, botMs: C.botMs, hold: C.hold, timer: C.timer,
     over: s => s.phase === 'over', winners: s => s.results.filter(r => r.place === 1).map(r => r.seat),
 
@@ -34,7 +33,7 @@
 
       const name = i => i === me ? 'You' : names[i], turn = () => s.turn === me && me >= 0;
       const mine = k => C.hand(s, me, k), byId = id => id === 'S' ? (s.secret[me] ?? '?') : s.tiles.find(t => t.id === id).v;
-      const badge = i => html`<b class="no" style="--p:${NEON[i]}">${i + 1}</b>`, neg = v => String(v).replace('-', '−');
+      const neg = v => String(v).replace('-', '−');
       const nth = n => n + (['', 'st', 'nd', 'rd'][n] || 'th');
       const cell = (i, id, size) => id !== 'S' ? tile(s.tiles.find(t => t.id === id).v, size)
         : i === me && s.phase !== 'over' ? html`<button id="peek" class="tile sec ${size}" data-a="peek" aria-label="${hidden ? 'Show' : 'Hide'} your secret number">${hidden ? '?' : s.secret[me]}</button>`
