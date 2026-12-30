@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Game Shelf</title>
-<meta name="claude:search" content="A party game website for phones with a neon cyberpunk city look. One person creates a party, friends join with a five-letter code or watch as spectators. Games: Chain Auction, a six-player bidding, trading and bluffing number game; Liar's Dice for 2 to 10 players; and Black or White, a two-player duel of hidden number tiles. All playable with friends or bots. Also known as online board games, card game night, party games.">
+<meta name="claude:search" content="A party game website for phones with a neon cyberpunk city look. One person creates a party, friends join with a five-letter code or watch as spectators. Games: Chain Auction, a six-player bidding, trading and bluffing number game; Liar's Dice for 2 to 10 players; Black or White, a two-player duel of hidden number tiles; and Word Impostor for 3 to 14 players, in English, Traditional Chinese or Japanese. All but Word Impostor can be played with bots. Also known as online board games, card game night, party games.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Create a party, send the code and play board games with your friends.">
 <meta name="theme-color" content="#07070b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game Shelf"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -44,12 +44,12 @@ main{width:100%;max-width:1160px;margin:0 auto;padding:4px max(12px,env(safe-are
 .hero p{max-width:19em;margin:10px auto 0;font-size:17px;text-shadow:0 0 8px #000,0 0 8px #000}
 #joinform{display:grid;gap:8px;width:100%;max-width:440px;margin:0 auto}
 /* the games, hung as neon signs on a wire across the street */
-#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;width:100%;max-width:440px;margin:0 auto;position:relative;isolation:isolate;padding-top:16px}
+#shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;width:100%;max-width:440px;margin:0 auto;position:relative;isolation:isolate;padding-top:16px}
 #shelf::before{content:'';position:absolute;top:0;left:-50vw;right:-50vw;height:3px;background:#3a3a58}
-.sign{--t:var(--cy);clip-path:none;background:#0a0a13;border:2.5px solid var(--t);border-radius:8px;padding:8px 4px 10px;display:grid;justify-items:center;align-content:start;gap:1px;text-align:center;line-height:1.12;box-shadow:0 0 16px color-mix(in srgb,var(--t) 45%,transparent),inset 0 0 14px color-mix(in srgb,var(--t) 22%,transparent)}
+.sign{--t:var(--cy);clip-path:none;background:#0a0a13;border:2.5px solid var(--t);border-radius:8px;padding:6px 4px 7px 6px;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;column-gap:8px;text-align:left;line-height:1.12;box-shadow:0 0 16px color-mix(in srgb,var(--t) 45%,transparent),inset 0 0 14px color-mix(in srgb,var(--t) 22%,transparent)}
 .sign::before{inset:auto;top:-19px;left:22%;right:22%;height:17px;z-index:auto;clip-path:none;background:none;border-inline:2.5px solid #3a3a58}
-.sign:nth-child(3n+1){transform:rotate(-1.4deg)}.sign:nth-child(3n){transform:rotate(1.4deg)}
-.sign strong{font-size:16px;min-height:2.24em;display:grid;place-items:center;max-width:6em}.sign small{color:#d5d7ee}.art{width:100%;max-width:120px;height:auto}
+.sign:nth-child(4n+1){transform:rotate(-.9deg)}.sign:nth-child(4n+2){transform:rotate(.7deg)}.sign:nth-child(4n+3){transform:rotate(.6deg)}.sign:nth-child(4n){transform:rotate(-.7deg)}.sign .art{grid-row:1/3}
+.sign strong{font-size:16px;align-self:end}.sign small{white-space:nowrap;color:#d5d7ee;align-self:start;margin-top:3px}.art{width:100%;max-width:120px;height:auto}
 .sign:focus-visible{outline:2px solid #fff;outline-offset:3px}.sign:focus-visible::before{inset:auto;top:-19px;left:22%;right:22%}
 @media(hover:hover){.sign:hover:not(:disabled){background:color-mix(in srgb,var(--t) 16%,#0a0a13)}}
 #create{min-height:60px;font-size:22px;margin-top:4px}label{font-weight:700}.or{margin-top:10px}
@@ -67,7 +67,7 @@ h2 span{color:var(--dim);font-weight:500}.list{display:grid;gap:4px}
 .list .empty{border-left-style:dashed;border-color:var(--line);color:#7d7f9c;background:none}
 #watchbox,#hosttools{display:grid;gap:8px}#start{min-height:58px;font-size:20px}
 #levels button{flex:1 1 auto;padding-inline:6px;font-size:15px}#fill p{margin-bottom:6px}#games{display:grid;gap:8px}.gamebox{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 14px 8px 10px;width:100%;opacity:1!important}.gamebox .art{width:92px;flex:none}.gamebox>span{display:grid;gap:2px}.gamebox:not([aria-pressed=true]) .art{opacity:.6}.gamebox strong{font-size:20px;line-height:1.15}.gamebox small{font-weight:500}
-#opts{display:grid;gap:4px}#opts li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:2px 4px 2px 12px;background:var(--up)}#opts button{min-width:72px;min-height:44px;padding:4px 12px;--f:var(--panel)}#opts b{padding-right:12px}
+#opts{display:grid;gap:4px}#opts li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:2px 4px 2px 12px;background:var(--up)}#opts button{min-width:72px;min-height:44px;padding:4px 12px;--f:var(--panel)}#opts b{padding-right:12px;text-align:right}select{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:3px;min-height:44px;padding:4px 10px;max-width:62%}select:focus{outline:0;border-color:var(--cy)}
 summary{cursor:pointer;font-weight:700;min-height:40px;line-height:40px;color:var(--cy)}#rules{display:grid;gap:8px;padding-left:22px;list-style:decimal;color:#d5d7ee}
 
 /* tiles */
@@ -133,7 +133,7 @@ dialog{--b:var(--ye);--f:#101019;--c:20px;color:var(--ink);padding:26px 24px;wid
 @media(min-width:860px){
  #home{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;gap:clamp(24px,6vh,64px) 5vw;padding:9vh 5vw 4vh}#scene::after{background:linear-gradient(transparent 70%,var(--bg))}
  .hero{margin:0;padding:0;text-align:left}.hero p{margin-left:0;font-size:20px}#joinform{position:relative;z-index:1;grid-area:1/2/3/3;align-self:center;margin:0;padding:22px;background:rgb(10 10 18/.94);border:1.5px solid var(--line)}
- #shelf{max-width:760px;margin:0;align-content:start;gap:26px 20px;padding-top:30px}.sign{padding:22px 10px 24px;gap:6px}.sign::before,.sign:focus-visible::before{top:-33px;height:31px}.sign strong{font-size:23px;min-height:0;max-width:none}.sign small{font-size:16px}.sign .art{max-width:190px}
+ #shelf{max-width:760px;margin:0;align-content:start;gap:28px 22px;padding-top:30px}.sign{padding:14px 16px 14px 12px;grid-template-columns:minmax(80px,38%) minmax(0,1fr);column-gap:14px}.sign::before,.sign:focus-visible::before{top:-31px;height:29px}.sign strong{font-size:24px}.sign small{font-size:16px}.sign .art{max-width:150px}
  #lobby{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-top:12px}.codepanel{grid-column:1/-1}}
 @media(max-width:599px){.pl:not(.me) .ok{position:absolute;opacity:0}.pl:not(.me) .res{font-size:13px;white-space:nowrap}.pl:not(.me) .res small{font-size:12px}}
 @media(max-width:379px){#logo{font-size:16px}#codebox{font-size:13px}.pl:not(.me) .hand,.pl:not(.me) .rings{gap:2px}.pl:not(.me) .hand .tile{width:18px;font-size:13px}.pl:not(.me) .rings i{width:18px;height:18px}.pl:not(.me) .res{font-size:12px}}
@@ -219,6 +219,29 @@ button.dice{background:none;clip-path:none;padding:3px;min-height:44px}button.di
 @media(max-width:379px){.ring:not(.n2,.n3) .seat:not(.me){width:80px;padding-inline:5px}.ring:not(.n2,.n3) .cup{width:24px}.ring:not(.n2,.n3) .body{gap:4px}.liar .ring:not(.n2,.n3) .seat:not(.me) .die{width:16px;height:16px}.liar .what .bid{font-size:14px;gap:2px}.liar .big .bid{font-size:36px;gap:5px}.liar .big .bid i{font-size:22px}.liar .big .die{width:34px;height:34px}.liar .sub{font-size:14px}.liar .phase{gap:5px}.liar .phase b,.liar .phase>span:last-child{font-size:14px;white-space:nowrap}.liar .call strong{font-size:34px}}
 .dice.short{display:none}
 @media(max-width:599px) and (max-height:640px){.dice.short{display:flex;justify-content:center}.dock .dice.short .die{width:28px;height:28px}.liar .dock{gap:7px}.liar .faces button,.liar .step button{min-height:44px}}
+
+/* Word Impostor: a face-down card on each phone, and seats you tap to vote */
+.impostor{display:grid;gap:10px;align-content:start}
+#i-mid strong,#i-mid .sub{text-wrap:balance}#i-mid{grid-area:2/2;display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;padding:10px 4px;min-height:170px}
+.impostor .ring::before{background:radial-gradient(closest-side,#0f2f22,#0c1a18 65%,#0a0a13);box-shadow:0 0 0 1.5px var(--gr),0 0 26px rgb(57 255 136/.3),inset 0 0 0 1.5px var(--cy),inset 0 0 26px rgb(0 229 255/.25)}
+.impostor .seat{min-height:54px;align-content:center;text-align:left}.impostor .seat.me{min-width:min(200px,56vw)}.impostor .nm .ok{margin-left:auto}.impostor .seat small{line-height:1}
+.impostor .n7 .seat:not(.me),.impostor .n8 .seat:not(.me),.impostor .n9 .seat:not(.me),.impostor .n10 .seat:not(.me),.impostor .many .seat:not(.me){padding-block:4px 5px;min-height:48px}
+.seat.can{--b:var(--p);animation:none}.seat.can:hover{--f:color-mix(in srgb,var(--p) 14%,#0c0c14)}.seat.can[aria-pressed=true]{--b:var(--p);--f:color-mix(in srgb,var(--p) 42%,#0c0c14)}.seat.can[aria-pressed=true]::before{inset:3px}
+.sub2{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:18px;font-size:14px;line-height:1.1}
+.got{display:flex;flex-wrap:wrap;gap:3px}.got i{display:grid;place-items:center;min-width:16px;height:16px;padding:0 2px;border-radius:3px;background:var(--p);color:#07070b;font:700 12px/1 'Chakra Petch',sans-serif}
+.r-villager{--r:var(--cy)}.r-impostor{--r:var(--pk)}.r-jester{--r:var(--ye)}b.r-villager,b.r-impostor,b.r-jester{color:var(--r)}
+.wave{display:flex;align-items:center;gap:3px;height:16px}.wave u{width:4px;height:100%;border-radius:2px;background:var(--p);animation:talk .7s infinite alternate ease-in-out}.wave u:nth-child(2){animation-delay:-.45s}.wave u:nth-child(3){animation-delay:-.2s}.wave u:nth-child(4){animation-delay:-.6s}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.impostor .lead-in strong{font-size:26px}.impostor .lead-in .bad{text-shadow:0 0 8px var(--pk),0 0 26px var(--pk)}
+.id{--c:16px;display:grid;justify-items:center;align-content:center;gap:3px;width:100%;text-align:center;line-height:1.2;padding:12px 18px}
+.id.shut{--b:var(--gr);min-height:64px;color:var(--gr);font-size:18px}.id.shut::before{background:repeating-linear-gradient(135deg,#0d1a15 0 9px,#12251d 9px 18px)}
+.id.open{--b:var(--r);--f:color-mix(in srgb,var(--r) 12%,#0a0a12);animation:flip .25s both}@keyframes flip{from{transform:scaleX(.1)}}
+.id .role{font-size:19px;color:var(--r);text-shadow:0 0 14px var(--r)}.r-impostor .role{animation:buzz 5s infinite steps(1)}.its{display:grid;gap:1px}.its strong{font-size:38px;line-height:1.12;color:#fff}.its strong.long{font-size:28px}.id .goal{font-weight:500;color:#d5d7ee;font-size:14px}.id .hide{font-weight:500;margin-top:2px}
+.lone{align-items:center}.lone button{flex:0 0 auto}.impostor .wait{min-height:46px}
+.answer{display:grid;gap:8px;width:100%;max-width:420px}.answer li{display:grid;gap:1px;line-height:1.15}.answer b{font-size:19px;color:var(--r,#fff)}.answer .big-word{font-size:30px;color:#fff;text-shadow:0 0 18px rgb(57 255 136/.7)}
+[data-p=cards] .id.shut{min-height:92px;font-size:20px}
+@media(max-width:599px){.impostor .n7 .won,.impostor .n8 .won,.impostor .n9 .won,.impostor .n10 .won,.impostor .many .won{font-size:25px}}
+@media(min-width:600px){.impostor .seat{min-height:74px}.sub2{font-size:18px;min-height:24px}.got i{min-width:22px;height:22px;font-size:15px}.wave{height:22px}.impostor .lead-in strong{font-size:44px}#i-mid{min-height:240px;gap:14px;padding:16px 30px}.impostor .won{font-size:44px}.answer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 48px;max-width:none}.answer li:first-child{width:100%}.answer b{font-size:26px}.answer .big-word{font-size:52px}.impostor .seat.me{min-width:240px}.impostor .many .seat{padding-block:6px 7px}}
+@media(min-width:960px) and (max-height:820px){.impostor .seat{min-height:62px}.impostor .many .seat{min-height:50px}}
 </style></head><body>
 <header><b id="logo">Game Shelf</b><span id="codebox" hidden>Party <b id="code"></b></span><button id="leave" hidden>Leave</button></header>
 <p id="net" role="status" hidden></p>
@@ -279,6 +302,7 @@ const ART = (() => {
   return {
     chain: sign(card(27, 46, -7, CY, '7') + card(60, 41, 0, PK, '×') + card(93, 46, 7, YE, '?') + `<path d="M38 76h44" stroke="${CY}" stroke-width="2.6"/><path d="M52 76l5-4v8zM68 76l-5-4v8z" fill="${CY}"/>`, 'rgb(0 229 255/.55)'),
     liar: sign(`<path d="M34 12h34l9 43H25z" fill="#0a0a13" stroke="${PK}" stroke-width="2.8" transform="rotate(-9 50 34)"/><path d="M39 27l9 3M65 24l-8 4" stroke="${PK}" stroke-width="2.8"/><path d="M41 35v4M61 32v4" stroke="#fff" stroke-width="4"/><path d="M45 48q8-5 14-3" stroke="${PK}" stroke-width="2.6"/>` + die(82, 66, 12, CY, [[-6, -6], [6, 6], [-6, 6], [6, -6], [0, 0]]) + die(47, 71, -8, YE, [[0, 0]]), 'rgb(255 79 163/.55)'),
+    impostor: sign(`<path d="M52 8h54a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H66l-10 9v-9h-4a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z" fill="#0a0a13" stroke="${CY}" stroke-width="2.6"/><path d="M58 23h.1M68 23h.1M78 23h.1M88 23h.1M98 23h.1" stroke="#fff" stroke-width="5"/><path d="M18 58q2-22 22-22t22 22v24H18z" fill="#0a0a13" stroke="#39ff88" stroke-width="2.8"/><path d="M12 53h56M24 52l5-20q11-6 22 0l5 20" fill="#0a0a13" stroke="#39ff88" stroke-width="2.8"/><path d="M27 62h11v6H29zM42 62h11l-2 6h-9z" fill="#39ff88" stroke="#39ff88" stroke-width="2"/><path d="M35 77h10" stroke="#39ff88" stroke-width="2.6"/>`, 'rgb(57 255 136/.5)'),
     duel: sign(`<g transform="rotate(-8 42 46)"><rect x="23" y="20" width="38" height="50" rx="5" fill="#050508" stroke="#b59bff" stroke-width="2.8"/><text x="42" y="46" dy=".35em" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="32" fill="${WH}">8</text></g><g transform="rotate(8 78 46)"><rect x="59" y="20" width="38" height="50" rx="5" fill="${WH}" stroke="#fff" stroke-width="2.8"/><text x="78" y="46" dy=".35em" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="32" fill="#07070b">?</text></g>`, 'rgb(214 205 255/.6)')
   };
 })();
@@ -308,11 +332,11 @@ const scene = () => {
 };
 </script>
 <script>// Pieces shared by the round-table games: seat colours, badges and where everyone sits.
-const NEON = ['#00e5ff', '#ff4fd8', '#fcee0a', '#39ff88', '#ff8a2b', '#b59bff', '#ff5d5d', '#6f9bff', '#c6f24e', '#ffc2e6'];
+const NEON = ['#00e5ff', '#ff4fd8', '#fcee0a', '#39ff88', '#ff8a2b', '#b59bff', '#ff5d5d', '#6f9bff', '#c6f24e', '#ffc2e6', '#00c9a7', '#d98bff', '#e6b98a', '#a9bcd0'];
 const badge = i => html`<b class="no" style="--p:${NEON[i]}">${i + 1}</b>`;
 // Seats run clockwise from the bottom, where you sit: up the left side, along the top, down the right.
 function around(n, me) {
-  const o = Array.from({ length: n - 1 }, (_, k) => (Math.max(me, 0) + 1 + k) % n), side = [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3][n];
+  const o = Array.from({ length: n - 1 }, (_, k) => (Math.max(me, 0) + 1 + k) % n), side = [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5][n];
   return { left: o.slice(0, side).reverse(), top: o.slice(side, o.length - side), right: o.slice(o.length - side), own: Math.max(me, 0) };
 }
 const ring = (n, me, seat) => { const a = around(n, me); return html`<div class="r-top">${a.top.map(seat)}</div><div class="r-left">${a.left.map(seat)}</div><div class="r-right">${a.right.map(seat)}</div><div class="r-own">${seat(a.own)}</div>`; };
@@ -1071,6 +1095,402 @@ if (typeof module !== 'undefined') module.exports = Duel;
     }
   });
 })();
+
+// Words for Word Impostor. Each line: word in English | Traditional Chinese | Japanese, then a loose hint for the impostor in the same order.
+const WORDS = (() => {
+  const L = {
+    food: `
+Sushi|壽司|寿司|Rice|米飯|ご飯
+Pizza|披薩|ピザ|Slice|切片|ひと切れ
+Hamburger|漢堡|ハンバーガー|Fast|快速|早い
+Ice cream|冰淇淋|アイスクリーム|Cone|甜筒|コーン
+Chocolate|巧克力|チョコレート|Gift|禮物|贈り物
+Bubble tea|珍珠奶茶|タピオカミルクティー|Straw|吸管|ストロー
+Coffee|咖啡|コーヒー|Morning|早晨|朝
+Ramen|拉麵|ラーメン|Soup|湯|スープ
+Fried rice|炒飯|チャーハン|Leftovers|剩菜|残り物
+Dumplings|餃子|餃子|Fold|包|包む
+Curry|咖哩|カレー|Spice|香料|スパイス
+Hot pot|火鍋|火鍋|Share|分享|分け合う
+Popcorn|爆米花|ポップコーン|Film|電影|映画
+Watermelon|西瓜|スイカ|Summer|夏天|夏
+Banana|香蕉|バナナ|Peel|皮|皮
+Durian|榴槤|ドリアン|Smell|氣味|におい
+Egg|蛋|卵|Shell|殼|殻
+Cheese|起司|チーズ|Yellow|黃色|黄色
+Bread|麵包|パン|Bakery|烘焙|焼きたて
+Pancake|鬆餅|パンケーキ|Flip|翻面|ひっくり返す
+Steak|牛排|ステーキ|Knife|刀|ナイフ
+Salad|沙拉|サラダ|Healthy|健康|ヘルシー
+French fries|薯條|フライドポテト|Salt|鹽|塩
+Birthday cake|生日蛋糕|誕生日ケーキ|Candle|蠟燭|ろうそく
+Beer|啤酒|ビール|Foam|泡沫|泡
+Orange juice|柳橙汁|オレンジジュース|Vitamin|維他命|ビタミン
+Green tea|綠茶|緑茶|Leaf|葉子|葉っぱ
+Tofu|豆腐|豆腐|Soft|柔軟|柔らかい
+Chilli|辣椒|唐辛子|Red|紅色|赤
+Honey|蜂蜜|はちみつ|Sticky|黏|べたべた
+Lobster|龍蝦|ロブスター|Expensive|昂貴|高級
+Instant noodles|泡麵|カップ麺|Three minutes|三分鐘|三分
+Mooncake|月餅|月餅|Autumn|秋天|秋
+Pineapple|鳳梨|パイナップル|Tropical|熱帶|南国`,
+    object: `
+Umbrella|雨傘|傘|Rain|雨|雨
+Toothbrush|牙刷|歯ブラシ|Twice a day|一天兩次|一日二回
+Mirror|鏡子|鏡|Face|臉|顔
+Pillow|枕頭|枕|Night|晚上|夜
+Scissors|剪刀|はさみ|Paper|紙|紙
+Backpack|背包|リュックサック|School|學校|学校
+Key|鑰匙|鍵|Lost|遺失|なくす
+Wallet|錢包|財布|Pocket|口袋|ポケット
+Remote control|遙控器|リモコン|Sofa|沙發|ソファ
+Alarm clock|鬧鐘|目覚まし時計|Annoying|煩人|うるさい
+Refrigerator|冰箱|冷蔵庫|Kitchen|廚房|台所
+Washing machine|洗衣機|洗濯機|Spin|旋轉|回る
+Glasses|眼鏡|眼鏡|Eyes|眼睛|目
+Candle|蠟燭|ろうそく|Light|光|光
+Toilet paper|衛生紙|トイレットペーパー|Roll|捲|巻く
+Phone charger|手機充電器|スマホの充電器|Cable|線|ケーブル
+Headphones|耳機|ヘッドホン|Music|音樂|音楽
+Chopsticks|筷子|箸|Pair|一雙|ペア
+Fan|電風扇|扇風機|Wind|風|風
+Soap|肥皂|石けん|Bubbles|泡泡|泡
+Towel|毛巾|タオル|Dry|擦乾|乾かす
+Pen|筆|ペン|Ink|墨水|インク
+Ladder|梯子|はしご|Climb|爬|登る
+Hammer|槌子|ハンマー|Nail|釘子|釘
+Suitcase|行李箱|スーツケース|Wheels|輪子|車輪
+Calendar|日曆|カレンダー|Date|日期|日付
+Battery|電池|電池|Power|電力|電気
+Vacuum cleaner|吸塵器|掃除機|Dust|灰塵|ほこり
+Lamp|檯燈|電気スタンド|Desk|書桌|机
+Teddy bear|泰迪熊|テディベア|Childhood|童年|子どもの頃
+Wristwatch|手錶|腕時計|Hands|指針|針
+Trash can|垃圾桶|ゴミ箱|Throw|丟|投げる
+Nail clippers|指甲剪|爪切り|Click|喀嚓|パチン`,
+    place: `
+Airport|機場|空港|Waiting|等待|待つ
+Beach|海灘|ビーチ|Sand|沙子|砂
+Hospital|醫院|病院|White|白色|白
+Library|圖書館|図書館|Quiet|安靜|静か
+Supermarket|超級市場|スーパー|Trolley|推車|カート
+Cinema|電影院|映画館|Dark|黑暗|暗い
+Zoo|動物園|動物園|Cage|籠子|おり
+School|學校|学校|Bell|鐘聲|チャイム
+Museum|博物館|博物館|Old|古老|古い
+Swimming pool|游泳池|プール|Blue|藍色|青
+Hotel|飯店|ホテル|Key card|房卡|カードキー
+Gym|健身房|ジム|Sweat|汗水|汗
+Prison|監獄|刑務所|Wall|牆|壁
+Temple|寺廟|お寺|Incense|香|線香
+Church|教堂|教会|Wedding|婚禮|結婚式
+Farm|農場|農場|Early|清早|早起き
+Desert|沙漠|砂漠|Thirsty|口渴|のどが渇く
+Amusement park|遊樂園|遊園地|Queue|排隊|行列
+Train station|火車站|駅|Platform|月台|ホーム
+Karaoke|卡拉OK|カラオケ|Microphone|麥克風|マイク
+Night market|夜市|夜市|Crowd|人潮|人混み
+Convenience store|便利商店|コンビニ|24 hours|二十四小時|二十四時間
+Hot spring|溫泉|温泉|Steam|蒸氣|湯気
+Aquarium|水族館|水族館|Glass|玻璃|ガラス
+Volcano|火山|火山|Danger|危險|危険
+Island|島嶼|島|Boat|船|船
+Bank|銀行|銀行|Money|錢|お金
+Police station|警察局|警察署|Report|報案|届け出
+Hair salon|理髮店|美容院|Chair|椅子|椅子
+Space station|太空站|宇宙ステーション|Float|漂浮|浮く
+Casino|賭場|カジノ|Chips|籌碼|チップ
+Stadium|體育場|スタジアム|Cheer|歡呼|歓声
+Haunted house|鬼屋|お化け屋敷|Scream|尖叫|悲鳴`,
+    hobby: `
+Football|足球|サッカー|Goal|球門|ゴール
+Basketball|籃球|バスケットボール|Tall|高|背が高い
+Swimming|游泳|水泳|Goggles|蛙鏡|ゴーグル
+Badminton|羽毛球|バドミントン|Net|網子|ネット
+Table tennis|桌球|卓球|Small|小|小さい
+Yoga|瑜伽|ヨガ|Mat|墊子|マット
+Hiking|登山健行|ハイキング|Boots|靴子|靴
+Fishing|釣魚|釣り|Patience|耐心|忍耐
+Camping|露營|キャンプ|Fire|火|火
+Photography|攝影|写真撮影|Angle|角度|角度
+Painting|畫畫|絵を描くこと|Colour|顏色|色
+Dancing|跳舞|ダンス|Mirror|鏡子|鏡
+Singing|唱歌|歌うこと|Voice|聲音|声
+Chess|西洋棋|チェス|Think|思考|考える
+Poker|撲克牌|ポーカー|Bluff|虛張聲勢|はったり
+Mahjong|麻將|麻雀|Four people|四個人|四人
+Video games|電玩遊戲|テレビゲーム|Level|關卡|ステージ
+Reading|閱讀|読書|Page|頁|ページ
+Cooking|烹飪|料理|Apron|圍裙|エプロン
+Gardening|園藝|ガーデニング|Water|水|水
+Knitting|編織|編み物|Grandma|奶奶|おばあちゃん
+Skiing|滑雪|スキー|Cold|寒冷|寒い
+Surfing|衝浪|サーフィン|Balance|平衡|バランス
+Skateboarding|滑板|スケートボード|Trick|花式|技
+Boxing|拳擊|ボクシング|Gloves|手套|グローブ
+Golf|高爾夫球|ゴルフ|Quiet|安靜|静か
+Bowling|保齡球|ボウリング|Shoes|鞋子|靴
+Tennis|網球|テニス|Racket|球拍|ラケット
+Running a marathon|跑馬拉松|マラソン|Long|長|長い
+Cycling|騎腳踏車|サイクリング|Helmet|安全帽|ヘルメット
+Magic tricks|魔術|手品|Sleeve|袖子|袖
+Origami|摺紙|折り紙|Crane|鶴|鶴
+Bird watching|賞鳥|バードウォッチング|Binoculars|望遠鏡|双眼鏡
+Shopping|逛街購物|買い物|Bag|袋子|袋`,
+    job: `
+Doctor|醫生|医者|White coat|白袍|白衣
+Teacher|老師|先生|Board|黑板|黒板
+Police officer|警察|警察官|Uniform|制服|制服
+Firefighter|消防員|消防士|Ladder|梯子|はしご
+Chef|廚師|シェフ|Hat|帽子|帽子
+Pilot|飛行員|パイロット|Sky|天空|空
+Astronaut|太空人|宇宙飛行士|Suit|太空衣|スーツ
+Dentist|牙醫|歯医者|Fear|恐懼|怖い
+Lawyer|律師|弁護士|Argue|辯論|論じる
+Farmer|農夫|農家|Weather|天氣|天気
+Singer|歌手|歌手|Stage|舞台|舞台
+Actor|演員|俳優|Pretend|假裝|演じる
+Taxi driver|計程車司機|タクシー運転手|Meter|跳表|メーター
+Hairdresser|美髮師|美容師|Chat|聊天|おしゃべり
+Programmer|程式設計師|プログラマー|Keyboard|鍵盤|キーボード
+Journalist|記者|記者|Question|問題|質問
+Detective|偵探|探偵|Clue|線索|手がかり
+Magician|魔術師|マジシャン|Rabbit|兔子|うさぎ
+Judge|法官|裁判官|Robe|長袍|法服
+Nurse|護理師|看護師|Night shift|夜班|夜勤
+Vet|獸醫|獣医|Paw|爪子|肉球
+Soldier|軍人|兵士|March|行軍|行進
+Photographer|攝影師|カメラマン|Smile|微笑|笑顔
+Architect|建築師|建築家|Plan|藍圖|設計図
+Mechanic|汽車技師|自動車整備士|Oil|機油|オイル
+Waiter|服務生|ウェイター|Tray|托盤|お盆
+Flight attendant|空服員|客室乗務員|Trolley|推車|カート
+Scientist|科學家|科学者|Experiment|實驗|実験
+Postal worker|郵差|郵便配達員|Dog|狗|犬
+Lifeguard|救生員|ライフセーバー|Whistle|哨子|笛
+Politician|政治家|政治家|Promise|承諾|約束
+Tour guide|導遊|ツアーガイド|Flag|旗子|旗
+Security guard|保全|警備員|Door|門|ドア
+Butcher|肉販|肉屋|Cut|切|切る`
+  };
+  const out = [];
+  for (const [theme, t] of Object.entries(L)) for (const line of t.trim().split('\n')) { const [en, zh, ja, a, b, c] = line.split('|'); out.push({ id: theme + ':' + en, theme, word: { en, zh, ja }, hint: { en: a, zh: b, ja: c } }); }
+  return out;
+})();
+if (typeof module !== 'undefined') module.exports = WORDS;
+
+// Word Impostor rules, for 3 or more players. Pure functions on a plain JSON state, like chain-rules.js.
+// Players talk out loud. The game deals the cards, keeps the speaking order, and counts the votes if there's voting in the app.
+const Impostor = (() => {
+  const MIN = 3, MAX = 14, WAIT_MS = 45000, pace = () => globalThis.PACE || 1, isInt = Number.isInteger;
+  const LIST = typeof WORDS === 'undefined' ? require('./words.js') : WORDS, THEMES = ['food', 'object', 'place', 'hobby', 'job'];
+  const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+  const alive = s => s.out.flatMap((o, i) => o ? [] : [i]);
+
+  // memo lasts as long as the party, so words don't come back until the theme runs out.
+  function create(n, who = [], { lang = 'en', theme = 'all', hint = 'theme', jester = false, voting = true, votes = 1 } = {}, memo = {}) {
+    const pool = LIST.filter(w => theme === 'all' || w.theme === theme); let fresh = pool.filter(w => !memo.used?.includes(w.id));
+    if (!fresh.length) { const ids = pool.map(w => w.id); memo.used = memo.used.filter(id => !ids.includes(id)); fresh = pool; }
+    const w = fresh[rnd(fresh.length)]; memo.used = [...(memo.used || []), w.id];
+    const role = Array(n).fill('villager'), impostor = rnd(n); role[impostor] = 'impostor';
+    if (jester) role[(impostor + 1 + rnd(n - 1)) % n] = 'jester';
+    return {
+      n, phase: 'cards', seq: 0, lang, theme: w.theme, word: w.word[lang], hint: hint === 'word' ? w.hint[lang] : null, hinted: hint, role, voting,
+      rounds: voting ? Math.max(1, Math.min(votes, n - 2)) : 0, round: 1, ready: Array(n).fill(false), out: Array(n).fill(false), first: rnd(n), turn: -1, said: Array(n).fill(false),
+      vote: Array(n).fill(null), last: null, ends: 0, won: null
+    };
+  }
+  function talk(s) { s.phase = 'talk'; s.said = [...s.out]; s.ends = 0; while (s.out[s.first]) s.first = (s.first + 1) % s.n; s.turn = s.first; }
+  function spoke(s) {
+    s.said[s.turn] = true; s.turn = s.said.every(Boolean) ? -1 : (s.turn + 1) % s.n; while (s.turn >= 0 && s.out[s.turn]) s.turn = (s.turn + 1) % s.n;
+    if (s.turn < 0) { s.phase = s.voting ? 'vote' : 'chat'; s.vote = Array(s.n).fill(null); }
+  }
+  const again = s => { s.round++; s.first = (s.first + 1) % s.n; talk(s); };
+  const end = (s, won) => { s.phase = 'over'; s.turn = -1; s.ends = 0; s.won = won; };
+  // The most votes goes out. A tie sends nobody out, but still uses up the vote.
+  function count(s) {
+    const got = Array(s.n).fill(0); s.vote.forEach(v => { if (v >= 0 && v !== null) got[v]++; });
+    const top = Math.max(...got), most = got.flatMap((g, i) => g === top && top ? [i] : []), gone = most.length === 1 ? most[0] : -1;
+    s.last = { vote: s.vote, gone }; if (gone >= 0) s.out[gone] = true;
+    if (gone >= 0 && s.role[gone] !== 'villager') return end(s, s.role[gone] === 'jester' ? 'jester' : 'villager');
+    if (s.round >= s.rounds) return end(s, 'impostor');
+    s.phase = 'result'; s.ready = [...s.out]; s.ends = Date.now() + WAIT_MS * pace();
+  }
+
+  const DO = {
+    ready(s, seat) {
+      if (s.phase !== 'cards' && s.phase !== 'result' || s.ready[seat]) return false;
+      s.ready[seat] = true; if (s.ready.every(Boolean)) s.phase === 'cards' ? talk(s) : again(s); return true;
+    },
+    said(s, seat) { if (s.phase !== 'talk' || s.turn !== seat) return false; spoke(s); return true; },
+    // Voting for -1 means no vote, for someone who has dropped out.
+    vote(s, seat, a) {
+      if (s.phase !== 'vote' || s.out[seat] || s.vote[seat] !== null || !isInt(a.v) || a.v < -1 || a.v >= s.n || a.v === seat || s.out[a.v]) return false;
+      s.vote[seat] = a.v; if (s.vote.every((v, i) => s.out[i] || v !== null)) count(s); return true;
+    }
+  };
+  function act(s, seat, a) {
+    if (!isInt(seat) || seat < 0 || seat >= s.n || !a || !Object.hasOwn(DO, a.t) || !DO[a.t](s, seat, a)) return false;
+    s.seq++; return true;
+  }
+  // Things only the host can do, even while watching.
+  function run(s, a) {
+    if (a.seq !== s.seq) return false;
+    if (a.t === 'next' && s.phase === 'talk') spoke(s);
+    else if (a.t === 'again' && s.phase === 'chat') again(s);
+    else if (a.t === 'reveal' && s.phase === 'chat') end(s, null);
+    else return false;
+    s.seq++; return true;
+  }
+  const timer = s => s.phase === 'result' ? { at: s.ends, run: () => { again(s); s.seq++; } } : null;
+  const waiting = s => s.phase === 'talk' ? [s.turn] : s.phase === 'cards' || s.phase === 'result' ? s.ready.flatMap((r, i) => r ? [] : [i]) : s.phase === 'vote' ? alive(s).filter(i => s.vote[i] === null) : [];
+  // There are no bot players, as everyone talks out loud. This only keeps the game going when someone has dropped out.
+  const bot = s => ({ cards: { t: 'ready' }, result: { t: 'ready' }, talk: { t: 'said' }, vote: { t: 'vote', v: -1 } })[s.phase];
+
+  /* ---------- what one seat may see (seat -1 is a spectator) ---------- */
+  function view(s, seat) {
+    const { n, phase, seq, lang, voting, rounds, round, ready, out, turn, said, last, won } = s, over = phase === 'over', role = seat < 0 ? null : s.role[seat], bad = role === 'impostor';
+    return {
+      n, phase, seq, lang, voting, rounds, round, ready, out, turn, said, last, won, jesters: s.role.includes('jester'), voted: s.vote.map(v => v !== null), mine: seat < 0 ? null : s.vote[seat],
+      card: role && { role, word: bad ? null : s.word, theme: bad && s.hinted === 'theme' ? s.theme : null, hint: bad ? s.hint : null },
+      roles: s.role.map((r, i) => over || s.out[i] ? r : null), word: over ? s.word : null
+    };
+  }
+  const winners = s => s.won ? s.role.flatMap((r, i) => r === s.won ? [i] : []) : [];
+  return { MIN, MAX, THEMES, create, act, run, view, waiting, timer, winners, bot, botMs: () => 300 };
+})();
+if (typeof module !== 'undefined') module.exports = Impostor;
+
+// Word Impostor on screen, in English, Traditional Chinese or Japanese.
+(() => {
+  const I = Impostor, LANG = { en: 'English', zh: '繁體中文', ja: '日本語' }, TAG = { en: 'en', zh: 'zh-Hant', ja: 'ja' };
+  const THEME = {
+    en: { food: 'Food and drink', object: 'Everyday objects', place: 'Places', hobby: 'Hobbies and sports', job: 'Occupations' },
+    zh: { food: '食物與飲料', object: '日常用品', place: '地點', hobby: '嗜好、活動與運動', job: '職業' },
+    ja: { food: '食べ物と飲み物', object: '身の回りの物', place: '場所', hobby: '趣味・遊び・スポーツ', job: '職業' }
+  };
+  const TEXT = {
+    en: {
+      you: 'You', away: 'away', out: 'Out', round: (r, k) => k ? `Round ${r} of ${k}` : `Round ${r}`,
+      role: { villager: 'Villager', impostor: 'Impostor', jester: 'Jester' }, goal: { villager: 'Find the impostor without giving the word away.', impostor: 'You don’t know the word. Blend in and survive.', jester: 'Act suspicious. You win if you’re voted out.' },
+      tap: 'Tap to see your card', hide: 'Tap to hide', word: 'The word is', theme: 'The theme is', hint: 'Your hint is', blank: 'No hint',
+      look: 'Check your card', lookSub: 'Don’t let anyone else see your screen.', seen: 'I’ve seen it', left: k => k === 1 ? 'Waiting for 1 more player.' : `Waiting for ${k} more players.`,
+      turnYou: 'Your turn', turn: n => `${n}’s turn`, say: 'Say one word or phrase out loud.', said: 'I’ve said it', next: 'Next player', listen: n => `Listen to ${n}.`,
+      vote: 'Who is the impostor?', voteSub: 'Talk it over, then tap a player to vote.', choose: 'Tap a player at the table', lock: n => `Vote for ${n}`, locked: 'Your vote is locked in.', youOut: 'You’re out. Keep the word to yourself.',
+      chat: 'Time to vote', chatSub: 'Talk it over and vote out loud.', chatWait: 'The host reveals the answer when you’re ready.', again: 'Another round', reveal: 'Reveal', sure: 'Tap again to reveal',
+      gone: n => `${n} is out`, goneYou: 'You’re out', was: 'Not the impostor, just a villager.', tie: 'Nobody is out', tieSub: 'The vote didn’t settle on one player.', votes: k => k === 1 ? '1 vote left.' : `${k} votes left.`, go: 'Next round',
+      won: { villager: 'Villagers win!', impostor: 'The impostor wins!', jester: 'The jester wins!' }, answer: 'The answer', imp: 'Impostor', jest: 'Jester'
+    },
+    zh: {
+      you: '你', away: '離線', out: '出局', round: (r, k) => k ? `第 ${r} 輪，共 ${k} 輪` : `第 ${r} 輪`,
+      role: { villager: '村民', impostor: '臥底', jester: '小丑' }, goal: { villager: '找出臥底，但別洩漏詞語。', impostor: '你不知道詞語。混進大家，撐到最後。', jester: '表現得可疑一點。被投出局你就贏了。' },
+      tap: '點一下查看你的卡片', hide: '點一下隱藏', word: '詞語是', theme: '主題是', hint: '你的提示是', blank: '沒有提示',
+      look: '查看你的卡片', lookSub: '別讓其他人看到你的螢幕。', seen: '我看完了', left: k => `還在等 ${k} 位玩家。`,
+      turnYou: '輪到你了', turn: n => `輪到 ${n}`, say: '大聲說出一個詞或短語。', said: '我說完了', next: '下一位', listen: n => `聽聽 ${n} 怎麼說。`,
+      vote: '誰是臥底？', voteSub: '討論一下，再點選一位玩家投票。', choose: '點選桌上的玩家', lock: n => `投給 ${n}`, locked: '你已經投票了。', youOut: '你出局了。別把詞語說出來。',
+      chat: '投票時間', chatSub: '討論一下，然後當場投票。', chatWait: '大家準備好後，由房主公布答案。', again: '再來一輪', reveal: '公布答案', sure: '再點一次公布',
+      gone: n => `${n} 出局`, goneYou: '你出局了', was: '不是臥底，只是村民。', tie: '沒有人出局', tieSub: '投票沒有選出一位玩家。', votes: k => `還剩 ${k} 次投票。`, go: '下一輪',
+      won: { villager: '村民獲勝！', impostor: '臥底獲勝！', jester: '小丑獲勝！' }, answer: '答案', imp: '臥底', jest: '小丑'
+    },
+    ja: {
+      you: 'あなた', away: '切断中', out: '脱落', round: (r, k) => k ? `ラウンド ${r} / ${k}` : `ラウンド ${r}`,
+      role: { villager: '村人', impostor: 'インポスター', jester: 'ジェスター' }, goal: { villager: 'お題をばらさずに、インポスターを見つけよう。', impostor: 'お題を知らないのはあなただけ。うまく紛れて生き残ろう。', jester: '怪しくふるまおう。投票で追放されたら勝ち。' },
+      tap: 'タップしてカードを見る', hide: 'タップして隠す', word: 'お題', theme: 'テーマ', hint: 'ヒント', blank: 'ヒントなし',
+      look: 'カードを確認', lookSub: '画面をほかの人に見せないで。', seen: '確認した', left: k => `あと${k}人を待っています。`,
+      turnYou: 'あなたの番', turn: n => `${n}の番`, say: '言葉をひとつ、声に出して言おう。', said: '言った', next: '次の人へ', listen: n => `${n}の言葉を聞こう。`,
+      vote: 'インポスターは誰？', voteSub: '話し合ってから、プレイヤーをタップして投票。', choose: 'プレイヤーをタップ', lock: n => `${n}に投票`, locked: '投票しました。', youOut: '脱落しました。お題は秘密にしてね。',
+      chat: '投票の時間', chatSub: '話し合って、その場で投票しよう。', chatWait: '準備ができたら、ホストが答えを公開します。', again: 'もう1周', reveal: '答えを公開', sure: 'もう一度タップで公開',
+      gone: n => `${n}が脱落`, goneYou: 'あなたが脱落', was: 'インポスターではなく、村人でした。', tie: '脱落者なし', tieSub: '投票で1人に決まりませんでした。', votes: k => `残りの投票は${k}回。`, go: '次のラウンド',
+      won: { villager: '村人の勝ち！', impostor: 'インポスターの勝ち！', jester: 'ジェスターの勝ち！' }, answer: '答え', imp: 'インポスター', jest: 'ジェスター'
+    }
+  };
+  const onOff = v => v ? 'On' : 'Off';
+
+  GAMES.push({
+    id: 'impostor', name: 'Word Impostor', tint: '#39ff88', art: ART.impostor, min: I.MIN, max: I.MAX, time: '5 to 15 min', noBots: true,
+    blurb: 'Everyone gets the same secret word except the impostor. Say one word each, then work out who is faking it.',
+    rules: [
+      'Each phone secretly shows its player’s role. Villagers get a word. The impostor doesn’t, but can get a hint.',
+      'Take turns saying a single word or phrase out loud. Prove that you know the word without giving it away.',
+      'Once everyone has spoken, vote. Whoever gets the most votes is out. On a tie nobody goes, but the vote is used up.',
+      'Villagers win if the impostor is voted out. The impostor wins by surviving every vote.',
+      'With the jester on, one player who knows the word is trying to get voted out. If that happens, the jester wins and the game ends.',
+      'Before you start, pick how many votes there are: at most two fewer than the number of players. Playing in person? Turn voting in the app off and vote out loud.',
+      'There are no bots, because everyone talks. Play in the same room or on a call.'
+    ],
+    options: [
+      { id: 'lang', label: 'Language', values: ['en', 'zh', 'ja'], show: v => LANG[v] },
+      { id: 'theme', label: 'Words', values: ['all', ...I.THEMES], show: v => v === 'all' ? 'All themes' : THEME.en[v] },
+      { id: 'hint', label: 'Impostor’s hint', values: ['theme', 'word', 'off'], show: v => ({ off: 'None', theme: 'The theme', word: 'A related word' })[v] },
+      { id: 'jester', label: 'Jester', values: [false, true], show: onOff },
+      { id: 'voting', label: 'Vote in the app', values: [true, false], show: onOff },
+      { id: 'votes', label: 'Number of votes', values: n => { const l = Array.from({ length: n - 2 }, (_, i) => i + 1), usual = Math.min(3, n - 2); return [usual, ...l.filter(v => v !== usual)]; }, show: v => v, when: o => o.voting }
+    ],
+    create: I.create, act: I.act, run: I.run, view: I.view, waiting: I.waiting, bot: I.bot, botMs: I.botMs, timer: I.timer, over: s => s.phase === 'over', winners: I.winners,
+
+    mount(root, api) {
+      root.innerHTML = '<div class="impostor"><div class="ring"><div id="i-seats"></div><section id="i-mid"></section></div><section id="i-dock" class="dock"></section></div>';
+      const [seats, mid, dock] = ['i-seats', 'i-mid', 'i-dock'].map(i => document.getElementById(i)), box = root.firstChild, table = box.firstChild;
+      let s, t, me, names, people, host, key = '', open = false, sel = -1, sure = false;
+      const name = i => i === me ? t.you : names[i], live = i => i >= 0 && !s.out[i], turn = () => live(me) && s.phase === 'talk' && s.turn === me, mayVote = () => live(me) && s.phase === 'vote' && !s.voted[me];
+
+      function seat(i) {
+        const p = s.phase, role = s.roles[i], over = p === 'over', got = (p === 'result' || over) && s.last ? s.last.vote.flatMap((v, j) => v === i ? [j] : []) : [], can = mayVote() && i !== me && live(i);
+        const done = p === 'cards' && s.ready[i] || p === 'talk' && s.said[i] && live(i) || p === 'vote' && s.voted[i] || p === 'result' && s.ready[i] && live(i);
+        const body = html`<div class="nm">${badge(i)}<strong>${name(i)}</strong>${people[i].on ? '' : html`<small>${t.away}</small>`}${done ? html`<em class="ok" aria-label="✓">✓</em>` : ''}</div>
+          <div class="sub2">${over && role ? html`<b class="r-${role}">${t.role[role]}</b>` : s.out[i] ? html`<small>${t.out}</small>` : p === 'talk' && s.turn === i ? new Safe('<i class="wave" aria-hidden="true"><u></u><u></u><u></u><u></u></i>') : ''}${got.length ? html`<span class="got">${got.map(j => html`<i style="--p:${NEON[j]}">${j + 1}</i>`)}</span>` : ''}</div>`;
+        const cls = `seat ${s.turn === i || sel === i ? 'turn' : ''} ${s.out[i] && !over ? 'out' : ''} ${i === me ? 'me' : ''} ${over && s.won && role === s.won ? 'best' : ''} ${can ? 'can' : ''}`;
+        return can ? html`<button id="v${i}" class="${cls}" style="--p:${NEON[i]}" data-a="pick" data-v="${i}" aria-pressed="${sel === i}">${body}</button>` : html`<div class="${cls}" style="--p:${NEON[i]}">${body}</div>`;
+      }
+
+      function middle() {
+        const p = s.phase, head = html`<p class="phase"><b>${t.round(s.round, s.rounds)}</b></p>`, say = (big, sub, cls = '') => html`${head}<div class="lead-in"><strong class="${cls}">${big}</strong></div><p class="sub">${sub}</p>`;
+        if (p === 'cards') return say(t.look, t.lookSub);
+        if (p === 'talk') return say(s.turn === me ? t.turnYou : t.turn(names[s.turn]), t.say);
+        if (p === 'vote') return say(t.vote, t.voteSub);
+        if (p === 'chat') return say(t.chat, t.chatSub);
+        if (p === 'result') { const g = s.last.gone, left = t.votes(s.rounds - s.round); return g < 0 ? say(t.tie, t.tieSub + ' ' + left) : say(g === me ? t.goneYou : t.gone(names[g]), t.was + ' ' + left, 'bad'); }
+        const who = r => s.roles.indexOf(r), line = (label, r) => who(r) < 0 ? '' : html`<li class="r-${r}"><small>${label}</small><b>${name(who(r))}</b></li>`;
+        return html`<h1 class="won">${s.won ? t.won[s.won] : t.answer}</h1><ul class="answer"><li><small>${t.word}</small><b class="big-word">${s.word}</b></li>${line(t.imp, 'impostor')}${line(t.jest, 'jester')}</ul>`;
+      }
+
+      function card() {
+        const c = s.card; if (!c) return '';
+        if (!open) return html`<button id="i-card" class="id shut" data-a="flip" aria-expanded="false"><b>${t.tap}</b></button>`;
+        const [label, text] = c.word ? [t.word, c.word] : c.hint ? [t.hint, c.hint] : c.theme ? [t.theme, THEME[s.lang][c.theme]] : ['', t.blank];
+        return html`<button id="i-card" class="id open r-${c.role}" data-a="flip" aria-expanded="true"><b class="role" data-t="${t.role[c.role]}">${t.role[c.role]}</b><span class="its"><small>${label}</small><strong class="${text.length > 12 ? 'long' : ''}">${text}</strong></span><small class="goal">${t.goal[c.role]}</small><small class="hide">${t.hide}</small></button>`;
+      }
+      function controls() {
+        const p = s.phase, wait = x => html`<p class="wait">${x}</p>`, count = l => l.filter(x => !x).length;
+        if (p === 'chat') return host ? html`<div class="row"><button id="i-again" class="wide" data-a="again">${t.again}</button><button id="i-reveal" class="go wide" data-a="reveal">${sure ? t.sure : t.reveal}</button></div>` : wait(t.chatWait);
+        if (p === 'talk') return turn() ? html`<button id="i-said" class="go wide" data-a="said">${t.said}</button>` : html`<div class="row lone"><p class="wait">${s.out[me] ? t.youOut : t.listen(names[s.turn])}</p>${host ? html`<button id="i-next" data-a="next">${t.next}</button>` : ''}</div>`;
+        if (me < 0) return '';
+        if (s.out[me]) return wait(t.youOut);
+        if (p === 'cards') return s.ready[me] ? wait(t.left(count(s.ready))) : html`<button id="i-seen" class="go wide" data-a="seen" ${key.endsWith('+') ? '' : 'disabled'}>${t.seen}</button>`;
+        if (p === 'vote') return s.voted[me] ? wait(t.locked + ' ' + t.left(s.voted.filter((v, i) => !v && live(i)).length)) : html`<button id="i-vote" class="go wide" data-a="vote" ${sel < 0 ? 'disabled' : ''}>${sel < 0 ? t.choose : t.lock(names[sel])}</button>`;
+        return s.ready[me] ? wait(t.left(count(s.ready))) : html`<button id="i-go" class="go wide" data-a="seen">${t.go}</button>`;
+      }
+
+      const DO = {
+        flip() { open = !open; if (open && s.phase === 'cards' && !key.endsWith('+')) key += '+'; }, seen() { api.send({ t: 'ready' }); if (s.phase === 'cards') open = false; }, said() { api.send({ t: 'said' }); open = false; },
+        pick(v) { sel = sel === +v ? -1 : +v; }, vote() { api.send({ t: 'vote', v: sel }); sel = -1; }, next() { api.run({ t: 'next' }); }, again() { api.run({ t: 'again' }); },
+        reveal() { if (sure) api.run({ t: 'reveal' }); else sure = true; }
+      };
+      root.onclick = e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) { DO[b.dataset.a](b.dataset.v); paint(); } };
+      function paint() {
+        box.lang = TAG[s.lang]; box.dataset.p = s.phase; table.className = 'ring n' + s.n + (me < 0 ? ' watch' : '') + (s.n > 10 ? ' many' : ''); put(seats, ring(s.n, me, seat)); put(mid, middle());
+        dock.hidden = s.phase === 'over' || me < 0 && !(host && (s.phase === 'talk' || s.phase === 'chat')); put(dock, dock.hidden ? '' : html`${card()}${controls()}`); dock.classList.toggle('hot', turn() || mayVote());
+      }
+      return {
+        render(state, seat_, list, opts) {
+          s = state; me = seat_; people = list; names = list.map(p => p.name); host = opts.host; t = TEXT[s.lang];
+          const k = s.phase + s.round; if (key.replace('+', '') !== k) { key = k; open = false; sel = -1; sure = false; } if (sel >= 0 && s.out[sel]) sel = -1; paint();
+        },
+        yourTurn: () => turn() || mayVote() || live(me) && s.phase === 'cards' && !s.ready[me], close() { root.onclick = null; }
+      };
+    }
+  });
+})();
 </script>
 <script>// The site around the games: create or join a party, the lobby, spectators and who acts next.
 // One phone (the host) holds the party and checks every move. Friends connect straight to it.
@@ -1097,13 +1517,13 @@ function freeName(n, skip = -1) {
   let out = n, k = 2; while (taken(out)) out = n.slice(0, 10) + ' ' + k++; return out;
 }
 function createParty(id) {
-  room = { id: random(8), phase: 'lobby', game: game(id).id, opts: {}, no: 0, players: [], who: [], s: null };
+  room = { id: random(8), phase: 'lobby', game: game(id).id, opts: {}, memo: {}, no: 0, players: [], who: [], s: null };
   role = 'host'; me = 0; keys = []; conns = []; seen = []; lost = []; code = '';
   add(clean($('name').value), 'host'); goOnline(); awake(); changed();
 }
 function resume() {
   const v = store(local, 'gs-party'); if (!v) return;
-  ({ room, keys } = v); room.opts ||= {}; role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
+  ({ room, keys } = v); room.opts ||= {}; room.memo ||= {}; role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
   room.players.forEach(p => { if (p.kind === 'online') p.on = false; });
   if (room.s?.ends && game(room.game).more) room.s.ends = Math.max(room.s.ends, Date.now() + 30000);
   goOnline(v.code); awake(); changed();
@@ -1127,18 +1547,21 @@ function fillBots(level) {
 // A smaller game seats the first to arrive. Spare bots go, and everyone else watches until there's room again.
 function choose(id) {
   if (room.phase !== 'lobby') return; const g = game(id), last = f => { const l = playing().filter(f); return l.length ? l.at(-1) : -1; }; room.game = g.id;
-  for (let i; playing().length > g.max && (i = last(x => room.players[x].kind === 'bot')) > 0;) { for (const a of [room.players, keys, conns, seen, lost]) a.splice(i, 1); }
+  for (let i; playing().length > g.max && (i = last(x => room.players[x].kind === 'bot')) > 0 || g.noBots && (i = room.players.findIndex(p => p.kind === 'bot')) > 0;) { for (const a of [room.players, keys, conns, seen, lost]) a.splice(i, 1); }
   while (playing().length > g.max) { const p = room.players[last(() => true)]; p.plays = false; p.bumped = true; }
   reseat(); changed();
 }
 // Seat people who wanted to play but had to watch, as soon as there's room.
 function reseat() { for (const p of room.players) if (p.bumped && playing().length < game(room.game).max) { p.plays = true; p.bumped = false; } }
 // The options for a game, with the host's changes on top of the usual ones.
-const optsOf = (g, r) => Object.fromEntries((g.options || []).map(o => [o.id, r.opts?.[g.id]?.[o.id] ?? o.values[0]]));
+const valuesOf = (g, r, o) => typeof o.values === 'function' ? o.values(Math.max(g.min, r.players.filter(p => p.plays).length)) : o.values;
+const optsOf = (g, r) => Object.fromEntries((g.options || []).map(o => {
+  const l = valuesOf(g, r, o), v = r.opts?.[g.id]?.[o.id]; return [o.id, l.includes(v) ? v : typeof v === 'number' ? Math.max(...l) : l[0]];
+}));
 function begin() {
   const who = playing(), g = game(room.game); if (who.length < g.min || who.length > g.max) return;
   for (let i = who.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [who[i], who[j]] = [who[j], who[i]]; }
-  room.who = who; room.s = g.create(who.length, who.map(i => ({ name: room.players[i].name, bot: room.players[i].kind === 'bot' })), optsOf(g, room)); room.phase = 'play'; room.no++; changed();
+  room.who = who; room.s = g.create(who.length, who.map(i => ({ name: room.players[i].name, bot: room.players[i].kind === 'bot' })), optsOf(g, room), room.memo[g.id] ||= {}); room.phase = 'play'; room.no++; changed();
 }
 function lobby() { room.phase = 'lobby'; room.s = null; room.who = []; reseat(); changed(); }
 function act(player, a, seq) {
@@ -1266,6 +1689,8 @@ const say = t => { $('net').textContent = t; $('net').hidden = !t; };
 const note = t => { $('homenote').textContent = t; };
 const api = {
   send(a) { const seq = pub.s.seq; if (role === 'host') act(me, a, seq); else if (link?.open) link.send({ t: 'act', a, seq }); },
+  // Something only the host may do.
+  run(a) { if (role === 'host' && game(room.game).run?.(room.s, { ...a, seq: room.s.seq })) changed(); },
   more() { if (role === 'host' && game(room.game).more?.(room.s)) changed(); }
 };
 function render() {
@@ -1279,22 +1704,26 @@ function render() {
   document.title = 'Game Shelf';
   if (screen === 'lobby') drawLobby(); if (screen === 'play') drawPlay();
 }
+// On and off is a button. Anything with more choices is a list, with numbers in order.
+const pickable = o => typeof o.values === 'function' || o.values.length > 2, sorted = l => typeof l[0] === 'number' ? [...l].sort((a, b) => a - b) : l;
+function setOpt(id, v) { const g = game(room.game); (room.opts[g.id] ||= {})[id] = v; changed(); }
 function drawLobby() {
   const host = role === 'host', g = game(pub.game), all = pub.players.map((p, i) => ({ ...p, i })), on = all.filter(p => p.plays), off = all.filter(p => !p.plays), spare = g.max - on.length;
   $('bigcode').textContent = code || '·····'; $('share').disabled = !code;
   put($('games'), html`${GAMES.map(x => html`<button id="game-${x.id}" class="gamebox" data-a="game" data-v="${x.id}" aria-pressed="${x === g}" ${host ? '' : 'disabled'} style="--t:${x.tint}">${x.art}<span><strong>${x.name}</strong><small>${seats(x)}, ${x.time}</small></span></button>`)}`);
   $('blurb').textContent = g.blurb; put($('rules'), html`${g.rules.map(r => html`<li>${r}</li>`)}`);
-  const now = optsOf(g, pub), opts = g.options || []; $('opts').hidden = !opts.length;
-  put($('opts'), html`${opts.map(o => html`<li><span>${o.label}</span>${host ? html`<button id="opt-${o.id}" data-a="opt" data-v="${o.id}" aria-label="${o.label}: ${o.show(now[o.id])}. Change">${o.show(now[o.id])}</button>` : html`<b>${o.show(now[o.id])}</b>`}</li>`)}`);
+  const now = optsOf(g, pub), opts = (g.options || []).filter(o => !o.when || o.when(now)); $('opts').hidden = !opts.length;
+  put($('opts'), html`${opts.map(o => html`<li><span>${o.label}</span>${!host ? html`<b>${o.show(now[o.id])}</b>` : pickable(o) ? html`<select id="opt-${o.id}" data-v="${o.id}" aria-label="${o.label}">${sorted(valuesOf(g, pub, o)).map(v => html`<option value="${v}" ${v === now[o.id] ? 'selected' : ''}>${o.show(v)}</option>`)}</select>`
+    : html`<button id="opt-${o.id}" data-a="opt" data-v="${o.id}" aria-label="${o.label}: ${o.show(now[o.id])}. Change">${o.show(now[o.id])}</button>`}</li>`)}`);
   const row = p => html`<li class="${p.i === me ? 'me' : ''}">${p.i === me ? html`<input id="myname" value="${p.name}" maxlength="12" autocomplete="off" aria-label="Your name" enterkeyhint="done">` : html`<b>${p.name}</b>`}<small>${[p.i === 0 && 'host', p.kind === 'bot' && (host || !g.levels ? 'bot' : g.levels[p.level].toLowerCase() + ' bot'), !p.on && 'away', p.wins && p.wins + (p.wins > 1 ? ' wins' : ' win')].filter(Boolean).join(', ')}</small>
     ${p.kind === 'bot' && host && g.levels ? html`<button id="lv${p.i}" data-a="level" data-v="${p.i}" aria-label="${p.name} is ${g.levels[p.level]}. Change level">${g.levels[p.level]}</button>` : ''}${p.kind !== 'bot' && (host || p.i === me) ? html`<button id="sit${p.i}" data-a="sit" data-v="${p.i}" ${!p.plays && spare < 1 ? 'disabled' : ''}>${p.plays ? 'Watch' : 'Play'}</button>` : ''}${host && p.i ? html`<button id="out${p.i}" data-a="out" data-v="${p.i}" aria-label="Remove ${p.name}">✕</button>` : ''}</li>`;
   if (document.activeElement?.id !== 'myname') {
     put($('people'), html`${on.map(row)}${on.length < g.min ? html`<li class="empty">${g.min - on.length} empty ${g.min - on.length > 1 ? 'seats' : 'seat'}</li>` : ''}`);
     $('watchbox').hidden = !off.length; put($('watchers'), html`${off.map(row)}`);
   }
-  $('count').textContent = on.length + ' of ' + g.max; $('hosttools').hidden = !host; const fixed = g.min === g.max; $('fill').hidden = on.length >= g.max; $('fillnote').textContent = fixed ? (g.min - on.length > 1 ? 'Fill empty seats with bots' : 'Fill the empty seat with a bot') : 'Add bots, one at a time';
+  $('count').textContent = on.length + ' of ' + g.max; $('hosttools').hidden = !host; const fixed = g.min === g.max; $('fill').hidden = g.noBots || on.length >= g.max; $('fillnote').textContent = fixed ? (g.min - on.length > 1 ? 'Fill empty seats with bots' : 'Fill the empty seat with a bot') : 'Add bots, one at a time';
   put($('levels'), html`${(g.levels || ['Add a bot']).map((l, k) => html`<button id="fill${k}" data-a="fill" data-v="${k}">${l}</button>`)}`);
-  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + (fixed ? '' : 'at least ') + g.min + ' players. Wait for friends, or add bots.' : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
+  $('start').disabled = on.length < g.min; $('need').textContent = host ? (on.length < g.min ? g.name + ' needs ' + (fixed ? '' : 'at least ') + g.min + ' players. ' + (g.noBots ? 'Wait for friends to join.' : 'Wait for friends, or add bots.') : '') : 'Waiting for ' + pub.players[0].name + ' to start the game.';
 }
 function drawPlay() {
   const g = game(pub.game), s = pub.s, seat = pub.who.indexOf(me), key = g.id + pub.no + '.' + seat;
@@ -1336,13 +1765,14 @@ $('share').onclick = async () => {
 $('lobby').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const i = +b.dataset.v;
   if (b.dataset.a === 'game' && role === 'host') choose(b.dataset.v);
-  if (b.dataset.a === 'opt' && role === 'host') { const g = game(room.game), o = g.options.find(o => o.id === b.dataset.v), l = o.values; (room.opts[g.id] ||= {})[o.id] = l[(l.indexOf(optsOf(g, room)[o.id]) + 1) % l.length]; changed(); }
+  if (b.dataset.a === 'opt' && role === 'host') { const g = game(room.game), o = g.options.find(o => o.id === b.dataset.v), l = o.values; setOpt(o.id, l[(l.indexOf(optsOf(g, room)[o.id]) + 1) % l.length]); }
   if (b.dataset.a === 'fill') fillBots(i);
   if (b.dataset.a === 'level') { const p = room.players[i]; p.level = (p.level + 1) % game(room.game).levels.length; changed(); }
   if (b.dataset.a === 'out') remove(i);
   if (b.dataset.a === 'sit') { const plays = !pub.players[i].plays; if (role === 'host') sit(i, plays); else link?.open && link.send({ t: 'sit', plays }); }
 });
 $('lobby').addEventListener('change', e => {
+  if (e.target.tagName === 'SELECT' && role === 'host') { const g = game(room.game), o = g.options.find(o => o.id === e.target.dataset.v), v = valuesOf(g, room, o).find(v => String(v) === e.target.value); if (v !== undefined) setOpt(o.id, v); return; }
   if (e.target.id !== 'myname') return; const n = clean(e.target.value); e.target.blur(); $('people').drawn = $('watchers').drawn = '';
   if (n) { store(local, 'gs-name', n); $('name').value = n; if (role === 'host') { room.players[me].name = freeName(n, me); } else if (link?.open) { guest.name = n; store(tab, 'gs-guest', guest); link.send({ t: 'name', name: n }); } }
   if (role === 'host') changed(); else render();

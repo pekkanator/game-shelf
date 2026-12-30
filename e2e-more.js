@@ -10,7 +10,7 @@ const { chromium } = require('playwright'), { PeerServer } = require('peer'), ht
     const p = await c.newPage(); p.on('pageerror', e => errs.push(e.stack)); return p;
   };
   // The front page shows every game, and starts a party with the one you tap
-  const H = await mk(); await H.goto(url); A.deepEqual(await H.$$eval('.sign strong', l => l.map(x => x.textContent)), ['Chain Auction', 'Liar’s Dice', 'Black or White']);
+  const H = await mk(); await H.goto(url); A.deepEqual(await H.$$eval('.sign strong', l => l.map(x => x.textContent)), ['Chain Auction', 'Liar’s Dice', 'Black or White', 'Word Impostor']);
   await H.fill('#name', 'Kev'); await H.click('.sign[data-v=duel]'); A((await H.textContent('#abouttext')).includes('nine tiles')); await H.click('#playthis'); await H.waitForFunction(() => code);
   const c0 = await H.evaluate(() => code), F = [];
   for (const [name, how, w, h] of [['Ana', 'join'], ['Ben', 'join'], ['Cy', 'join', 320, 568], ['Sam', 'watch', 1180, 745]]) {
@@ -39,7 +39,7 @@ const { chromium } = require('playwright'), { PeerServer } = require('peer'), ht
   // Switching to a bigger game seats the friends who had to watch, but not someone who chose to
   await H.click('#back'); await H.click('#game-liar'); A.deepEqual(await seats(), ['Kev', 'Ana', 'Ben', 'Cy', 'Sam*']);
   for (let i = 0; i < 6; i++) await H.click('#fill0'); A.equal(await H.evaluate(() => playing().length), 10); A(!await H.isVisible('#fill')); A.equal(await H.evaluate(() => new Set(room.players.map(p => p.name)).size), 11);
-  for (let i = 0; i < 3; i++) await H.click('#opt-dice'); await H.click('#opt-odds'); await F[0].waitForFunction(() => document.querySelector('#opts').textContent.includes('Dice each2')); A.equal(await F[0].$('#opts button'), null);
+  await H.selectOption('#opt-dice', '2'); await H.click('#opt-odds'); await F[0].waitForFunction(() => document.querySelector('#opts').textContent.includes('Dice each2')); A.equal(await F[0].$('#opts button'), null);
   await H.click('#start'); await F[3].waitForSelector('.ring.n10.watch'); A.equal(await H.evaluate(() => room.s.left.join()), Array(10).fill(2).join());
   await until(() => room.s.round > 2, 60000); await F[1].reload(); await F[1].waitForSelector('#play:not([hidden])', { timeout: 15000 });
   await H.reload(); await H.click('#resume'); await H.waitForFunction(c => code === c, c0, { timeout: 60000 }); await H.waitForFunction(() => room.players.every(p => p.on), null, { timeout: 40000 }); log('host refresh ok');
