@@ -29,7 +29,7 @@ function createParty(id) {
 }
 function resume() {
   const v = store(local, 'gs-party'); if (!v) return;
-  ({ room, keys } = v); room.opts ||= {}; room.memo ||= {}; role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
+  ({ room, keys } = v); room.opts ||= {}; room.memo ||= {}; if (room.game === 'impostor' && room.s && !room.s.langs) { room.phase = 'lobby'; room.s = null; room.who = []; } role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
   room.players.forEach(p => { if (p.kind === 'online') p.on = false; });
   if (room.s?.ends && game(room.game).more) room.s.ends = Math.max(room.s.ends, Date.now() + 30000);
   goOnline(v.code); awake(); changed();
@@ -60,10 +60,11 @@ function choose(id) {
 // Seat people who wanted to play but had to watch, as soon as there's room.
 function reseat() { for (const p of room.players) if (p.bumped && playing().length < game(room.game).max) { p.plays = true; p.bumped = false; } }
 // The options for a game, with the host's changes on top of the usual ones.
-const valuesOf = (g, r, o) => typeof o.values === 'function' ? o.values(Math.max(g.min, r.players.filter(p => p.plays).length)) : o.values;
-const optsOf = (g, r) => Object.fromEntries((g.options || []).map(o => {
-  const l = valuesOf(g, r, o), v = r.opts?.[g.id]?.[o.id]; return [o.id, l.includes(v) ? v : typeof v === 'number' ? Math.max(...l) : l[0]];
-}));
+const valuesOf = (g, r, o, now = optsOf(g, r)) => typeof o.values === 'function' ? o.values(Math.max(g.min, r.players.filter(p => p.plays).length), now) : o.values;
+// An option may depend on the ones listed before it.
+const optsOf = (g, r) => (g.options || []).reduce((now, o) => {
+  const l = valuesOf(g, r, o, now), v = r.opts?.[g.id]?.[o.id]; now[o.id] = l.includes(v) ? v : typeof v === 'number' ? Math.max(...l) : l[0]; return now;
+}, {});
 function begin() {
   const who = playing(), g = game(room.game); if (who.length < g.min || who.length > g.max) return;
   for (let i = who.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [who[i], who[j]] = [who[j], who[i]]; }

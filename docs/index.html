@@ -235,11 +235,11 @@ button.dice{background:none;clip-path:none;padding:3px;min-height:44px}button.di
 .id{--c:16px;display:grid;justify-items:center;align-content:center;gap:3px;width:100%;text-align:center;line-height:1.2;padding:12px 18px}
 .id.shut{--b:var(--gr);min-height:64px;color:var(--gr);font-size:18px}.id.shut::before{background:repeating-linear-gradient(135deg,#0d1a15 0 9px,#12251d 9px 18px)}
 .id.open{--b:var(--r);--f:color-mix(in srgb,var(--r) 12%,#0a0a12);animation:flip .25s both}@keyframes flip{from{transform:scaleX(.1)}}
-.id .role{font-size:19px;color:var(--r);text-shadow:0 0 14px var(--r)}.r-impostor .role{animation:buzz 5s infinite steps(1)}.its{display:grid;gap:1px}.its strong{font-size:38px;line-height:1.12;color:#fff}.its strong.long{font-size:28px}.id .goal{font-weight:500;color:#d5d7ee;font-size:14px}.id .hide{font-weight:500;margin-top:2px}
+.id .role{font-size:19px;color:var(--r);text-shadow:0 0 14px var(--r)}.r-impostor .role{animation:buzz 5s infinite steps(1)}.its{display:grid;gap:1px}.its strong{font-size:38px;line-height:1.12;color:#fff}.its strong.long{font-size:28px}.its strong span,.big-word span{display:block}.its .two{font-size:31px}.its .two.long{font-size:24px}.id .goal{font-weight:500;color:#d5d7ee;font-size:14px}.id .hide{font-weight:500;margin-top:2px}
 .lone{align-items:center}.lone button{flex:0 0 auto}.impostor .wait{min-height:46px}
 .answer{display:grid;gap:8px;width:100%;max-width:420px}.answer li{display:grid;gap:1px;line-height:1.15}.answer b{font-size:19px;color:var(--r,#fff)}.answer .big-word{font-size:30px;color:#fff;text-shadow:0 0 18px rgb(57 255 136/.7)}
 [data-p=cards] .id.shut{min-height:92px;font-size:20px}
-@media(max-width:599px){.impostor .n7 .won,.impostor .n8 .won,.impostor .n9 .won,.impostor .n10 .won,.impostor .many .won{font-size:25px}}
+@media(max-width:599px){.impostor:is(:lang(zh),:lang(ja)) .lead-in strong{font-size:22px}.impostor .n7 .won,.impostor .n8 .won,.impostor .n9 .won,.impostor .n10 .won,.impostor .many .won{font-size:25px}}
 @media(min-width:600px){.impostor .seat{min-height:74px}.sub2{font-size:18px;min-height:24px}.got i{min-width:22px;height:22px;font-size:15px}.wave{height:22px}.impostor .lead-in strong{font-size:44px}#i-mid{min-height:240px;gap:14px;padding:16px 30px}.impostor .won{font-size:44px}.answer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 48px;max-width:none}.answer li:first-child{width:100%}.answer b{font-size:26px}.answer .big-word{font-size:52px}.impostor .seat.me{min-width:240px}.impostor .many .seat{padding-block:6px 7px}}
 @media(min-width:960px) and (max-height:820px){.impostor .seat{min-height:62px}.impostor .many .seat{min-height:50px}}
 </style></head><body>
@@ -1133,7 +1133,41 @@ Honey|蜂蜜|はちみつ|Sticky|黏|べたべた
 Lobster|龍蝦|ロブスター|Expensive|昂貴|高級
 Instant noodles|泡麵|カップ麺|Three minutes|三分鐘|三分
 Mooncake|月餅|月餅|Autumn|秋天|秋
-Pineapple|鳳梨|パイナップル|Tropical|熱帶|南国`,
+Pineapple|鳳梨|パイナップル|Tropical|熱帶|南国
+Sandwich|三明治|サンドイッチ|Layers|夾層|重ねる
+Hot dog|熱狗|ホットドッグ|Mustard|芥末醬|マスタード
+Fried chicken|炸雞|フライドチキン|Crispy|酥脆|サクサク
+Spaghetti|義大利麵|スパゲッティ|Fork|叉子|フォーク
+Doughnut|甜甜圈|ドーナツ|Hole|洞|穴
+Cookie|餅乾|クッキー|Crumbs|碎屑|かけら
+Pudding|布丁|プリン|Wobble|晃動|ぷるぷる
+Waffle|格子鬆餅|ワッフル|Squares|方格|四角
+Strawberry|草莓|イチゴ|Jam|果醬|ジャム
+Mango|芒果|マンゴー|Juicy|多汁|ジューシー
+Lemon|檸檬|レモン|Sour|酸|すっぱい
+Grapes|葡萄|ぶどう|Bunch|一串|房
+Apple|蘋果|りんご|Doctor|醫生|医者
+Coconut|椰子|ココナッツ|Hard|堅硬|硬い
+Avocado|酪梨|アボカド|Toast|吐司|トースト
+Potato|馬鈴薯|じゃがいも|Underground|地下|土の中
+Tomato|番茄|トマト|Sauce|醬汁|ソース
+Onion|洋蔥|玉ねぎ|Tears|眼淚|涙
+Garlic|大蒜|にんにく|Vampire|吸血鬼|吸血鬼
+Mushroom|蘑菇|きのこ|Forest|森林|森
+Corn|玉米|とうもろこし|Rows|一排排|列
+Oyster|牡蠣|牡蠣|Pearl|珍珠|真珠
+Crab|螃蟹|カニ|Sideways|橫著走|横歩き
+Shrimp|蝦子|エビ|Curl|彎曲|丸まる
+Milk|牛奶|牛乳|Bones|骨頭|骨
+Yogurt|優格|ヨーグルト|Spoon|湯匙|スプーン
+Butter|奶油|バター|Melt|融化|溶ける
+Red wine|紅酒|赤ワイン|Cork|軟木塞|コルク
+Cola|可樂|コーラ|Fizzy|氣泡|炭酸
+Champagne|香檳|シャンパン|Celebrate|慶祝|お祝い
+Kimchi|韓式泡菜|キムチ|Jar|罐子|つぼ
+Spring roll|春捲|春巻き|Wrap|捲起|巻く
+Cotton candy|棉花糖|わたあめ|Cloud|雲|雲
+Congee|粥|おかゆ|Sick|生病|病気`,
     object: `
 Umbrella|雨傘|傘|Rain|雨|雨
 Toothbrush|牙刷|歯ブラシ|Twice a day|一天兩次|一日二回
@@ -1167,7 +1201,41 @@ Lamp|檯燈|電気スタンド|Desk|書桌|机
 Teddy bear|泰迪熊|テディベア|Childhood|童年|子どもの頃
 Wristwatch|手錶|腕時計|Hands|指針|針
 Trash can|垃圾桶|ゴミ箱|Throw|丟|投げる
-Nail clippers|指甲剪|爪切り|Click|喀嚓|パチン`,
+Nail clippers|指甲剪|爪切り|Click|喀嚓|パチン
+Television|電視|テレビ|Channel|頻道|チャンネル
+Microwave|微波爐|電子レンジ|Beep|嗶嗶聲|チン
+Kettle|熱水壺|やかん|Boil|沸騰|沸く
+Frying pan|平底鍋|フライパン|Oil|油|油
+Stapler|釘書機|ホッチキス|Office|辦公室|オフィス
+Eraser|橡皮擦|消しゴム|Mistake|錯誤|間違い
+Ruler|尺|定規|Straight|筆直|まっすぐ
+Notebook|筆記本|ノート|Lines|線條|罫線
+Envelope|信封|封筒|Stamp|郵票|切手
+Magnifying glass|放大鏡|虫眼鏡|Bigger|變大|大きく
+Thermometer|溫度計|体温計|Fever|發燒|熱
+Bandage|OK繃|ばんそうこう|Knee|膝蓋|ひざ
+Mattress|床墊|マットレス|Springs|彈簧|ばね
+Curtains|窗簾|カーテン|Window|窗戶|窓
+Doorbell|門鈴|インターホン|Visitor|訪客|お客さん
+Broom|掃帚|ほうき|Witch|女巫|魔女
+Bucket|水桶|バケツ|Handle|提把|取っ手
+Hairdryer|吹風機|ドライヤー|Hot air|熱風|熱風
+Comb|梳子|くし|Teeth|齒|歯
+Lipstick|口紅|口紅|Kiss|親吻|キス
+Perfume|香水|香水|Spray|噴灑|吹きかける
+Necklace|項鍊|ネックレス|Neck|脖子|首
+Ring|戒指|指輪|Promise|承諾|約束
+Sock|襪子|靴下|Missing one|少一隻|片方ない
+High heels|高跟鞋|ハイヒール|Painful|疼痛|痛い
+Baseball cap|棒球帽|野球帽|Shade|遮陽|日よけ
+Raincoat|雨衣|レインコート|Puddle|水坑|水たまり
+Camera|相機|カメラ|Flash|閃光|フラッシュ
+Laptop|筆記型電腦|ノートパソコン|Fold|摺疊|折りたたむ
+Passport|護照|パスポート|Border|邊境|国境
+Credit card|信用卡|クレジットカード|Debt|債務|借金
+Balloon|氣球|風船|Pop|爆破|割れる
+Matches|火柴|マッチ|Strike|劃|こする
+Rubber duck|黃色小鴨|アヒルのおもちゃ|Bath|洗澡|お風呂`,
     place: `
 Airport|機場|空港|Waiting|等待|待つ
 Beach|海灘|ビーチ|Sand|沙子|砂
@@ -1201,7 +1269,41 @@ Hair salon|理髮店|美容院|Chair|椅子|椅子
 Space station|太空站|宇宙ステーション|Float|漂浮|浮く
 Casino|賭場|カジノ|Chips|籌碼|チップ
 Stadium|體育場|スタジアム|Cheer|歡呼|歓声
-Haunted house|鬼屋|お化け屋敷|Scream|尖叫|悲鳴`,
+Haunted house|鬼屋|お化け屋敷|Scream|尖叫|悲鳴
+Restaurant|餐廳|レストラン|Menu|菜單|メニュー
+Coffee shop|咖啡廳|カフェ|Laptop|筆電|パソコン
+Nightclub|夜店|ナイトクラブ|Loud|吵鬧|騒がしい
+Bookshop|書店|書店|Shelves|書架|棚
+Pharmacy|藥局|薬局|Counter|櫃檯|カウンター
+Post office|郵局|郵便局|Parcel|包裹|小包
+Fire station|消防局|消防署|Siren|警笛|サイレン
+Court|法院|裁判所|Wooden hammer|木槌|木づち
+University|大學|大学|Lecture|講課|講義
+Kindergarten|幼稚園|幼稚園|Nap|午睡|昼寝
+Playground|兒童遊樂場|公園の遊び場|Slide|溜滑梯|すべり台
+Car park|停車場|駐車場|Ticket|票券|チケット
+Petrol station|加油站|ガソリンスタンド|Pump|油槍|ポンプ
+Lighthouse|燈塔|灯台|Rocks|岩石|岩
+Castle|城堡|城|King|國王|王様
+Palace|宮殿|宮殿|Gold|黃金|黄金
+Pyramid|金字塔|ピラミッド|Triangle|三角形|三角形
+Cave|洞穴|洞窟|Bats|蝙蝠|コウモリ
+Waterfall|瀑布|滝|Mist|水霧|しぶき
+Jungle|叢林|ジャングル|Vines|藤蔓|つる
+Lake|湖|湖|Swan|天鵝|白鳥
+Bridge|橋|橋|Cross|跨越|渡る
+Elevator|電梯|エレベーター|Buttons|按鈕|ボタン
+Rooftop|屋頂|屋上|View|風景|眺め
+Basement|地下室|地下室|Stairs|樓梯|階段
+Cemetery|墓園|墓地|Flowers|花|花
+Harbour|港口|港|Anchor|錨|いかり
+Art gallery|美術館|美術館|Frame|畫框|額縁
+Theatre|劇院|劇場|Curtain|布幕|幕
+Ice rink|溜冰場|スケートリンク|Slip|滑倒|滑る
+Ski resort|滑雪場|スキー場|Lift|纜車|リフト
+Laundromat|自助洗衣店|コインランドリー|Coins|硬幣|小銭
+North Pole|北極|北極|Bear|熊|クマ
+The Moon|月球|月|Footprint|腳印|足跡`,
     hobby: `
 Football|足球|サッカー|Goal|球門|ゴール
 Basketball|籃球|バスケットボール|Tall|高|背が高い
@@ -1236,7 +1338,41 @@ Cycling|騎腳踏車|サイクリング|Helmet|安全帽|ヘルメット
 Magic tricks|魔術|手品|Sleeve|袖子|袖
 Origami|摺紙|折り紙|Crane|鶴|鶴
 Bird watching|賞鳥|バードウォッチング|Binoculars|望遠鏡|双眼鏡
-Shopping|逛街購物|買い物|Bag|袋子|袋`,
+Shopping|逛街購物|買い物|Bag|袋子|袋
+Volleyball|排球|バレーボール|Jump|跳躍|ジャンプ
+Baseball|棒球|野球|Bat|球棒|バット
+Rugby|橄欖球|ラグビー|Tackle|擒抱|タックル
+Ice skating|溜冰|アイススケート|Blade|冰刀|刃
+Snowboarding|單板滑雪|スノーボード|Slope|斜坡|斜面
+Scuba diving|水肺潛水|スキューバダイビング|Tank|氣瓶|タンク
+Sailing|帆船|ヨット|Wind|風|風
+Rowing|划船|ボート漕ぎ|Together|一起|一緒に
+Rock climbing|攀岩|ロッククライミング|Rope|繩索|ロープ
+Skydiving|跳傘|スカイダイビング|Falling|墜落|落ちる
+Bungee jumping|高空彈跳|バンジージャンプ|Elastic|彈性|ゴム
+Horse riding|騎馬|乗馬|Saddle|馬鞍|鞍
+Archery|射箭|アーチェリー|Target|靶心|的
+Fencing|擊劍|フェンシング|Mask|面罩|マスク
+Judo|柔道|柔道|Belt|腰帶|帯
+Weightlifting|舉重|重量挙げ|Heavy|沉重|重い
+Gymnastics|體操|体操|Flexible|柔軟|柔らかい
+Skipping rope|跳繩|縄跳び|Count|計數|数える
+Darts|飛鏢|ダーツ|Pub|酒吧|パブ
+Billiards|撞球|ビリヤード|Chalk|巧克粉|チョーク
+Jigsaw puzzles|拼圖|ジグソーパズル|Pieces|碎片|ピース
+Crosswords|填字遊戲|クロスワード|Clue|線索|ヒント
+Playing the piano|彈鋼琴|ピアノを弾くこと|Black and white|黑白|白黒
+Playing the guitar|彈吉他|ギターを弾くこと|Strings|弦|弦
+Playing the drums|打鼓|ドラムを叩くこと|Neighbours|鄰居|近所迷惑
+Pottery|陶藝|陶芸|Clay|黏土|粘土
+Calligraphy|書法|書道|Brush|毛筆|筆
+Baking|烘焙|お菓子作り|Oven|烤箱|オーブン
+Stargazing|觀星|天体観測|Night|夜晚|夜
+Collecting stamps|集郵|切手収集|Album|集冊|アルバム
+Kite flying|放風箏|凧揚げ|String|線|糸
+Meditation|冥想|瞑想|Breathe|呼吸|呼吸
+Watching films|看電影|映画鑑賞|Popcorn|爆米花|ポップコーン
+Karaoke night|唱KTV|カラオケ大会|Duet|對唱|デュエット`,
     job: `
 Doctor|醫生|医者|White coat|白袍|白衣
 Teacher|老師|先生|Board|黑板|黒板
@@ -1271,7 +1407,41 @@ Lifeguard|救生員|ライフセーバー|Whistle|哨子|笛
 Politician|政治家|政治家|Promise|承諾|約束
 Tour guide|導遊|ツアーガイド|Flag|旗子|旗
 Security guard|保全|警備員|Door|門|ドア
-Butcher|肉販|肉屋|Cut|切|切る`
+Butcher|肉販|肉屋|Cut|切|切る
+Surgeon|外科醫生|外科医|Steady hands|手很穩|手先が器用
+Pharmacist|藥劑師|薬剤師|Pills|藥丸|錠剤
+Psychologist|心理學家|心理学者|Listen|傾聽|聞く
+Plumber|水管工|配管工|Leak|漏水|水漏れ
+Electrician|電工|電気工事士|Shock|觸電|感電
+Carpenter|木匠|大工|Saw|鋸子|のこぎり
+Painter|畫家|画家|Easel|畫架|イーゼル
+Tailor|裁縫師|仕立て屋|Needle|針|針
+Barista|咖啡師|バリスタ|Milk foam|奶泡|ミルクの泡
+Bartender|調酒師|バーテンダー|Shake|搖晃|シェイク
+Baker|麵包師傅|パン職人|Early|清晨|早朝
+Butler|管家|執事|Silver|銀器|銀食器
+Cleaner|清潔工|清掃員|Mop|拖把|モップ
+Bus driver|公車司機|バスの運転手|Stops|站牌|停留所
+Train conductor|列車長|車掌|Announcement|廣播|アナウンス
+Ship captain|船長|船長|Wheel|舵輪|舵
+Fisherman|漁夫|漁師|Net|漁網|網
+Miner|礦工|鉱山労働者|Helmet lamp|頭燈|ヘッドライト
+Banker|銀行家|銀行員|Suit|西裝|スーツ
+Accountant|會計師|会計士|Tax|稅金|税金
+Secretary|秘書|秘書|Schedule|行程|スケジュール
+CEO|執行長|社長|Boss|老闆|偉い人
+Real estate agent|房屋仲介|不動産屋|House keys|房屋鑰匙|家の鍵
+Fashion model|時裝模特兒|ファッションモデル|Pose|姿勢|ポーズ
+Fashion designer|時裝設計師|ファッションデザイナー|Sketch|草圖|スケッチ
+Film director|電影導演|映画監督|Shout|大喊|叫ぶ
+Comedian|喜劇演員|お笑い芸人|Laugh|笑聲|笑い
+Dancer|舞者|ダンサー|Rhythm|節奏|リズム
+Clown|馬戲團小丑|ピエロ|Nose|鼻子|鼻
+DJ|DJ|DJ|Party|派對|パーティー
+Author|作家|作家|Blank page|空白頁|白紙
+Translator|翻譯員|翻訳者|Two|兩個|二つ
+Spy|間諜|スパイ|Secret|秘密|秘密
+YouTuber|YouTuber|ユーチューバー|Subscribe|訂閱|チャンネル登録`
   };
   const out = [];
   for (const [theme, t] of Object.entries(L)) for (const line of t.trim().split('\n')) { const [en, zh, ja, a, b, c] = line.split('|'); out.push({ id: theme + ':' + en, theme, word: { en, zh, ja }, hint: { en: a, zh: b, ja: c } }); }
@@ -1288,30 +1458,31 @@ const Impostor = (() => {
   const alive = s => s.out.flatMap((o, i) => o ? [] : [i]);
 
   // memo lasts as long as the party, so words don't come back until the theme runs out.
-  function create(n, who = [], { lang = 'en', theme = 'all', hint = 'theme', jester = false, voting = true, votes = 1 } = {}, memo = {}) {
+  function create(n, who = [], { lang = 'en', lang2 = 'none', theme = 'all', hint = 'theme', jester = false, voting = true, votes = 1 } = {}, memo = {}) {
     const pool = LIST.filter(w => theme === 'all' || w.theme === theme); let fresh = pool.filter(w => !memo.used?.includes(w.id));
     if (!fresh.length) { const ids = pool.map(w => w.id); memo.used = memo.used.filter(id => !ids.includes(id)); fresh = pool; }
     const w = fresh[rnd(fresh.length)]; memo.used = [...(memo.used || []), w.id];
-    const role = Array(n).fill('villager'), impostor = rnd(n); role[impostor] = 'impostor';
+    const langs = lang2 === 'none' || lang2 === lang ? [lang] : [lang, lang2], both = w => [...new Set(langs.map(l => w[l]))], role = Array(n).fill('villager'), impostor = rnd(n); role[impostor] = 'impostor';
     if (jester) role[(impostor + 1 + rnd(n - 1)) % n] = 'jester';
     return {
-      n, phase: 'cards', seq: 0, lang, theme: w.theme, word: w.word[lang], hint: hint === 'word' ? w.hint[lang] : null, hinted: hint, role, voting,
+      n, phase: 'cards', seq: 0, lang, langs, theme: w.theme, word: both(w.word), hint: hint === 'word' ? both(w.hint) : null, hinted: hint, role, voting,
       rounds: voting ? Math.max(1, Math.min(votes, n - 2)) : 0, round: 1, ready: Array(n).fill(false), out: Array(n).fill(false), first: rnd(n), turn: -1, said: Array(n).fill(false),
-      vote: Array(n).fill(null), last: null, ends: 0, won: null
+      vote: Array(n).fill(null), tied: null, last: null, ends: 0, won: null
     };
   }
   function talk(s) { s.phase = 'talk'; s.said = [...s.out]; s.ends = 0; while (s.out[s.first]) s.first = (s.first + 1) % s.n; s.turn = s.first; }
   function spoke(s) {
     s.said[s.turn] = true; s.turn = s.said.every(Boolean) ? -1 : (s.turn + 1) % s.n; while (s.turn >= 0 && s.out[s.turn]) s.turn = (s.turn + 1) % s.n;
-    if (s.turn < 0) { s.phase = s.voting ? 'vote' : 'chat'; s.vote = Array(s.n).fill(null); }
+    if (s.turn < 0) { s.phase = s.voting ? 'vote' : 'chat'; s.vote = Array(s.n).fill(null); s.tied = s.last = null; }
   }
   const again = s => { s.round++; s.first = (s.first + 1) % s.n; talk(s); };
   const end = (s, won) => { s.phase = 'over'; s.turn = -1; s.ends = 0; s.won = won; };
-  // The most votes goes out. A tie sends nobody out, but still uses up the vote.
+  // The most votes goes out. A tie means one more vote between the tied players. If that ties too, nobody goes, but the vote is used up.
   function count(s) {
     const got = Array(s.n).fill(0); s.vote.forEach(v => { if (v >= 0 && v !== null) got[v]++; });
     const top = Math.max(...got), most = got.flatMap((g, i) => g === top && top ? [i] : []), gone = most.length === 1 ? most[0] : -1;
-    s.last = { vote: s.vote, gone }; if (gone >= 0) s.out[gone] = true;
+    if (most.length > 1 && !s.tied) { s.last = { vote: s.vote, gone }; s.tied = most; s.vote = Array(s.n).fill(null); return; }
+    s.last = { vote: s.vote, gone }; s.tied = null; if (gone >= 0) s.out[gone] = true;
     if (gone >= 0 && s.role[gone] !== 'villager') return end(s, s.role[gone] === 'jester' ? 'jester' : 'villager');
     if (s.round >= s.rounds) return end(s, 'impostor');
     s.phase = 'result'; s.ready = [...s.out]; s.ends = Date.now() + WAIT_MS * pace();
@@ -1325,7 +1496,7 @@ const Impostor = (() => {
     said(s, seat) { if (s.phase !== 'talk' || s.turn !== seat) return false; spoke(s); return true; },
     // Voting for -1 means no vote, for someone who has dropped out.
     vote(s, seat, a) {
-      if (s.phase !== 'vote' || s.out[seat] || s.vote[seat] !== null || !isInt(a.v) || a.v < -1 || a.v >= s.n || a.v === seat || s.out[a.v]) return false;
+      if (s.phase !== 'vote' || s.out[seat] || s.vote[seat] !== null || !isInt(a.v) || a.v < -1 || a.v >= s.n || a.v === seat || s.out[a.v] || a.v >= 0 && s.tied && !s.tied.includes(a.v)) return false;
       s.vote[seat] = a.v; if (s.vote.every((v, i) => s.out[i] || v !== null)) count(s); return true;
     }
   };
@@ -1349,9 +1520,9 @@ const Impostor = (() => {
 
   /* ---------- what one seat may see (seat -1 is a spectator) ---------- */
   function view(s, seat) {
-    const { n, phase, seq, lang, voting, rounds, round, ready, out, turn, said, last, won } = s, over = phase === 'over', role = seat < 0 ? null : s.role[seat], bad = role === 'impostor';
+    const { n, phase, seq, lang, langs, tied, voting, rounds, round, ready, out, turn, said, last, won } = s, over = phase === 'over', role = seat < 0 ? null : s.role[seat], bad = role === 'impostor';
     return {
-      n, phase, seq, lang, voting, rounds, round, ready, out, turn, said, last, won, jesters: s.role.includes('jester'), voted: s.vote.map(v => v !== null), mine: seat < 0 ? null : s.vote[seat],
+      n, phase, seq, lang, langs, tied, voting, rounds, round, ready, out, turn, said, last, won, jesters: s.role.includes('jester'), voted: s.vote.map(v => v !== null), mine: seat < 0 ? null : s.vote[seat],
       card: role && { role, word: bad ? null : s.word, theme: bad && s.hinted === 'theme' ? s.theme : null, hint: bad ? s.hint : null },
       roles: s.role.map((r, i) => over || s.out[i] ? r : null), word: over ? s.word : null
     };
@@ -1376,7 +1547,7 @@ if (typeof module !== 'undefined') module.exports = Impostor;
       tap: 'Tap to see your card', hide: 'Tap to hide', word: 'The word is', theme: 'The theme is', hint: 'Your hint is', blank: 'No hint',
       look: 'Check your card', lookSub: 'Don’t let anyone else see your screen.', seen: 'I’ve seen it', left: k => k === 1 ? 'Waiting for 1 more player.' : `Waiting for ${k} more players.`,
       turnYou: 'Your turn', turn: n => `${n}’s turn`, say: 'Say one word or phrase out loud.', said: 'I’ve said it', next: 'Next player', listen: n => `Listen to ${n}.`,
-      vote: 'Who is the impostor?', voteSub: 'Talk it over, then tap a player to vote.', choose: 'Tap a player at the table', lock: n => `Vote for ${n}`, locked: 'Your vote is locked in.', youOut: 'You’re out. Keep the word to yourself.',
+      revote: 'It’s a tie', revoteSub: l => `Vote again for ${l.join(', ').replace(/, ([^,]*)$/, ' or $1')}. If it’s still tied, nobody goes out.`, vote: 'Who is the impostor?', voteSub: 'Talk it over, then tap a player to vote.', choose: 'Tap a player at the table', lock: n => `Vote for ${n}`, locked: 'Your vote is locked in.', youOut: 'You’re out. Keep the word to yourself.',
       chat: 'Time to vote', chatSub: 'Talk it over and vote out loud.', chatWait: 'The host reveals the answer when you’re ready.', again: 'Another round', reveal: 'Reveal', sure: 'Tap again to reveal',
       gone: n => `${n} is out`, goneYou: 'You’re out', was: 'Not the impostor, just a villager.', tie: 'Nobody is out', tieSub: 'The vote didn’t settle on one player.', votes: k => k === 1 ? '1 vote left.' : `${k} votes left.`, go: 'Next round',
       won: { villager: 'Villagers win!', impostor: 'The impostor wins!', jester: 'The jester wins!' }, answer: 'The answer', imp: 'Impostor', jest: 'Jester'
@@ -1387,7 +1558,7 @@ if (typeof module !== 'undefined') module.exports = Impostor;
       tap: '點一下查看你的卡片', hide: '點一下隱藏', word: '詞語是', theme: '主題是', hint: '你的提示是', blank: '沒有提示',
       look: '查看你的卡片', lookSub: '別讓其他人看到你的螢幕。', seen: '我看完了', left: k => `還在等 ${k} 位玩家。`,
       turnYou: '輪到你了', turn: n => `輪到 ${n}`, say: '大聲說出一個詞或短語。', said: '我說完了', next: '下一位', listen: n => `聽聽 ${n} 怎麼說。`,
-      vote: '誰是臥底？', voteSub: '討論一下，再點選一位玩家投票。', choose: '點選桌上的玩家', lock: n => `投給 ${n}`, locked: '你已經投票了。', youOut: '你出局了。別把詞語說出來。',
+      revote: '平手', revoteSub: l => `再投一次，只能選 ${l.join('、')}。如果還是平手，就沒有人出局。`, vote: '誰是臥底？', voteSub: '討論一下，再點選一位玩家投票。', choose: '點選桌上的玩家', lock: n => `投給 ${n}`, locked: '你已經投票了。', youOut: '你出局了。別把詞語說出來。',
       chat: '投票時間', chatSub: '討論一下，然後當場投票。', chatWait: '大家準備好後，由房主公布答案。', again: '再來一輪', reveal: '公布答案', sure: '再點一次公布',
       gone: n => `${n} 出局`, goneYou: '你出局了', was: '不是臥底，只是村民。', tie: '沒有人出局', tieSub: '投票沒有選出一位玩家。', votes: k => `還剩 ${k} 次投票。`, go: '下一輪',
       won: { villager: '村民獲勝！', impostor: '臥底獲勝！', jester: '小丑獲勝！' }, answer: '答案', imp: '臥底', jest: '小丑'
@@ -1398,7 +1569,7 @@ if (typeof module !== 'undefined') module.exports = Impostor;
       tap: 'タップしてカードを見る', hide: 'タップして隠す', word: 'お題', theme: 'テーマ', hint: 'ヒント', blank: 'ヒントなし',
       look: 'カードを確認', lookSub: '画面をほかの人に見せないで。', seen: '確認した', left: k => `あと${k}人を待っています。`,
       turnYou: 'あなたの番', turn: n => `${n}の番`, say: '言葉をひとつ、声に出して言おう。', said: '言った', next: '次の人へ', listen: n => `${n}の言葉を聞こう。`,
-      vote: 'インポスターは誰？', voteSub: '話し合ってから、プレイヤーをタップして投票。', choose: 'プレイヤーをタップ', lock: n => `${n}に投票`, locked: '投票しました。', youOut: '脱落しました。お題は秘密にしてね。',
+      revote: '同票', revoteSub: l => `${l.join('、')}の中から選んで、もう一度投票。また同票なら脱落者なし。`, vote: 'インポスターは誰？', voteSub: '話し合ってから、プレイヤーをタップして投票。', choose: 'プレイヤーをタップ', lock: n => `${n}に投票`, locked: '投票しました。', youOut: '脱落しました。お題は秘密にしてね。',
       chat: '投票の時間', chatSub: '話し合って、その場で投票しよう。', chatWait: '準備ができたら、ホストが答えを公開します。', again: 'もう1周', reveal: '答えを公開', sure: 'もう一度タップで公開',
       gone: n => `${n}が脱落`, goneYou: 'あなたが脱落', was: 'インポスターではなく、村人でした。', tie: '脱落者なし', tieSub: '投票で1人に決まりませんでした。', votes: k => `残りの投票は${k}回。`, go: '次のラウンド',
       won: { villager: '村人の勝ち！', impostor: 'インポスターの勝ち！', jester: 'ジェスターの勝ち！' }, answer: '答え', imp: 'インポスター', jest: 'ジェスター'
@@ -1412,14 +1583,16 @@ if (typeof module !== 'undefined') module.exports = Impostor;
     rules: [
       'Each phone secretly shows its player’s role. Villagers get a word. The impostor doesn’t, but can get a hint.',
       'Take turns saying a single word or phrase out loud. Prove that you know the word without giving it away.',
-      'Once everyone has spoken, vote. Whoever gets the most votes is out. On a tie nobody goes, but the vote is used up.',
+      'Once everyone has spoken, vote. Whoever gets the most votes is out. On a tie, everyone votes again between the tied players. If that ties too, nobody goes, but the vote is used up.',
       'Villagers win if the impostor is voted out. The impostor wins by surviving every vote.',
       'With the jester on, one player who knows the word is trying to get voted out. If that happens, the jester wins and the game ends.',
       'Before you start, pick how many votes there are: at most two fewer than the number of players. Playing in person? Turn voting in the app off and vote out loud.',
-      'There are no bots, because everyone talks. Play in the same room or on a call.'
+      'There are no bots, because everyone talks. Play in the same room or on a call.',
+      'Friends who read different languages? Add a second one, and every card shows both.'
     ],
     options: [
       { id: 'lang', label: 'Language', values: ['en', 'zh', 'ja'], show: v => LANG[v] },
+      { id: 'lang2', label: 'Second language', values: (n, now) => ['none', ...Object.keys(LANG).filter(l => l !== now.lang)], show: v => LANG[v] || 'None' },
       { id: 'theme', label: 'Words', values: ['all', ...I.THEMES], show: v => v === 'all' ? 'All themes' : THEME.en[v] },
       { id: 'hint', label: 'Impostor’s hint', values: ['theme', 'word', 'off'], show: v => ({ off: 'None', theme: 'The theme', word: 'A related word' })[v] },
       { id: 'jester', label: 'Jester', values: [false, true], show: onOff },
@@ -1431,11 +1604,11 @@ if (typeof module !== 'undefined') module.exports = Impostor;
     mount(root, api) {
       root.innerHTML = '<div class="impostor"><div class="ring"><div id="i-seats"></div><section id="i-mid"></section></div><section id="i-dock" class="dock"></section></div>';
       const [seats, mid, dock] = ['i-seats', 'i-mid', 'i-dock'].map(i => document.getElementById(i)), box = root.firstChild, table = box.firstChild;
-      let s, t, me, names, people, host, key = '', open = false, sel = -1, sure = false;
+      let s, t, langs, me, names, people, host, key = '', open = false, sel = -1, sure = false;
       const name = i => i === me ? t.you : names[i], live = i => i >= 0 && !s.out[i], turn = () => live(me) && s.phase === 'talk' && s.turn === me, mayVote = () => live(me) && s.phase === 'vote' && !s.voted[me];
 
       function seat(i) {
-        const p = s.phase, role = s.roles[i], over = p === 'over', got = (p === 'result' || over) && s.last ? s.last.vote.flatMap((v, j) => v === i ? [j] : []) : [], can = mayVote() && i !== me && live(i);
+        const p = s.phase, role = s.roles[i], over = p === 'over', got = (p === 'result' || over || s.tied) && s.last ? s.last.vote.flatMap((v, j) => v === i ? [j] : []) : [], can = mayVote() && i !== me && live(i) && (!s.tied || s.tied.includes(i));
         const done = p === 'cards' && s.ready[i] || p === 'talk' && s.said[i] && live(i) || p === 'vote' && s.voted[i] || p === 'result' && s.ready[i] && live(i);
         const body = html`<div class="nm">${badge(i)}<strong>${name(i)}</strong>${people[i].on ? '' : html`<small>${t.away}</small>`}${done ? html`<em class="ok" aria-label="✓">✓</em>` : ''}</div>
           <div class="sub2">${over && role ? html`<b class="r-${role}">${t.role[role]}</b>` : s.out[i] ? html`<small>${t.out}</small>` : p === 'talk' && s.turn === i ? new Safe('<i class="wave" aria-hidden="true"><u></u><u></u><u></u><u></u></i>') : ''}${got.length ? html`<span class="got">${got.map(j => html`<i style="--p:${NEON[j]}">${j + 1}</i>`)}</span>` : ''}</div>`;
@@ -1443,22 +1616,25 @@ if (typeof module !== 'undefined') module.exports = Impostor;
         return can ? html`<button id="v${i}" class="${cls}" style="--p:${NEON[i]}" data-a="pick" data-v="${i}" aria-pressed="${sel === i}">${body}</button>` : html`<div class="${cls}" style="--p:${NEON[i]}">${body}</div>`;
       }
 
+      const lines = l => l.map((x, i) => html`<span lang="${TAG[langs[i]]}">${x}</span>`);
       function middle() {
         const p = s.phase, head = html`<p class="phase"><b>${t.round(s.round, s.rounds)}</b></p>`, say = (big, sub, cls = '') => html`${head}<div class="lead-in"><strong class="${cls}">${big}</strong></div><p class="sub">${sub}</p>`;
         if (p === 'cards') return say(t.look, t.lookSub);
         if (p === 'talk') return say(s.turn === me ? t.turnYou : t.turn(names[s.turn]), t.say);
-        if (p === 'vote') return say(t.vote, t.voteSub);
+        if (p === 'vote') return s.tied ? say(t.revote, t.revoteSub(s.tied.map(i => i === me && s.lang === 'en' ? 'you' : name(i)))) : say(t.vote, t.voteSub);
         if (p === 'chat') return say(t.chat, t.chatSub);
         if (p === 'result') { const g = s.last.gone, left = t.votes(s.rounds - s.round); return g < 0 ? say(t.tie, t.tieSub + ' ' + left) : say(g === me ? t.goneYou : t.gone(names[g]), t.was + ' ' + left, 'bad'); }
         const who = r => s.roles.indexOf(r), line = (label, r) => who(r) < 0 ? '' : html`<li class="r-${r}"><small>${label}</small><b>${name(who(r))}</b></li>`;
-        return html`<h1 class="won">${s.won ? t.won[s.won] : t.answer}</h1><ul class="answer"><li><small>${t.word}</small><b class="big-word">${s.word}</b></li>${line(t.imp, 'impostor')}${line(t.jest, 'jester')}</ul>`;
+        return html`<h1 class="won">${s.won ? t.won[s.won] : t.answer}</h1><ul class="answer"><li><small>${t.word}</small><b class="big-word">${lines(s.word)}</b></li>${line(t.imp, 'impostor')}${line(t.jest, 'jester')}</ul>`;
       }
 
       function card() {
         const c = s.card; if (!c) return '';
         if (!open) return html`<button id="i-card" class="id shut" data-a="flip" aria-expanded="false"><b>${t.tap}</b></button>`;
-        const [label, text] = c.word ? [t.word, c.word] : c.hint ? [t.hint, c.hint] : c.theme ? [t.theme, THEME[s.lang][c.theme]] : ['', t.blank];
-        return html`<button id="i-card" class="id open r-${c.role}" data-a="flip" aria-expanded="true"><b class="role" data-t="${t.role[c.role]}">${t.role[c.role]}</b><span class="its"><small>${label}</small><strong class="${text.length > 12 ? 'long' : ''}">${text}</strong></span><small class="goal">${t.goal[c.role]}</small><small class="hide">${t.hide}</small></button>`;
+        // With two languages, the role and the word are in both, so nobody is left guessing.
+        const [label, text] = c.word ? ['word', c.word] : c.hint ? ['hint', c.hint] : c.theme ? ['theme', langs.map(l => THEME[l][c.theme])] : ['', langs.map(l => TEXT[l].blank)];
+        const each = f => [...new Set(langs.map(l => f(TEXT[l])))], long = Math.max(...text.map(x => x.length)) > 12;
+        return html`<button id="i-card" class="id open r-${c.role}" data-a="flip" aria-expanded="true"><b class="role">${each(x => x.role[c.role]).join(' · ')}</b><span class="its">${label ? html`<small>${each(x => x[label]).join(' · ')}</small>` : ''}<strong class="${long ? 'long' : ''} ${text.length > 1 ? 'two' : ''}">${lines(text)}</strong></span>${each(x => x.goal[c.role]).map(x => html`<small class="goal">${x}</small>`)}<small class="hide">${t.hide}</small></button>`;
       }
       function controls() {
         const p = s.phase, wait = x => html`<p class="wait">${x}</p>`, count = l => l.filter(x => !x).length;
@@ -1483,8 +1659,8 @@ if (typeof module !== 'undefined') module.exports = Impostor;
       }
       return {
         render(state, seat_, list, opts) {
-          s = state; me = seat_; people = list; names = list.map(p => p.name); host = opts.host; t = TEXT[s.lang];
-          const k = s.phase + s.round; if (key.replace('+', '') !== k) { key = k; open = false; sel = -1; sure = false; } if (sel >= 0 && s.out[sel]) sel = -1; paint();
+          s = state; me = seat_; people = list; names = list.map(p => p.name); host = opts.host; t = TEXT[s.lang]; langs = s.langs;
+          const k = s.phase + s.round + (s.tied ? 'tie' : ''); if (key.replace('+', '') !== k) { key = k; open = false; sel = -1; sure = false; } if (sel >= 0 && s.out[sel]) sel = -1; paint();
         },
         yourTurn: () => turn() || mayVote() || live(me) && s.phase === 'cards' && !s.ready[me], close() { root.onclick = null; }
       };
@@ -1523,7 +1699,7 @@ function createParty(id) {
 }
 function resume() {
   const v = store(local, 'gs-party'); if (!v) return;
-  ({ room, keys } = v); room.opts ||= {}; room.memo ||= {}; role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
+  ({ room, keys } = v); room.opts ||= {}; room.memo ||= {}; if (room.game === 'impostor' && room.s && !room.s.langs) { room.phase = 'lobby'; room.s = null; room.who = []; } role = 'host'; me = 0; code = ''; conns = keys.map(() => null); seen = keys.map(() => 0); lost = keys.map(() => Date.now());
   room.players.forEach(p => { if (p.kind === 'online') p.on = false; });
   if (room.s?.ends && game(room.game).more) room.s.ends = Math.max(room.s.ends, Date.now() + 30000);
   goOnline(v.code); awake(); changed();
@@ -1554,10 +1730,11 @@ function choose(id) {
 // Seat people who wanted to play but had to watch, as soon as there's room.
 function reseat() { for (const p of room.players) if (p.bumped && playing().length < game(room.game).max) { p.plays = true; p.bumped = false; } }
 // The options for a game, with the host's changes on top of the usual ones.
-const valuesOf = (g, r, o) => typeof o.values === 'function' ? o.values(Math.max(g.min, r.players.filter(p => p.plays).length)) : o.values;
-const optsOf = (g, r) => Object.fromEntries((g.options || []).map(o => {
-  const l = valuesOf(g, r, o), v = r.opts?.[g.id]?.[o.id]; return [o.id, l.includes(v) ? v : typeof v === 'number' ? Math.max(...l) : l[0]];
-}));
+const valuesOf = (g, r, o, now = optsOf(g, r)) => typeof o.values === 'function' ? o.values(Math.max(g.min, r.players.filter(p => p.plays).length), now) : o.values;
+// An option may depend on the ones listed before it.
+const optsOf = (g, r) => (g.options || []).reduce((now, o) => {
+  const l = valuesOf(g, r, o, now), v = r.opts?.[g.id]?.[o.id]; now[o.id] = l.includes(v) ? v : typeof v === 'number' ? Math.max(...l) : l[0]; return now;
+}, {});
 function begin() {
   const who = playing(), g = game(room.game); if (who.length < g.min || who.length > g.max) return;
   for (let i = who.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [who[i], who[j]] = [who[j], who[i]]; }

@@ -7,30 +7,31 @@ const Impostor = (() => {
   const alive = s => s.out.flatMap((o, i) => o ? [] : [i]);
 
   // memo lasts as long as the party, so words don't come back until the theme runs out.
-  function create(n, who = [], { lang = 'en', theme = 'all', hint = 'theme', jester = false, voting = true, votes = 1 } = {}, memo = {}) {
+  function create(n, who = [], { lang = 'en', lang2 = 'none', theme = 'all', hint = 'theme', jester = false, voting = true, votes = 1 } = {}, memo = {}) {
     const pool = LIST.filter(w => theme === 'all' || w.theme === theme); let fresh = pool.filter(w => !memo.used?.includes(w.id));
     if (!fresh.length) { const ids = pool.map(w => w.id); memo.used = memo.used.filter(id => !ids.includes(id)); fresh = pool; }
     const w = fresh[rnd(fresh.length)]; memo.used = [...(memo.used || []), w.id];
-    const role = Array(n).fill('villager'), impostor = rnd(n); role[impostor] = 'impostor';
+    const langs = lang2 === 'none' || lang2 === lang ? [lang] : [lang, lang2], both = w => [...new Set(langs.map(l => w[l]))], role = Array(n).fill('villager'), impostor = rnd(n); role[impostor] = 'impostor';
     if (jester) role[(impostor + 1 + rnd(n - 1)) % n] = 'jester';
     return {
-      n, phase: 'cards', seq: 0, lang, theme: w.theme, word: w.word[lang], hint: hint === 'word' ? w.hint[lang] : null, hinted: hint, role, voting,
+      n, phase: 'cards', seq: 0, lang, langs, theme: w.theme, word: both(w.word), hint: hint === 'word' ? both(w.hint) : null, hinted: hint, role, voting,
       rounds: voting ? Math.max(1, Math.min(votes, n - 2)) : 0, round: 1, ready: Array(n).fill(false), out: Array(n).fill(false), first: rnd(n), turn: -1, said: Array(n).fill(false),
-      vote: Array(n).fill(null), last: null, ends: 0, won: null
+      vote: Array(n).fill(null), tied: null, last: null, ends: 0, won: null
     };
   }
   function talk(s) { s.phase = 'talk'; s.said = [...s.out]; s.ends = 0; while (s.out[s.first]) s.first = (s.first + 1) % s.n; s.turn = s.first; }
   function spoke(s) {
     s.said[s.turn] = true; s.turn = s.said.every(Boolean) ? -1 : (s.turn + 1) % s.n; while (s.turn >= 0 && s.out[s.turn]) s.turn = (s.turn + 1) % s.n;
-    if (s.turn < 0) { s.phase = s.voting ? 'vote' : 'chat'; s.vote = Array(s.n).fill(null); }
+    if (s.turn < 0) { s.phase = s.voting ? 'vote' : 'chat'; s.vote = Array(s.n).fill(null); s.tied = s.last = null; }
   }
   const again = s => { s.round++; s.first = (s.first + 1) % s.n; talk(s); };
   const end = (s, won) => { s.phase = 'over'; s.turn = -1; s.ends = 0; s.won = won; };
-  // The most votes goes out. A tie sends nobody out, but still uses up the vote.
+  // The most votes goes out. A tie means one more vote between the tied players. If that ties too, nobody goes, but the vote is used up.
   function count(s) {
     const got = Array(s.n).fill(0); s.vote.forEach(v => { if (v >= 0 && v !== null) got[v]++; });
     const top = Math.max(...got), most = got.flatMap((g, i) => g === top && top ? [i] : []), gone = most.length === 1 ? most[0] : -1;
-    s.last = { vote: s.vote, gone }; if (gone >= 0) s.out[gone] = true;
+    if (most.length > 1 && !s.tied) { s.last = { vote: s.vote, gone }; s.tied = most; s.vote = Array(s.n).fill(null); return; }
+    s.last = { vote: s.vote, gone }; s.tied = null; if (gone >= 0) s.out[gone] = true;
     if (gone >= 0 && s.role[gone] !== 'villager') return end(s, s.role[gone] === 'jester' ? 'jester' : 'villager');
     if (s.round >= s.rounds) return end(s, 'impostor');
     s.phase = 'result'; s.ready = [...s.out]; s.ends = Date.now() + WAIT_MS * pace();
@@ -44,7 +45,7 @@ const Impostor = (() => {
     said(s, seat) { if (s.phase !== 'talk' || s.turn !== seat) return false; spoke(s); return true; },
     // Voting for -1 means no vote, for someone who has dropped out.
     vote(s, seat, a) {
-      if (s.phase !== 'vote' || s.out[seat] || s.vote[seat] !== null || !isInt(a.v) || a.v < -1 || a.v >= s.n || a.v === seat || s.out[a.v]) return false;
+      if (s.phase !== 'vote' || s.out[seat] || s.vote[seat] !== null || !isInt(a.v) || a.v < -1 || a.v >= s.n || a.v === seat || s.out[a.v] || a.v >= 0 && s.tied && !s.tied.includes(a.v)) return false;
       s.vote[seat] = a.v; if (s.vote.every((v, i) => s.out[i] || v !== null)) count(s); return true;
     }
   };
@@ -68,9 +69,9 @@ const Impostor = (() => {
 
   /* ---------- what one seat may see (seat -1 is a spectator) ---------- */
   function view(s, seat) {
-    const { n, phase, seq, lang, voting, rounds, round, ready, out, turn, said, last, won } = s, over = phase === 'over', role = seat < 0 ? null : s.role[seat], bad = role === 'impostor';
+    const { n, phase, seq, lang, langs, tied, voting, rounds, round, ready, out, turn, said, last, won } = s, over = phase === 'over', role = seat < 0 ? null : s.role[seat], bad = role === 'impostor';
     return {
-      n, phase, seq, lang, voting, rounds, round, ready, out, turn, said, last, won, jesters: s.role.includes('jester'), voted: s.vote.map(v => v !== null), mine: seat < 0 ? null : s.vote[seat],
+      n, phase, seq, lang, langs, tied, voting, rounds, round, ready, out, turn, said, last, won, jesters: s.role.includes('jester'), voted: s.vote.map(v => v !== null), mine: seat < 0 ? null : s.vote[seat],
       card: role && { role, word: bad ? null : s.word, theme: bad && s.hinted === 'theme' ? s.theme : null, hint: bad ? s.hint : null },
       roles: s.role.map((r, i) => over || s.out[i] ? r : null), word: over ? s.word : null
     };
