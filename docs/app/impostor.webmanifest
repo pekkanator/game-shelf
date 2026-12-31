@@ -1,0 +1,23 @@
+{
+ "id": "/game-shelf/app/impostor",
+ "name": "Word Impostor",
+ "short_name": "Word Impostor",
+ "description": "Everyone gets the same secret word except the impostor. Say one word each, then work out who is faking it.",
+ "start_url": "../?game=impostor",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#07070b",
+ "theme_color": "#07070b",
+ "icons": [
+  {
+   "src": "../icons/impostor-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "../icons/impostor-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

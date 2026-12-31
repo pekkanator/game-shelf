@@ -114,7 +114,7 @@ function goOnline(want) {
       p.destroy(); peer = null; const again = code || want;
       // After a refresh the old code can stay taken for a minute.
       if (again && ++failed < 40) { say('Reopening your party…'); setTimeout(() => role === 'host' && !peer && open(), 4000); return; }
-      say(navigator.onLine === false ? 'You’re offline. Connect and create a new party.' : 'Friends can’t join from here because the online connection is blocked. You can still play with bots.'); render();
+      say(navigator.onLine === false ? game(room.game).noBots ? 'You’re offline. ' + game(room.game).name + ' needs friends, so it needs a connection.' : 'You’re offline, so friends can’t join. You can still play with bots.' : 'Friends can’t join from here because the online connection is blocked. You can still play with bots.'); render();
     });
     p.on('connection', c => { c.on('data', d => hear(c, d)); c.on('close', () => { const i = conns.indexOf(c); if (i > 0) drop(i); }); });
   };
@@ -247,8 +247,19 @@ function drawPlay() {
 
 /* ---------- wiring ---------- */
 $('scene').innerHTML = scene();
+// A game's own Home Screen icon opens ?game=its-id: the front page with just that game.
+const only = GAMES.find(g => g.id === new URLSearchParams(location.search).get('game'));
+const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (only) {
+  document.body.classList.add('solo'); put(document.querySelector('.hero h1'), html`${only.name}`); $('tagline').textContent = only.blurb;
+  document.querySelector('.hero h1').style.setProperty('--cy', only.tint); $('allgames').hidden = false;
+  // Adding this page to the Home Screen gives the game's own icon, not the shelf's.
+  document.querySelector('link[rel=manifest]').href = 'app/' + only.id + '.webmanifest'; document.querySelector('link[rel=apple-touch-icon]').href = 'icons/' + only.id + '-180.png';
+  document.querySelector('meta[name=apple-mobile-web-app-title]').content = only.name;
+}
+$('getapp').hidden = !!installed || !/^https?:$/.test(location.protocol); if (only) $('getapp').href = 'app/' + only.id + '/';
 // Every game hangs on the front page. Tap one to read about it and start a party with it.
-put($('shelf'), html`${GAMES.map(g => html`<button type="button" class="sign" data-v="${g.id}" style="--t:${g.tint}">${g.art}<strong>${g.name}</strong><small>${seats(g)}</small></button>`)}`);
+put($('shelf'), html`${(only ? [only] : GAMES).map(g => html`<button type="button" class="sign" data-v="${g.id}" style="--t:${g.tint}">${g.art}<strong>${g.name}</strong><small>${seats(g)}</small></button>`)}`);
 $('shelf').onclick = e => {
   const b = e.target.closest('.sign'); if (!b) return; const g = game(b.dataset.v);
   put($('abouttext'), html`${g.art}<h2>${g.name}</h2><p class="dim">${seats(g)}, ${g.time}</p><p>${g.blurb}</p><ol>${g.rules.map(r => html`<li>${r}</li>`)}</ol>`);
@@ -256,7 +267,7 @@ $('shelf').onclick = e => {
 };
 $('closeabout').onclick = () => $('about').close();
 $('name').value = clean(store(local, 'gs-name')); $('name').onchange = () => store(local, 'gs-name', clean($('name').value));
-$('create').onclick = () => createParty(); $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby;
+$('create').onclick = () => createParty(only?.id); $('resume').onclick = resume; $('start').onclick = $('again').onclick = begin; $('back').onclick = lobby;
 $('closeintro').onclick = () => $('intro').close();
 $('leave').onclick = () => { const b = $('leave'); if (b.dataset.sure) return leave(); b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { if (b.dataset.sure) { b.dataset.sure = ''; b.textContent = role === 'host' ? 'End party' : 'Leave'; } }, 3000); };
 $('joinform').onsubmit = e => {
@@ -265,7 +276,7 @@ $('joinform').onsubmit = e => {
   note(''); join(c, clean($('name').value), e.submitter?.id === 'watch');
 };
 $('share').onclick = async () => {
-  const url = location.href.split('#')[0] + '#' + code, b = $('share'), done = t => { b.textContent = t; setTimeout(() => b.textContent = 'Share invite link', 1800); };
+  const url = location.href.split(/[?#]/)[0] + '#' + code, b = $('share'), done = t => { b.textContent = t; setTimeout(() => b.textContent = 'Share invite link', 1800); };
   try { if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: 'Game Shelf', text: 'Join my party on Game Shelf. The code is ' + code + '.', url }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(url); done('Link copied'); } catch { done('Share the code above'); }
 };
@@ -292,3 +303,5 @@ function fromLink() {
   if (old?.code === c) join(c, old.name, old.watch); else { document.body.classList.add('invited'); note('You’re invited. Add your name, then join.'); }
 }
 addEventListener('hashchange', fromLink); render(); fromLink();
+// Keeps a copy of the site on the phone, so it opens without signal.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { /* not allowed here */ });

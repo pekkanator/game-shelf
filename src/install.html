@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{name}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Add {{name}} to your iPhone Home Screen.">
+<meta name="theme-color" content="#07070b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{{name}}"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="{{root}}icons/{{id}}-180.png"><link rel="icon" href="{{root}}icons/{{id}}-180.png"><link rel="manifest" href="{{root}}app/{{id}}.webmanifest">
+<script>if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) location.replace('{{root}}{{start}}');</script>
+<style>/*STYLE*/
+main{max-width:480px;display:grid;gap:20px;align-content:start;padding:max(32px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+.app{display:grid;justify-items:center;text-align:center;gap:12px}.app img{width:120px;height:120px;border-radius:27px;box-shadow:0 0 0 1px var(--line),0 0 30px color-mix(in srgb,{{tint}} 40%,transparent)}h1{font-size:34px;line-height:1.1}
+.steps{counter-reset:s;display:grid;gap:14px}.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px}.steps li::before{content:counter(s);font-weight:700;color:var(--ye);font-size:22px;line-height:1.1}
+.steps svg{width:20px;height:20px;vertical-align:-3px;fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 8px}.others a{color:var(--ink);text-decoration:none;display:grid;justify-items:center;gap:6px;text-align:center;font-size:14px;line-height:1.2}.others img{width:72px;height:72px;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+.open{color:var(--cy);min-height:44px;display:grid;place-items:center}a:focus-visible{outline:2px solid #fff;outline-offset:3px}</style></head><body>
+<main>
+  <div class="app"><img src="{{root}}icons/{{id}}-180.png" alt=""><h1>{{name}}</h1><p class="dim">{{about}}</p></div>
+  <section class="panel"><h2>Add it to your Home Screen</h2><ol class="steps">
+    <li><span>Open this page in Safari and tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H6v12h12V9h-2M12 15V3M8 7l4-4 4 4"/></svg>. If you don’t see it, tap the <b>•••</b> button first.</span></li>
+    <li><span>Scroll down and tap <b>Add to Home Screen</b>. If it’s missing, choose <b>Edit Actions</b> at the bottom to add it.</span></li>
+    <li><span>Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.</span></li>
+    <li><span>Open it once from the new icon while you have signal, so it’s saved for later.</span></li></ol></section>
+  <section class="panel"><h2>Without signal</h2><p>{{offline}}</p></section>
+  <h2>Every app</h2><nav class="others" aria-label="Every app">{{others}}</nav>
+  <a class="open" href="{{root}}{{start}}">Play in the browser instead</a>
+</main></body></html>

@@ -147,3 +147,7 @@ dialog{--b:var(--ye);--f:#101019;--c:20px;color:var(--ink);padding:26px 24px;wid
  #c-mid .trades{display:grid!important}.trades ul{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}#c-trades{display:none}.ranks td{padding-block:5px}}
 @media(min-width:960px) and (max-height:820px){.pl,.pl.me{padding:8px 11px 9px;gap:5px}.hand{min-height:38px}.hand .tile:not(.m),.pl.me .hand .tile{width:35px;height:38px}.rings i,.me .rings i{width:28px;height:28px;font-size:16px}.score{font-size:28px}.ranks td{padding-block:2px}.won{font-size:36px}.felt{gap:8px 0}#c-mid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* a single game, opened from its own Home Screen icon */
+.solo .hero h1{font-size:clamp(42px,13vw,84px)}.solo .hero p{max-width:24em}.solo #shelf{grid-template-columns:minmax(0,220px);justify-content:center}
+#more{align-content:start;margin-top:-10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;text-align:center}#more a{color:var(--cy);display:inline-flex;align-items:center;min-height:44px}

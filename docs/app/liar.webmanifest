@@ -1,0 +1,23 @@
+{
+ "id": "/game-shelf/app/liar",
+ "name": "Liar’s Dice",
+ "short_name": "Liar’s Dice",
+ "description": "Hide your dice, raise the bid and call out the liars. The last player with dice wins.",
+ "start_url": "../?game=liar",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#07070b",
+ "theme_color": "#07070b",
+ "icons": [
+  {
+   "src": "../icons/liar-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "../icons/liar-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
