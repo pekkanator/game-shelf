@@ -34,3 +34,5 @@ Push an object onto `GAMES`, as `src/duel.js` does, add its files to the list in
 ## How parties connect
 
 The host's browser runs the game and checks every move. Friends connect to it with PeerJS, using the free public PeerJS server to find each other. Each friend is only sent what their own seat may see. The host's phone holds the full game, so the host has to keep the page open.
+
+When two phones can't reach each other directly, which is common on mobile data, the connection goes through Open Relay, a free shared relay (`ICE` in `src/app.js`). `node e2e-join.js` checks that one bad connection, or the host's phone sleeping, doesn't stop others joining.

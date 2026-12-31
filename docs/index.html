@@ -1681,7 +1681,16 @@ if (typeof module !== 'undefined') module.exports = Impostor;
 // Each friend is only ever sent what their own seat may see.
 const store = (box, k, v) => { try { if (v === undefined) return JSON.parse(box().getItem(k)); if (v === null) box().removeItem(k); else box().setItem(k, JSON.stringify(v)); } catch { return null; } };
 const local = () => localStorage, tab = () => sessionStorage;
-const PEER = window.PEER_OPTIONS || {}, PREFIX = 'game-shelf-v3-', LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 14, AWAY_MS = window.AWAY_MS || 25000, PACE = window.PACE || 1;
+// Phones on mobile data often can't reach each other directly, so a relay passes the (encrypted) data between them.
+// Open Relay is free and shared. Its published secret makes a short-lived login: metered.ca/tools/openrelay
+const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+(async () => {
+  const text = t => new TextEncoder().encode(t), username = String(Math.floor(Date.now() / 1000) + 172800), at = 'staticauth.openrelay.metered.ca';
+  const key = await crypto.subtle.importKey('raw', text('openrelayprojectsecret'), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const credential = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC', key, text(username)))));
+  ICE.iceServers.push({ urls: ['turn:' + at + ':80', 'turn:' + at + ':443?transport=tcp', 'turns:' + at + ':443?transport=tcp'], username, credential });
+})().catch(() => { /* direct connections only */ });
+const PEER = window.PEER_OPTIONS || { config: ICE }, PREFIX = 'game-shelf-v3-', LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MAX = 14, AWAY_MS = window.AWAY_MS || 25000, PACE = window.PACE || 1;
 const BOTS = ['Neon', 'Glitch', 'Pixel', 'Vector', 'Static', 'Chrome', 'Rogue', 'Cipher', 'Flux', 'Volt'];
 const random = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => LETTERS[x % LETTERS.length]).join('');
 const clean = t => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, 12);
@@ -1788,7 +1797,8 @@ function goOnline(want) {
     p.on('open', () => { failed = 0; code = id; say(''); changed(); });
     p.on('disconnected', () => setTimeout(() => { if (peer === p && !p.destroyed && p.disconnected) p.reconnect(); }, 1500));
     p.on('error', e => {
-      if (peer !== p || e.type === 'peer-unavailable' || code && !p.destroyed && e.type === 'network') return;
+      // One friend's failed connection must not close the party for everyone else.
+      if (peer !== p || e.type === 'peer-unavailable' || e.type === 'webrtc' || code && !p.destroyed && e.type === 'network') return;
       p.destroy(); peer = null; const again = code || want;
       // After a refresh the old code can stay taken for a minute.
       if (again && ++failed < 40) { say('Reopening your party…'); setTimeout(() => role === 'host' && !peer && open(), 4000); return; }
@@ -1820,7 +1830,12 @@ function hear(c, d) {
   else if (d.t === 'leave') { conns[i] = null; if (!room.who.includes(i) && room.phase === 'lobby') remove(i); else { room.players[i].on = false; lost[i] = 0; changed(); } }
 }
 
+// A phone that slept may have lost its line to the matchmaking server without noticing, so nobody new can join.
+// Opening a fresh line keeps the code and everyone already connected.
+function refreshLine() { if (role === 'host' && peer?.open) peer.disconnect(); }
+
 /* ---------- online, friend side ---------- */
+const BLOCKED = 'Found the party, but your phone can’t reach the host’s phone. Still trying… If this keeps happening, use the same Wi-Fi as the host.';
 function join(c, name, watch) {
   const old = store(tab, 'gs-guest');
   guest = { code: c, name, watch, key: old?.code === c ? old.key : random(20) }; store(tab, 'gs-guest', guest);
@@ -1844,21 +1859,24 @@ function dial() {
       else if (d.t === 'full') { leave(); note('That party is full.'); }
       else if (d.t === 'bye') { leave(); note('The party has ended, or the host removed you.'); }
     });
+    c.on('error', () => { if (!c.open) again(BLOCKED); });
     c.on('close', () => again('Lost the connection. Trying again…'));
   });
   p.on('error', e => again(e.type === 'peer-unavailable' ? 'There’s no open party with the code ' + guest.code + ' yet. Check the code, and that the host still has the page open. Still trying…' : 'Can’t connect yet. Still trying…'));
 }
+let beat = Date.now();
 setInterval(() => {
-  const now = Date.now();
-  if (role === 'guest') { if (link?.open) link.send({ t: 'ping' }); if (now - heard > (link?.open ? 14000 : 20000)) dial(); }
+  const now = Date.now(), slept = now - beat > 15000; beat = now; if (slept) refreshLine();
+  if (role === 'guest') { if (link?.open) link.send({ t: 'ping' }); if (now - heard > (link?.open ? 14000 : 20000)) { if (link && !pub) $('joinnote').textContent = BLOCKED; dial(); } }
   if (role === 'host') conns.forEach((c, i) => { if (c && now - seen[i] > 20000) { c.close(); if (conns[i] === c) drop(i); } });
 }, 4000);
 // Keep the screen on during a party, and reconnect quickly after switching apps.
 async function awake() { try { if (role && !document.hidden) await navigator.wakeLock?.request('screen'); } catch { /* not allowed here */ } }
+let hid = 0;
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) return; awake();
+  if (document.hidden) { hid = Date.now(); return; } awake();
   if (role === 'guest' && Date.now() - heard > 9000) dial();
-  if (role === 'host') { seen = seen.map(() => Date.now()); if (peer?.disconnected && !peer.destroyed) peer.reconnect(); }
+  if (role === 'host') { seen = seen.map(() => Date.now()); if (peer?.disconnected && !peer.destroyed) peer.reconnect(); else if (Date.now() - hid > 5000) refreshLine(); }
 });
 function leave() {
   clearTimeout(timer); clearTimeout(retry);
