@@ -168,14 +168,15 @@ function dial() {
   clearTimeout(retry); if (role !== 'guest') return;
   if (!window.RTCPeerConnection) { leave(); note('This phone or browser blocks the connection the game needs. Open the link in Safari or Chrome. On an iPhone in Lockdown Mode, turn that off for this site.'); return; }
   peer?.destroy(); link = null; heard = Date.now(); tries++;
-  const p = peer = new Peer(PEER);
+  // Bringing our own id skips a web request that can make the connection fail in Safari 26 (WebKit bug 302823).
+  const p = peer = new Peer(PREFIX + 'guest-' + random(16), PEER);
   const again = why => {
     if (peer !== p || role !== 'guest') return;
     clearTimeout(retry); $('joinnote').textContent = why; if (pub) say('Connection lost. Getting you back in…');
     retry = setTimeout(dial, Math.min(8000, 1500 * tries));
   };
   p.on('open', () => {
-    if (tries === 1) $('joinnote').textContent = 'Online. Now reaching the host’s phone…';
+    store(tab, 'gs-fresh', null); if (tries === 1) $('joinnote').textContent = 'Online. Now reaching the host’s phone…';
     const c = link = p.connect(PREFIX + guest.code, { reliable: true });
     c.on('open', () => c.send({ t: 'hello', ...guest }));
     c.on('data', d => {
@@ -192,7 +193,10 @@ function dial() {
 let beat = Date.now();
 setInterval(() => {
   const now = Date.now(), slept = now - beat > 15000; beat = now; if (slept) refreshLine();
-  if (role === 'guest') { if (link?.open) link.send({ t: 'ping' }); if (now - heard > (link?.open ? 14000 : 20000)) { if (!pub) $('joinnote').textContent = link ? BLOCKED : NOLINE; dial(); } }
+  if (role === 'guest') { if (link?.open) link.send({ t: 'ping' }); if (now - heard > (link?.open ? 14000 : link ? 20000 : 10000)) {
+    // Safari 26 can get stuck here until the page is reloaded (WebKit bug 308073). Reload once, and join again by itself.
+    if (!link && tries > 1 && !store(tab, 'gs-fresh')) { store(tab, 'gs-fresh', 1); if (store(tab, 'gs-fresh') && store(tab, 'gs-guest')) { location.reload(); return; } }
+    if (!pub) $('joinnote').textContent = link ? BLOCKED : NOLINE; dial(); } }
   if (role === 'host') conns.forEach((c, i) => { if (c && now - seen[i] > 20000) { c.close(); if (conns[i] === c) drop(i); } });
 }, 4000);
 // Keep the screen on during a party, and reconnect quickly after switching apps.
