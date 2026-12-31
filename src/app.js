@@ -161,10 +161,11 @@ const BLOCKED = 'Found the party, but your phone can’t reach the host’s phon
 function join(c, name, watch) {
   const old = store(tab, 'gs-guest');
   guest = { code: c, name, watch, key: old?.code === c ? old.key : random(20) }; store(tab, 'gs-guest', guest);
-  role = 'guest'; me = -1; pub = null; tries = 0; history.replaceState(null, '', '#' + c); $('joinnote').textContent = 'Connecting…'; dial(); awake(); render();
+  role = 'guest'; me = -1; pub = null; tries = 0; history.replaceState(null, '', '#' + c); $('joinnote').textContent = 'Connecting…'; dial(); if (!role) return; awake(); render();
 }
 function dial() {
   clearTimeout(retry); if (role !== 'guest') return;
+  if (!window.RTCPeerConnection) { leave(); note('This phone or browser blocks the connection the game needs. Open the link in Safari or Chrome. On an iPhone in Lockdown Mode, turn that off for this site.'); return; }
   peer?.destroy(); link = null; heard = Date.now(); tries++;
   const p = peer = new Peer(PEER);
   const again = why => {
@@ -264,6 +265,14 @@ function drawPlay() {
 }
 
 /* ---------- wiring ---------- */
+// Phones on iOS 15.3 or older have no built-in pop-ups.
+if (!window.HTMLDialogElement?.prototype.showModal) {
+  document.head.append(Object.assign(document.createElement('style'), { textContent: 'dialog:not([open]){display:none}dialog{position:fixed;inset:8vh 0 auto;margin:auto;z-index:99}' }));
+  document.querySelectorAll('dialog').forEach(d => {
+    if (!('open' in d)) Object.defineProperty(d, 'open', { get: () => d.hasAttribute('open') });
+    d.showModal = () => d.setAttribute('open', ''); d.close = () => d.removeAttribute('open');
+  });
+}
 $('scene').innerHTML = scene();
 // A game's own Home Screen icon opens ?game=its-id: the front page with just that game.
 const only = GAMES.find(g => g.id === new URLSearchParams(location.search).get('game'));

@@ -1,3 +1,8 @@
+// Stand-ins for phones on iOS 15.3 or older.
+for (const T of [Array, String]) if (!T.prototype.at) Object.defineProperty(T.prototype, 'at', { value(i) { return this[i < 0 ? this.length + i : i]; } });
+if (!Array.prototype.findLast) Object.defineProperty(Array.prototype, 'findLast', { value(f) { return [...this].reverse().find(f); } });
+if (!Object.hasOwn) (Object.hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k));
+if (!globalThis.structuredClone) (globalThis.structuredClone = x => JSON.parse(JSON.stringify(x)));
 // Small helpers shared by the site and its games.
 const GAMES = [];
 const $ = id => document.getElementById(id);
