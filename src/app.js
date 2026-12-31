@@ -157,6 +157,7 @@ function hear(c, d) {
 function refreshLine() { if (role === 'host' && peer?.open) peer.disconnect(); }
 
 /* ---------- online, friend side ---------- */
+const NOLINE = 'This phone can’t reach the service that finds parties. Still trying… Turn off any VPN, ad blocker or iCloud Private Relay, or switch between Wi-Fi and mobile data.';
 const BLOCKED = 'Found the party, but your phone can’t reach the host’s phone. Still trying… If this keeps happening, use the same Wi-Fi as the host.';
 function join(c, name, watch) {
   const old = store(tab, 'gs-guest');
@@ -174,6 +175,7 @@ function dial() {
     retry = setTimeout(dial, Math.min(8000, 1500 * tries));
   };
   p.on('open', () => {
+    if (tries === 1) $('joinnote').textContent = 'Online. Now reaching the host’s phone…';
     const c = link = p.connect(PREFIX + guest.code, { reliable: true });
     c.on('open', () => c.send({ t: 'hello', ...guest }));
     c.on('data', d => {
@@ -190,7 +192,7 @@ function dial() {
 let beat = Date.now();
 setInterval(() => {
   const now = Date.now(), slept = now - beat > 15000; beat = now; if (slept) refreshLine();
-  if (role === 'guest') { if (link?.open) link.send({ t: 'ping' }); if (now - heard > (link?.open ? 14000 : 20000)) { if (link && !pub) $('joinnote').textContent = BLOCKED; dial(); } }
+  if (role === 'guest') { if (link?.open) link.send({ t: 'ping' }); if (now - heard > (link?.open ? 14000 : 20000)) { if (!pub) $('joinnote').textContent = link ? BLOCKED : NOLINE; dial(); } }
   if (role === 'host') conns.forEach((c, i) => { if (c && now - seen[i] > 20000) { c.close(); if (conns[i] === c) drop(i); } });
 }, 4000);
 // Keep the screen on during a party, and reconnect quickly after switching apps.
